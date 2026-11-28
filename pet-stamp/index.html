@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ペット写真スタンプメーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF1E2; --card:#FFFFFF; --card2:#FFF4E2; --text:#33231A; --muted:#7D6752; --faint:#A68B72;
+  --line:#EFE0C9; --line2:#E4CFA9;
+  --accent:#F4581C; --accent-deep:#D9430D; --accent2:#FF9E2C; --teal:#0CA695; --pink:#FF6B9D;
+  --shadow:0 1px 2px rgba(122,72,20,.05), 0 16px 36px -16px rgba(122,72,20,.22);
+  --shadow-sm:0 1px 2px rgba(122,72,20,.06), 0 6px 16px -8px rgba(122,72,20,.18);
+  --radius:24px;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#191310; --card:#28201A; --card2:#322920; --text:#FFF4E6; --muted:#C4AC93; --faint:#9A8268;
+    --line:#43352A; --line2:#574434;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 36px -16px rgba(0,0,0,.55);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3), 0 6px 16px -8px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+::selection{background:rgba(255,158,44,.45)}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"M PLUS Rounded 1c",system-ui,-apple-system,"Hiragino Maru Gothic ProN",sans-serif;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(244,88,28,.055) 1.4px, transparent 1.5px);
+  background-size:26px 26px;
+  color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:60;
+  background:linear-gradient(90deg,var(--accent),var(--accent2) 45%,var(--teal));}
+button,[role="button"],select,input,textarea{font-family:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid rgba(244,88,28,.55);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 56px}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 4px 30px;position:relative}
+.hero h1{font-size:clamp(31px,6vw,46px);line-height:1.22;margin:0;font-weight:800;letter-spacing:.015em}
+.hero h1 .mark{
+  background-image:linear-gradient(transparent 64%, rgba(255,158,44,.38) 64%, rgba(255,158,44,.38) 94%, transparent 94%);
+  padding:0 .04em;
+}
+.hero h1 .paw{display:inline-block;width:.78em;height:.78em;vertical-align:.02em;margin-left:.06em}
+.hero h1 .paw svg{width:100%;height:100%;display:block;fill:var(--accent);transform:rotate(14deg)}
+.hero p{margin:14px 0 0;color:var(--muted);font-size:clamp(14.5px,2.6vw,16.5px);font-weight:500;line-height:1.8}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;box-shadow:var(--shadow-sm)}
+.badge b{color:var(--accent-deep)}
+@media (prefers-color-scheme: dark){ .badge b{color:var(--accent2)} }
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:880px){
+  .layout{grid-template-columns:1.04fr .96fr;gap:24px;align-items:start}
+  .previewCol{position:sticky;top:20px;display:grid;gap:24px}
+  .controlsCol{display:grid;gap:24px}
+}
+@media(max-width:879px){
+  .layout{display:flex;flex-direction:column;gap:18px}
+  .previewCol,.controlsCol{display:contents}
+  .card-photo{order:1}.card-edit{order:2}.card-save{order:3}.card-tips{order:4}
+  body{padding-bottom:86px}
+}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+@media(max-width:560px){ .card{padding:18px 16px} }
+.card h2{font-size:17px;margin:0 0 16px;display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:14.5px;font-weight:800;flex-shrink:0;
+  box-shadow:0 4px 10px -2px rgba(244,88,28,.5)}
+
+/* ---------- canvas ---------- */
+.canvasWrap{background:repeating-conic-gradient(#F1E3CE 0% 25%, #FBF3E4 0% 50%) 0 0/22px 22px;
+  border-radius:18px;padding:12px;border:1.5px dashed var(--line2)}
+@media(prefers-color-scheme:dark){.canvasWrap{background:repeating-conic-gradient(#2A211A 0% 25%, #241C16 0% 50%) 0 0/22px 22px;border-color:#5A4632}}
+canvas#stage{width:100%;height:auto;display:block;border-radius:12px;background:#EDE0CE;touch-action:none;cursor:grab;
+  box-shadow:0 12px 28px -10px rgba(60,35,5,.35)}
+canvas#stage:active{cursor:grabbing}
+.hint{font-size:12.5px;color:var(--faint);margin:12px 0 0;text-align:center;font-weight:500}
+
+/* ---------- buttons ---------- */
+.uploadBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:linear-gradient(135deg,var(--accent),#FF7A1F);color:#fff;border:none;border-radius:14px;
+  padding:15px;font-size:16.5px;font-weight:800;cursor:pointer;letter-spacing:.03em;
+  box-shadow:0 10px 22px -8px rgba(244,88,28,.55);transition:transform .15s ease, box-shadow .15s ease, filter .15s ease}
+.uploadBtn:hover{filter:brightness(1.05);box-shadow:0 14px 26px -8px rgba(244,88,28,.6)}
+.uploadBtn:active{transform:scale(.985)}
+.subBtn{width:100%;background:var(--card2);border:1.5px solid var(--line);color:var(--text);border-radius:12px;padding:10px;font-weight:700;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rowBtns{display:flex;gap:8px;flex-wrap:wrap}
+.rowBtns button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;
+  padding:10px 6px;font-weight:700;cursor:pointer;font-size:14px;transition:border-color .15s, background .15s, transform .1s}
+.rowBtns button:hover{border-color:var(--line2);background:var(--card2)}
+.rowBtns button:active{transform:scale(.97)}
+.downloadBtn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;
+  border-radius:16px;padding:17px;font-size:18.5px;font-weight:800;cursor:pointer;letter-spacing:.03em;
+  box-shadow:0 14px 28px -10px rgba(244,88,28,.6);transition:transform .15s ease, filter .15s ease}
+.downloadBtn:hover{filter:brightness(1.05)}
+.downloadBtn:active{transform:scale(.985)}
+.shareBtn{width:100%;background:var(--teal);color:#fff;border:none;border-radius:14px;padding:13px;
+  font-size:15.5px;font-weight:800;cursor:pointer;letter-spacing:.02em;transition:filter .15s, transform .1s}
+.shareBtn:hover{filter:brightness(1.07)}
+.shareBtn:active{transform:scale(.985)}
+
+/* ---------- form controls ---------- */
+label.lbl{font-size:13px;font-weight:700;color:var(--muted);display:block;margin:18px 0 8px;letter-spacing:.03em}
+label.lbl:first-child{margin-top:2px}
+input[type="text"],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;
+  font-size:16px;background:var(--card);color:var(--text);transition:border-color .15s, box-shadow .15s}
+input[type="text"]:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(244,88,28,.18)}
+textarea{resize:vertical;min-height:58px;line-height:1.55}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer}
+input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:#fff;border:3.5px solid var(--accent);margin-top:-9px;box-shadow:0 2px 6px rgba(90,50,0,.25)}
+input[type="range"]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type="range"]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:#fff;border:3.5px solid var(--accent);box-shadow:0 2px 6px rgba(90,50,0,.25)}
+.toggleRow{display:flex;align-items:center;gap:10px;padding:12px 0 2px;cursor:pointer;font-weight:700;font-size:15px}
+.toggleRow input{width:22px;height:22px;accent-color:var(--accent);flex-shrink:0}
+
+/* ---------- chips / tabs / segments ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card2);color:var(--text);border-radius:999px;
+  padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;transition:border-color .15s, background .15s, transform .1s}
+.chip:hover{border-color:var(--accent);background:var(--card)}
+.chip:active{transform:scale(.96)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:6px}
+.tab{flex:1;border:none;background:transparent;color:var(--muted);border-radius:999px;padding:9px 4px;
+  font-weight:800;font-size:14px;cursor:pointer;min-height:42px;transition:background .15s, color .15s, box-shadow .15s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.on{background:var(--card);color:var(--text);box-shadow:var(--shadow-sm)}
+@media(max-width:400px){ .tab{font-size:12.5px} }
+.panel{display:none}.panel.on{display:block}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{border:none;background:transparent;color:var(--muted);border-radius:10px;padding:9px 2px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px;transition:background .15s,color .15s}
+.seg button.on{background:var(--teal);color:#fff;box-shadow:var(--shadow-sm)}
+
+/* ---------- color dots ---------- */
+.colorDots{display:flex;gap:11px;flex-wrap:wrap}
+.dot{width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;padding:0;min-height:38px;
+  box-shadow:inset 0 0 0 1.5px rgba(90,50,0,.14);transition:transform .12s}
+.dot:hover{transform:scale(1.1)}
+.dot.light{box-shadow:inset 0 0 0 2px rgba(90,50,0,.28)}
+.dot.on{box-shadow:0 0 0 2px var(--card), 0 0 0 4.5px var(--text);transform:scale(1.06)}
+
+/* ---------- frames ---------- */
+.frameGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+@media(max-width:400px){ .frameGrid{grid-template-columns:repeat(3,1fr)} }
+.frameBtn{position:relative;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 5px;
+  cursor:pointer;text-align:center;color:var(--text);transition:border-color .15s, background .15s, transform .1s}
+.frameBtn:hover{border-color:var(--line2)}
+.frameBtn:active{transform:scale(.97)}
+.frameBtn.on{border-color:var(--accent);background:#FFF0E4}
+@media(prefers-color-scheme:dark){.frameBtn.on{background:#3D2C1D}}
+.frameBtn.on::after{content:"✓";position:absolute;top:-8px;right:-6px;width:21px;height:21px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(90,50,0,.3)}
+.frameSw{height:42px;border-radius:8px;margin-bottom:6px;position:relative;overflow:hidden;background:#FDEBD6}
+.frameSw canvas{width:100%;height:100%;display:block}
+.frameBtn small{font-weight:700;font-size:12px}
+
+/* ---------- stickers ---------- */
+.stickerGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:400px){ .stickerGrid{grid-template-columns:repeat(5,1fr)} }
+.stickerBtn{font-size:25px;line-height:1;padding:10px 0;background:var(--card2);border:1.5px solid var(--line);
+  border-radius:14px;cursor:pointer;min-height:52px;transition:transform .1s, border-color .15s, background .15s}
+.stickerBtn:hover{border-color:var(--accent);background:var(--card)}
+.stickerBtn:active{transform:scale(.92)}
+
+/* ---------- tips ---------- */
+.tipsList{margin:0;padding:0;list-style:none;font-size:14.5px;display:grid;gap:9px}
+.tipsList li{padding-left:26px;position:relative;line-height:1.65}
+.tipsList li::before{content:"🐾";position:absolute;left:0;top:1px;font-size:13px;opacity:.85}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:36px;font-size:14.5px}
+.small{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ---------- toast / sticky bar ---------- */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+  background:#2B2118;color:#FFF6EC;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:70;white-space:nowrap;box-shadow:0 12px 28px -8px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:879px){ .toast{bottom:calc(96px + env(safe-area-inset-bottom))} }
+.stickyBar{display:none}
+@media(max-width:879px){
+  .stickyBar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:65;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb, var(--card) 88%, transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);box-shadow:0 -8px 24px -12px rgba(90,50,0,.25)}
+  .stickyBar .sb-label{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.4;flex-shrink:0}
+  .stickyBar button{flex:1;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;
+    border-radius:13px;padding:13px;font-size:16px;font-weight:800;letter-spacing:.02em;
+    box-shadow:0 8px 18px -6px rgba(244,88,28,.55)}
+  .stickyBar button:active{transform:scale(.98)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>ペット写真<br><span class="mark">スタンプメーカー</span><span class="paw" aria-hidden="true"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="21" ry="17"/><ellipse cx="18" cy="42" rx="10" ry="13" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="10" ry="14" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="10" ry="14" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="10" ry="13" transform="rotate(18 83 42)"/></svg></span></h1>
+    <p>うちの子の写真に、セリフと飾りを付けて<br>そのままシェアできる1枚にしよう。</p>
+    <div class="badges">
+      <span class="badge">🔒 写真は<b>端末の中だけ</b>で処理</span>
+      <span class="badge">📱 スマホOK</span>
+      <span class="badge">⬇️ PNGで保存</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Preview -->
+    <div class="previewCol">
+      <section class="card card-photo" aria-label="プレビュー">
+        <h2><span class="num">1</span> 写真を選ぶ</h2>
+        <label class="uploadBtn" for="fileInput">📷 写真を選ぶ・撮る</label>
+        <input id="fileInput" type="file" accept="image/*" style="display:none">
+        <div style="height:12px"></div>
+        <div class="canvasWrap">
+          <canvas id="stage" width="1080" height="1080" aria-label="編集プレビュー"></canvas>
+        </div>
+        <p class="hint">写真は指でドラッグして位置調整 ／ スタンプはドラッグで移動できます</p>
+        <div class="grid2" style="margin-top:8px">
+          <div>
+            <label class="lbl" for="zoomRange" style="margin-top:0">🔍 拡大・縮小</label>
+            <input type="range" id="zoomRange" min="100" max="300" value="100">
+          </div>
+          <div>
+            <label class="lbl" for="brightRange" style="margin-top:0">☀️ 明るさ</label>
+            <input type="range" id="brightRange" min="70" max="130" value="100">
+          </div>
+        </div>
+        <div class="rowBtns" style="margin-top:4px">
+          <button type="button" id="rotBtn">↻ 回転</button>
+          <button type="button" id="resetPosBtn">位置リセット</button>
+          <button type="button" id="demoBtn">🐱 サンプルで試す</button>
+        </div>
+      </section>
+
+      <section class="card card-save">
+        <h2><span class="num">3</span> 保存・シェアする</h2>
+        <button class="downloadBtn" id="dlBtn" type="button">⬇️ PNGでダウンロード</button>
+        <div style="height:10px"></div>
+        <button class="shareBtn" id="shareBtn" type="button">📤 シェアする（対応端末のみ）</button>
+        <p class="small" style="margin-top:12px">できあがりは正方形（1080×1080）です。X・LINE・Instagramなど、そのまま投稿できます。</p>
+      </section>
+    </div>
+
+    <!-- Controls -->
+    <div class="controlsCol">
+      <section class="card card-edit" aria-label="飾り付け">
+        <h2><span class="num">2</span> 飾り付ける</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-tab="bubble" type="button">💬 セリフ</button>
+          <button class="tab" data-tab="frame" type="button">🖼️ フレーム</button>
+          <button class="tab" data-tab="sticker" type="button">✨ スタンプ</button>
+          <button class="tab" data-tab="name" type="button">🏷️ 名前</button>
+        </div>
+
+        <!-- Bubble -->
+        <div class="panel on" id="panel-bubble">
+          <label class="lbl" for="bubbleText">セリフを入力（自由入力）</label>
+          <textarea id="bubbleText" maxlength="40" placeholder="例：ごはんまだ？">ごはんまだ？</textarea>
+          <label class="lbl">よく使うセリフ</label>
+          <div class="chips" id="presetChips"></div>
+          <label class="lbl">吹き出しの位置</label>
+          <div class="seg" id="bubblePosSeg">
+            <button type="button" data-pos="tl" class="on">↖ 左上</button>
+            <button type="button" data-pos="tr">右上 ↗</button>
+            <button type="button" data-pos="bl">↙ 左下</button>
+            <button type="button" data-pos="br">右下 ↘</button>
+          </div>
+          <label class="lbl">吹き出しの色</label>
+          <div class="colorDots" id="bubbleColors"></div>
+          <label class="lbl" for="bubbleSize">文字の大きさ</label>
+          <input type="range" id="bubbleSize" min="36" max="84" value="54">
+          <label class="toggleRow">
+            <input type="checkbox" id="bubbleOn" checked> 吹き出しを表示する
+          </label>
+        </div>
+
+        <!-- Frame -->
+        <div class="panel" id="panel-frame">
+          <label class="lbl">フレームを選ぶ</label>
+          <div class="frameGrid" id="frameGrid"></div>
+          <label class="lbl" for="frameColor">フレームの色（一部のフレーム）</label>
+          <div class="colorDots" id="frameColors"></div>
+        </div>
+
+        <!-- Sticker -->
+        <div class="panel" id="panel-sticker">
+          <label class="lbl">タップでスタンプを追加（何個でもOK）</label>
+          <div class="stickerGrid" id="stickerGrid"></div>
+          <label class="lbl" for="stickerSize">選んだスタンプの大きさ</label>
+          <input type="range" id="stickerSize" min="50" max="260" value="120">
+          <div class="rowBtns">
+            <button type="button" id="stickerRotBtn">↻ 回す</button>
+            <button type="button" id="stickerDelBtn">🗑️ 1つ消す</button>
+            <button type="button" id="stickerClearBtn">全部消す</button>
+          </div>
+          <p class="small" style="margin-top:10px">スタンプをタップすると選択できます。ドラッグで好きな場所へ。</p>
+        </div>
+
+        <!-- Name -->
+        <div class="panel" id="panel-name">
+          <label class="lbl" for="petName">ペットの名前（写真の下に大きく表示）</label>
+          <input type="text" id="petName" maxlength="12" placeholder="例：むぎ">
+          <label class="lbl">名前の色</label>
+          <div class="colorDots" id="nameColors"></div>
+          <label class="lbl" for="nameSize">名前の大きさ</label>
+          <input type="range" id="nameSize" min="40" max="110" value="72">
+          <p class="small" style="margin-top:10px">名前を空にすると非表示になります。フレームと組み合わせると、プロフィール画像っぽく仕上がります。</p>
+        </div>
+      </section>
+
+      <section class="card card-tips">
+        <h2>💡 使い方のコツ</h2>
+        <ul class="tipsList">
+          <li>顔の近くに吹き出しを置くと「しゃべってる感」が出ます</li>
+          <li>スタンプは2〜3個くらいがちょうどいいバランスです</li>
+          <li>写真はアップロードされません。このページの中だけで加工しています</li>
+        </ul>
+        <details>
+          <summary>作った画像の使い道</summary>
+          <p class="small">LINEスタンプ風の挨拶画像、XやBlueskyへの投稿、プロフィール画像、年賀状・お知らせ画像などにどうぞ。うちの子のベストショットを、ひとこと付きで届けられます。</p>
+        </details>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="stickyBar">
+  <span class="sb-label">できたら<br>保存しよう</span>
+  <button type="button" id="stickyDlBtn">⬇️ PNGでダウンロード</button>
+</div>
+<div class="toast" id="toast">保存しました 🐾</div>
+
+<script>
+(function(){
+"use strict";
+var W=1080,H=1080;
+var canvas=document.getElementById('stage');
+var ctx=canvas.getContext('2d');
+
+var state={
+  img:null, imgW:0, imgH:0,
+  zoom:1, bright:100, rot:0, offX:0, offY:0,
+  bubbleOn:true, bubbleText:'ごはんまだ？', bubblePos:'tl', bubbleColor:'#FFFFFF', bubbleSize:54,
+  frame:'paw', frameColor:'#FF6B35',
+  stickers:[], selected:-1,
+  petName:'', nameColor:'#FF6B35', nameSize:72
+};
+
+var PRESETS=['ごはんまだ？','あそぼー！','ねむい…','だいすき！','おやつちょーだい','かまって〜','まったり中…','きょうもかわいい','おかえり！','いってきます','ありがとう','がんばったね'];
+var BUBBLE_COLORS=['#FFFFFF','#FFF3B0','#FFD6E8','#C8F4DE','#D6EFFF','#FFE0CC'];
+var FRAME_COLORS=['#FF6B35','#FF6B9D','#0FB5A8','#FF9E2C','#5B8DEF','#2B2118'];
+var NAME_COLORS=['#FF6B35','#FF6B9D','#0FB5A8','#FFFFFF','#2B2118','#FF9E2C'];
+var FRAMES=[
+  {id:'none',label:'なし'},
+  {id:'simple',label:'シンプル'},
+  {id:'paw',label:'肉球'},
+  {id:'dot',label:'ドット'},
+  {id:'check',label:'チェック'},
+  {id:'heart',label:'ハート'},
+  {id:'flower',label:'お花'},
+  {id:'stripe',label:'ストライプ'}
+];
+var STICKERS=['🐾','❤️','⭐','🐟','🍖','🎀','💤','✨','🌸','😻','🐶','🐱','🦴','🌟','💕','🍓','🎈','👑'];
+
+function toast(msg){
+  var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},2200);
+}
+
+/* ---------- drawing helpers ---------- */
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function frameMargin(){ return state.frame==='none'?0:64; }
+
+function drawPaw(cx,cy,s,color,rot){
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot||0); ctx.fillStyle=color;
+  ctx.beginPath(); ctx.ellipse(0,s*0.18,s*0.34,s*0.28,0,0,Math.PI*2); ctx.fill();
+  var toes=[[-0.38,-0.18],[ -0.13,-0.32],[0.13,-0.32],[0.38,-0.18]];
+  toes.forEach(function(t){ ctx.beginPath(); ctx.ellipse(t[0]*s,t[1]*s,s*0.13,s*0.17,0,0,Math.PI*2); ctx.fill(); });
+  ctx.restore();
+}
+function drawHeart(cx,cy,s,color){
+  ctx.save(); ctx.translate(cx,cy); ctx.fillStyle=color; ctx.beginPath();
+  ctx.moveTo(0,s*0.35);
+  ctx.bezierCurveTo(-s*0.55,-s*0.05,-s*0.28,-s*0.5,0,-s*0.22);
+  ctx.bezierCurveTo(s*0.28,-s*0.5,s*0.55,-s*0.05,0,s*0.35); ctx.fill(); ctx.restore();
+}
+function drawFlower(cx,cy,s,color){
+  ctx.save(); ctx.translate(cx,cy); ctx.fillStyle=color;
+  for(var i=0;i<5;i++){ var a=i/5*Math.PI*2; ctx.beginPath(); ctx.ellipse(Math.cos(a)*s*0.28,Math.sin(a)*s*0.28,s*0.2,s*0.2,0,0,Math.PI*2); ctx.fill(); }
+  ctx.fillStyle='#FFD93D'; ctx.beginPath(); ctx.arc(0,0,s*0.16,0,Math.PI*2); ctx.fill(); ctx.restore();
+}
+
+function drawFrame(){
+  var m=frameMargin(); if(m===0) return;
+  var c=state.frameColor;
+  // base band
+  ctx.save();
+  ctx.fillStyle = (state.frame==='simple') ? '#FFFFFF' : shadeBg(c);
+  ctx.fillRect(0,0,W,m); ctx.fillRect(0,H-m,W,m); ctx.fillRect(0,0,m,H); ctx.fillRect(W-m,0,m,H);
+  var i, x, y;
+  if(state.frame==='paw'){
+    ctx.fillStyle='#FFFFFF';
+    for(i=0;i<9;i++){ drawPaw(70+i*118, m/2, 34, '#FFFFFF', (i%2? -0.2:0.2)); drawPaw(70+i*118, H-m/2, 34, '#FFFFFF', (i%2? 0.2:-0.2)); }
+    for(i=1;i<8;i++){ drawPaw(m/2, 70+i*118, 34, '#FFFFFF', 0.3); drawPaw(W-m/2, 70+i*118, 34, '#FFFFFF', -0.3); }
+    // recolor: drawPaw uses fillStyle param — redraw with white overlay effect handled by color arg above
+  } else if(state.frame==='dot'){
+    ctx.fillStyle='rgba(255,255,255,.85)';
+    for(x=32;x<W;x+=64){ [m/2].forEach(function(yy){ ctx.beginPath(); ctx.arc(x,yy,11,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(x,H-yy,11,0,Math.PI*2); ctx.fill(); }); }
+    for(y=32;y<H;y+=64){ ctx.beginPath(); ctx.arc(m/2,y,11,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(W-m/2,y,11,0,Math.PI*2); ctx.fill(); }
+  } else if(state.frame==='check'){
+    ctx.fillStyle='rgba(255,255,255,.35)';
+    for(x=0;x<W;x+=64){ if((x/64)%2===0){ ctx.fillRect(x,0,32,m); ctx.fillRect(x,H-m,32,m);} }
+    for(y=0;y<H;y+=64){ if((y/64)%2===0){ ctx.fillRect(0,y,m,32); ctx.fillRect(W-m,y,m,32);} }
+  } else if(state.frame==='heart'){
+    for(i=0;i<9;i++){ drawHeart(70+i*118, m/2, 36, '#FFFFFF'); drawHeart(70+i*118, H-m/2, 36, '#FFFFFF'); }
+    for(i=1;i<8;i++){ drawHeart(m/2, 70+i*118, 36, '#FFFFFF'); drawHeart(W-m/2, 70+i*118, 36, '#FFFFFF'); }
+  } else if(state.frame==='flower'){
+    for(i=0;i<9;i++){ drawFlower(70+i*118, m/2, 34, '#FFFFFF'); drawFlower(70+i*118, H-m/2, 34, '#FFFFFF'); }
+    for(i=1;i<8;i++){ drawFlower(m/2, 70+i*118, 34, '#FFFFFF'); drawFlower(W-m/2, 70+i*118, 34, '#FFFFFF'); }
+  } else if(state.frame==='stripe'){
+    ctx.fillStyle='rgba(255,255,255,.5)';
+    for(x=0;x<W;x+=56){ ctx.fillRect(x,0,18,m); ctx.fillRect(x,H-m,18,m); }
+    for(y=0;y<H;y+=56){ ctx.fillRect(0,y,m,18); ctx.fillRect(W-m,y,m,18); }
+  } else if(state.frame==='simple'){
+    ctx.strokeStyle=c; ctx.lineWidth=6; ctx.strokeRect(m-10,m-10,W-(m-10)*2,H-(m-10)*2);
+  }
+  ctx.restore();
+  // inner rounded border line
+  ctx.save(); ctx.strokeStyle='rgba(0,0,0,.08)'; ctx.lineWidth=3; rr(m,m,W-m*2,H-m*2,18); ctx.stroke(); ctx.restore();
+}
+function shadeBg(c){ return c; }
+
+function wrapText(text, maxW, font){
+  ctx.font=font;
+  var lines=[], cur='';
+  var chars=text.split('');
+  for(var i=0;i<chars.length;i++){
+    var test=cur+chars[i];
+    if(ctx.measureText(test).width>maxW && cur){ lines.push(cur); cur=chars[i]; } else cur=test;
+    if(chars[i]==='\n'){ lines.push(cur.slice(0,-1)); cur=''; }
+  }
+  if(cur) lines.push(cur);
+  return lines.slice(0,4);
+}
+
+function drawBubble(){
+  if(!state.bubbleOn || !state.bubbleText.trim()) return;
+  var m=frameMargin();
+  var fs=state.bubbleSize;
+  var font='800 '+fs+'px "M PLUS Rounded 1c", sans-serif';
+  var maxW=460;
+  var lines=wrapText(state.bubbleText.trim(), maxW, font);
+  ctx.font=font;
+  var tw=0; lines.forEach(function(l){ tw=Math.max(tw, ctx.measureText(l).width); });
+  var padX=34, padY=24, lineH=fs*1.25;
+  var bw=tw+padX*2, bh=lines.length*lineH+padY*2- (lineH-fs)*0.4;
+  var inset=m+26;
+  var bx,by;
+  if(state.bubblePos==='tl'){ bx=inset; by=inset; }
+  else if(state.bubblePos==='tr'){ bx=W-inset-bw; by=inset; }
+  else if(state.bubblePos==='bl'){ bx=inset; by=H-inset-bh-(state.petName?110:0); }
+  else { bx=W-inset-bw; by=H-inset-bh-(state.petName?110:0); }
+  var isTop = (state.bubblePos==='tl'||state.bubblePos==='tr');
+  var isLeft = (state.bubblePos==='tl'||state.bubblePos==='bl');
+  ctx.save();
+  ctx.shadowColor='rgba(0,0,0,.18)'; ctx.shadowBlur=14; ctx.shadowOffsetY=5;
+  ctx.fillStyle=state.bubbleColor; rr(bx,by,bw,bh,28); ctx.fill();
+  // tail
+  ctx.shadowColor='transparent';
+  ctx.beginPath();
+  var tx = isLeft ? bx+52 : bx+bw-52;
+  if(isTop){ ctx.moveTo(tx-20,by+bh-4); ctx.lineTo(tx+20,by+bh-4); ctx.lineTo(tx+(isLeft?6:26),by+bh+34); }
+  else { ctx.moveTo(tx-20,by+4); ctx.lineTo(tx+20,by+4); ctx.lineTo(tx+(isLeft?6:26),by-34); }
+  ctx.closePath(); ctx.fillStyle=state.bubbleColor; ctx.fill();
+  ctx.shadowColor='transparent';
+  ctx.fillStyle='#2B2118'; ctx.textBaseline='top'; ctx.textAlign='left';
+  lines.forEach(function(l,idx){ ctx.fillText(l, bx+padX, by+padY+idx*lineH); });
+  ctx.restore();
+}
+
+function drawName(){
+  if(!state.petName.trim()) return;
+  var m=frameMargin();
+  ctx.save();
+  var fs=state.nameSize;
+  ctx.font='800 '+fs+'px "M PLUS Rounded 1c", sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  var y=H-m-28;
+  ctx.lineWidth=Math.max(8,fs*0.18); ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.lineJoin='round';
+  ctx.strokeText(state.petName.trim(), W/2, y);
+  ctx.fillStyle=state.nameColor; ctx.fillText(state.petName.trim(), W/2, y);
+  ctx.restore();
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // bg
+  var grad=ctx.createLinearGradient(0,0,W,H); grad.addColorStop(0,'#FFE8D1'); grad.addColorStop(1,'#FFD9E8');
+  ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+  var m=frameMargin();
+  // photo area
+  ctx.save(); rr(m,m,W-m*2,H-m*2,18); ctx.clip();
+  if(state.img){
+    ctx.filter='brightness('+state.bright+'%)';
+    var iw=state.imgW, ih=state.imgH;
+    var areaW=W-m*2, areaH=H-m*2;
+    // cover-fit must use the rotated footprint, or 90°/270° turns leave gaps
+    var sideways=(state.rot%180!==0);
+    var ew=sideways?ih:iw, eh=sideways?iw:ih;
+    var scale=Math.max(areaW/ew, areaH/eh)*state.zoom;
+    ctx.translate(W/2+state.offX, H/2+state.offY);
+    ctx.rotate(state.rot*Math.PI/180);
+    ctx.drawImage(state.img, -iw*scale/2, -ih*scale/2, iw*scale, ih*scale);
+    ctx.filter='none';
+  } else {
+    ctx.fillStyle='#FFF7ED'; ctx.fillRect(m,m,W-m*2,H-m*2);
+    ctx.fillStyle='#8F6B42'; ctx.textAlign='center';
+    ctx.font='800 120px sans-serif'; ctx.fillText('🐱', W/2, H/2-40);
+    ctx.font='700 38px "M PLUS Rounded 1c", sans-serif'; ctx.fillText('写真を選んでね', W/2, H/2+70);
+    ctx.font='500 28px "M PLUS Rounded 1c", sans-serif'; ctx.fillStyle='#A37F52';
+    ctx.fillText('サンプルボタンでも試せます', W/2, H/2+118);
+  }
+  ctx.restore();
+  drawFrame();
+  drawName();
+  drawBubble();
+  // stickers
+  state.stickers.forEach(function(s,idx){
+    ctx.save(); ctx.translate(s.x,s.y); ctx.rotate(s.rot||0);
+    ctx.font=s.size+'px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.shadowColor='rgba(0,0,0,.20)'; ctx.shadowBlur=8; ctx.shadowOffsetY=3;
+    ctx.fillText(s.ch,0,0);
+    ctx.restore();
+    if(idx===state.selected){
+      ctx.save(); ctx.strokeStyle='#FF6B35'; ctx.lineWidth=5; ctx.setLineDash([14,10]);
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.size*0.62,0,Math.PI*2); ctx.stroke(); ctx.restore();
+    }
+  });
+}
+
+/* ---------- demo cat (drawn, no photo needed) ---------- */
+function makeDemo(){
+  var c=document.createElement('canvas'); c.width=900; c.height=900; var g=c.getContext('2d');
+  var gr=g.createLinearGradient(0,0,0,900); gr.addColorStop(0,'#BEE3F8'); gr.addColorStop(1,'#E6F7E3'); g.fillStyle=gr; g.fillRect(0,0,900,900);
+  g.fillStyle='#8ED081'; g.fillRect(0,700,900,200);
+  // body
+  g.fillStyle='#E8A15C'; g.beginPath(); g.ellipse(450,660,210,170,0,0,Math.PI*2); g.fill();
+  // stripes body
+  g.strokeStyle='#C97B2D'; g.lineWidth=14; g.lineCap='round';
+  [-60,0,60].forEach(function(o){ g.beginPath(); g.moveTo(450+o,540); g.lineTo(450+o,600); g.stroke(); });
+  // head
+  g.fillStyle='#F2B26B'; g.beginPath(); g.arc(450,400,190,0,Math.PI*2); g.fill();
+  // ears
+  g.fillStyle='#F2B26B'; g.beginPath(); g.moveTo(300,290); g.lineTo(270,130); g.lineTo(420,210); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(600,290); g.lineTo(630,130); g.lineTo(480,210); g.closePath(); g.fill();
+  g.fillStyle='#FFB6C9'; g.beginPath(); g.moveTo(308,262); g.lineTo(292,168); g.lineTo(378,214); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(592,262); g.lineTo(608,168); g.lineTo(522,214); g.closePath(); g.fill();
+  // tabby stripes on head
+  g.strokeStyle='#C97B2D'; g.lineWidth=13;
+  [-46,0,46].forEach(function(o){ g.beginPath(); g.moveTo(450+o,222); g.lineTo(450+o,268); g.stroke(); });
+  // eyes (green)
+  g.fillStyle='#2E9E5B'; g.beginPath(); g.ellipse(380,400,30,40,0,0,Math.PI*2); g.fill(); g.beginPath(); g.ellipse(520,400,30,40,0,0,Math.PI*2); g.fill();
+  g.fillStyle='#1A1A1A'; g.beginPath(); g.ellipse(380,400,12,30,0,0,Math.PI*2); g.fill(); g.beginPath(); g.ellipse(520,400,12,30,0,0,Math.PI*2); g.fill();
+  g.fillStyle='#fff'; g.beginPath(); g.arc(388,384,8,0,Math.PI*2); g.fill(); g.beginPath(); g.arc(528,384,8,0,Math.PI*2); g.fill();
+  // nose & mouth
+  g.fillStyle='#E56B8A'; g.beginPath(); g.moveTo(436,462); g.lineTo(464,462); g.lineTo(450,478); g.closePath(); g.fill();
+  g.strokeStyle='#8A5A2B'; g.lineWidth=6; g.beginPath(); g.arc(434,482,16,0.15*Math.PI,0.85*Math.PI); g.stroke(); g.beginPath(); g.arc(466,482,16,0.15*Math.PI,0.85*Math.PI); g.stroke();
+  // whiskers
+  g.strokeStyle='#fff'; g.lineWidth=5;
+  [[250,450,330,462],[250,490,330,478],[650,450,570,462],[650,490,570,478]].forEach(function(l){ g.beginPath(); g.moveTo(l[0],l[1]); g.lineTo(l[2],l[3]); g.stroke(); });
+  // cheeks
+  g.fillStyle='rgba(255,150,170,.45)'; g.beginPath(); g.ellipse(320,470,36,20,0,0,Math.PI*2); g.fill(); g.beginPath(); g.ellipse(580,470,36,20,0,0,Math.PI*2); g.fill();
+  var img=new Image();
+  img.onload=function(){ state.img=img; state.imgW=900; state.imgH=900; state.offX=0; state.offY=0; state.zoom=1; document.getElementById('zoomRange').value=100; draw(); };
+  img.src=c.toDataURL('image/png');
+}
+
+/* ---------- UI build ---------- */
+var chipsEl=document.getElementById('presetChips');
+PRESETS.forEach(function(p){
+  var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=p;
+  b.addEventListener('click',function(){ state.bubbleText=p; state.bubbleOn=true; document.getElementById('bubbleText').value=p; document.getElementById('bubbleOn').checked=true; draw(); });
+  chipsEl.appendChild(b);
+});
+function buildDots(elId, colors, key){
+  var el=document.getElementById(elId);
+  colors.forEach(function(col,idx){
+    var d=document.createElement('button'); d.type='button'; d.className='dot'+(idx===0?' on':'')+(col==='#FFFFFF'?' light':''); d.style.background=col; d.setAttribute('aria-label',col);
+    d.addEventListener('click',function(){ state[key]=col; el.querySelectorAll('.dot').forEach(function(x){x.classList.remove('on')}); d.classList.add('on'); draw(); });
+    el.appendChild(d);
+  });
+  // set initial to first? keep state defaults: sync
+}
+buildDots('bubbleColors', BUBBLE_COLORS, 'bubbleColor');
+buildDots('frameColors', FRAME_COLORS, 'frameColor');
+buildDots('nameColors', NAME_COLORS, 'nameColor');
+// sync initial selections to state defaults
+function syncDot(elId, val){ var el=document.getElementById(elId); var cols = elId==='bubbleColors'?BUBBLE_COLORS:(elId==='frameColors'?FRAME_COLORS:NAME_COLORS); var i=cols.indexOf(val); if(i>=0){ el.querySelectorAll('.dot').forEach(function(x,j){ x.classList.toggle('on', j===i); }); } }
+syncDot('bubbleColors', state.bubbleColor); syncDot('frameColors', state.frameColor); syncDot('nameColors', state.nameColor);
+
+var fg=document.getElementById('frameGrid');
+function paintSwatch(cv, id){
+  var g=cv.getContext('2d'); var w=cv.width, h=cv.height;
+  if(id==='none'){ g.fillStyle='#EFE7DA'; g.fillRect(0,0,w,h); g.fillStyle='#B7A586'; g.font='700 20px sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('✕', w/2, h/2+1); return; }
+  var grd=g.createLinearGradient(0,0,w,h); grd.addColorStop(0,'#FF6B35'); grd.addColorStop(1,'#FF8A3D');
+  g.fillStyle=grd; g.fillRect(0,0,w,h);
+  g.fillStyle='#FFF7ED'; g.fillRect(13,9,w-26,h-18);
+  var i;
+  if(id==='simple'){ g.strokeStyle='#FF6B35'; g.lineWidth=3; g.strokeRect(17.5,13.5,w-35,h-27); }
+  else if(id==='paw'){ for(i=0;i<4;i++){ g.save(); g.translate(12+i*((w-24)/3), 8); g.fillStyle='#fff'; g.beginPath(); g.ellipse(0,4,4.4,3.8,0,0,7); g.fill(); [[-5,-3],[-1.8,-5],[1.8,-5],[5,-3]].forEach(function(t){ g.beginPath(); g.ellipse(t[0],t[1],1.7,2.2,0,0,7); g.fill(); }); g.restore();
+    g.save(); g.translate(12+i*((w-24)/3), h-8); g.fillStyle='#fff'; g.beginPath(); g.ellipse(0,-4,4.4,3.8,0,0,7); g.fill(); [[-5,3],[-1.8,5],[1.8,5],[5,3]].forEach(function(t){ g.beginPath(); g.ellipse(t[0],t[1],1.7,2.2,0,0,7); g.fill(); }); g.restore(); } }
+  else if(id==='dot'){ g.fillStyle='rgba(255,255,255,.9)'; for(i=0;i<5;i++){ g.beginPath(); g.arc(10+i*((w-20)/4),7,2.6,0,7); g.fill(); g.beginPath(); g.arc(10+i*((w-20)/4),h-7,2.6,0,7); g.fill(); } }
+  else if(id==='check'){ g.fillStyle='rgba(255,255,255,.4)'; for(i=0;i<6;i++){ if(i%2===0){ g.fillRect(i*(w/6),0,w/12,7); g.fillRect(i*(w/6),h-7,w/12,7); } } }
+  else if(id==='heart'){ g.fillStyle='#fff'; for(i=0;i<4;i++){ var cx=13+i*((w-26)/3); [8,h-8].forEach(function(cy){ g.beginPath(); g.moveTo(cx,cy+3.4); g.bezierCurveTo(cx-5.6,cy-0.6,cx-2.8,cy-5,cx,cy-2.2); g.bezierCurveTo(cx+2.8,cy-5,cx+5.6,cy-0.6,cx,cy+3.4); g.fill(); }); } }
+  else if(id==='flower'){ for(i=0;i<4;i++){ var fx=13+i*((w-26)/3); [8,h-8].forEach(function(fy){ g.fillStyle='#fff'; for(var p=0;p<5;p++){ var a=p/5*Math.PI*2; g.beginPath(); g.arc(fx+Math.cos(a)*3,fy+Math.sin(a)*3,2.1,0,7); g.fill(); } g.fillStyle='#FFD93D'; g.beginPath(); g.arc(fx,fy,1.7,0,7); g.fill(); }); } }
+  else if(id==='stripe'){ g.fillStyle='rgba(255,255,255,.55)'; for(i=0;i<7;i++){ g.fillRect(4+i*(w/6.4),0,4.5,7); g.fillRect(4+i*(w/6.4),h-7,4.5,7); } }
+}
+FRAMES.forEach(function(f){
+  var b=document.createElement('button'); b.type='button'; b.className='frameBtn'+(f.id===state.frame?' on':'');
+  var sw=document.createElement('div'); sw.className='frameSw';
+  var cv=document.createElement('canvas'); cv.width=132; cv.height=42; sw.appendChild(cv);
+  var sm=document.createElement('small'); sm.textContent=f.label;
+  b.appendChild(sw); b.appendChild(sm);
+  paintSwatch(cv, f.id);
+  b.addEventListener('click',function(){ state.frame=f.id; fg.querySelectorAll('.frameBtn').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); draw(); });
+  fg.appendChild(b);
+});
+var sg=document.getElementById('stickerGrid');
+STICKERS.forEach(function(s){
+  var b=document.createElement('button'); b.type='button'; b.className='stickerBtn'; b.textContent=s; b.setAttribute('aria-label','スタンプ '+s);
+  b.addEventListener('click',function(){
+    var jitter=function(){ return (Math.random()*120-60); };
+    state.stickers.push({ch:s, x:W/2+jitter(), y:H/2+jitter(), size:120, rot:0});
+    state.selected=state.stickers.length-1;
+    document.getElementById('stickerSize').value=120;
+    draw(); toast('スタンプを追加しました');
+  });
+  sg.appendChild(b);
+});
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')}); t.classList.add('on');
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+    document.getElementById('panel-'+t.getAttribute('data-tab')).classList.add('on');
+  });
+});
+document.querySelectorAll('#bubblePosSeg button').forEach(function(b){
+  b.addEventListener('click',function(){ state.bubblePos=b.getAttribute('data-pos'); document.querySelectorAll('#bubblePosSeg button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); draw(); });
+});
+
+/* inputs */
+document.getElementById('bubbleText').addEventListener('input',function(e){ state.bubbleText=e.target.value; draw(); });
+document.getElementById('bubbleOn').addEventListener('change',function(e){ state.bubbleOn=e.target.checked; draw(); });
+document.getElementById('bubbleSize').addEventListener('input',function(e){ state.bubbleSize=+e.target.value; draw(); });
+document.getElementById('petName').addEventListener('input',function(e){ state.petName=e.target.value; draw(); });
+document.getElementById('nameSize').addEventListener('input',function(e){ state.nameSize=+e.target.value; draw(); });
+document.getElementById('zoomRange').addEventListener('input',function(e){ state.zoom=+e.target.value/100; draw(); });
+document.getElementById('brightRange').addEventListener('input',function(e){ state.bright=+e.target.value; draw(); });
+document.getElementById('stickerSize').addEventListener('input',function(e){ if(state.selected>=0){ state.stickers[state.selected].size=+e.target.value; draw(); } });
+document.getElementById('rotBtn').addEventListener('click',function(){ state.rot=(state.rot+90)%360; draw(); });
+document.getElementById('resetPosBtn').addEventListener('click',function(){ state.offX=0; state.offY=0; state.zoom=1; state.rot=0; document.getElementById('zoomRange').value=100; draw(); });
+document.getElementById('demoBtn').addEventListener('click',function(){ makeDemo(); toast('サンプル画像をセットしました'); });
+document.getElementById('stickerRotBtn').addEventListener('click',function(){ if(state.selected>=0){ state.stickers[state.selected].rot=((state.stickers[state.selected].rot||0)+20)%360; draw(); } });
+document.getElementById('stickerDelBtn').addEventListener('click',function(){ if(state.selected>=0){ state.stickers.splice(state.selected,1); state.selected=-1; draw(); } else toast('まずスタンプをタップして選んでね'); });
+document.getElementById('stickerClearBtn').addEventListener('click',function(){ state.stickers=[]; state.selected=-1; draw(); });
+
+/* file */
+document.getElementById('fileInput').addEventListener('change',function(e){
+  var f=e.target.files && e.target.files[0]; if(!f) return;
+  var url=URL.createObjectURL(f);
+  var img=new Image();
+  img.onload=function(){ state.img=img; state.imgW=img.naturalWidth; state.imgH=img.naturalHeight; state.offX=0; state.offY=0; state.zoom=1; state.rot=0; document.getElementById('zoomRange').value=100; draw(); toast('写真をセットしました 🐾'); };
+  img.src=url;
+});
+
+/* drag on canvas */
+var drag=null;
+function pos(e){ var r=canvas.getBoundingClientRect(); return { x:(e.clientX-r.left)/r.width*W, y:(e.clientY-r.top)/r.height*H }; }
+function hitSticker(p){ for(var i=state.stickers.length-1;i>=0;i--){ var s=state.stickers[i]; var dx=p.x-s.x, dy=p.y-s.y; if(Math.sqrt(dx*dx+dy*dy) < s.size*0.62) return i; } return -1; }
+canvas.addEventListener('pointerdown',function(e){
+  var p=pos(e); var hit=hitSticker(p);
+  if(hit>=0){ state.selected=hit; document.getElementById('stickerSize').value=state.stickers[hit].size; drag={type:'sticker', idx:hit, dx:p.x-state.stickers[hit].x, dy:p.y-state.stickers[hit].y}; }
+  else { state.selected=-1; drag={type:'photo', sx:p.x, sy:p.y, ox:state.offX, oy:state.offY}; }
+  canvas.setPointerCapture(e.pointerId); draw();
+});
+canvas.addEventListener('pointermove',function(e){
+  if(!drag) return; var p=pos(e);
+  if(drag.type==='sticker'){ var s=state.stickers[drag.idx]; s.x=Math.max(40,Math.min(W-40,p.x-drag.dx)); s.y=Math.max(40,Math.min(H-40,p.y-drag.dy)); }
+  else { state.offX=drag.ox+(p.x-drag.sx); state.offY=drag.oy+(p.y-drag.sy); }
+  draw();
+});
+canvas.addEventListener('pointerup',function(){ drag=null; });
+canvas.addEventListener('pointercancel',function(){ drag=null; });
+
+/* download & share */
+function exportBlob(cb){ canvas.toBlob(cb,'image/png'); }
+document.getElementById('dlBtn').addEventListener('click',function(){
+  // deselect for clean export
+  var prev=state.selected; state.selected=-1; draw();
+  exportBlob(function(blob){
+    state.selected=prev; draw();
+    if(!blob){ toast('保存に失敗しました'); return; }
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='pet-stamp.png'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+    toast('PNGを保存しました 🐾');
+  });
+});
+document.getElementById('stickyDlBtn').addEventListener('click',function(){
+  document.getElementById('dlBtn').click();
+});
+document.getElementById('shareBtn').addEventListener('click',function(){
+  var prev=state.selected; state.selected=-1; draw();
+  exportBlob(function(blob){
+    state.selected=prev; draw();
+    if(!blob){ toast('シェアできませんでした'); return; }
+    var file=new File([blob],'pet-stamp.png',{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:'ペット写真スタンプ', text:'うちの子のスタンプを作ったよ 🐾'}).catch(function(){});
+    } else if(navigator.share){
+      navigator.share({title:'ペット写真スタンプ', text:'うちの子のスタンプを作ったよ 🐾'}).catch(function(){});
+    } else {
+      toast('この端末はシェア非対応です。ダウンロードしてね');
+    }
+  });
+});
+
+draw();
+})();
+</script>
+</body>
+</html>
