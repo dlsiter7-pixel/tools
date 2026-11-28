@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#8e1f38" />
+<link rel="icon" href="data:," />
+<title>エロタイプ診断｜大人の恋愛・夜の性格タイプ</title>
+<meta name="description" content="10の質問に答えるだけ。あなたの恋愛・夜の性格を6タイプで診断します。結果は画像で保存・シェアできます（18歳以上向け）。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #f8f1ec;
+  --bg-soft: #f2e3da;
+  --card: #fffbf8;
+  --ink: #2f151d;
+  --ink-soft: #75505a;
+  --wine: #8e1f38;
+  --wine-deep: #67122a;
+  --wine-bright: #b03052;
+  --gold: #b8862f;
+  --gold-soft: #ecd9a8;
+  --gold-tint: rgba(184, 134, 47, .08);
+  --line: #e7d2c7;
+  --glow: rgba(142, 31, 56, .10);
+  --star: rgba(184, 134, 47, .34);
+  --shadow: 0 1px 2px rgba(103, 18, 42, .05), 0 24px 48px -24px rgba(103, 18, 42, .28);
+  --shadow-btn: 0 12px 26px -12px rgba(142, 31, 56, .55);
+  --radius: 24px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #130a0f;
+    --bg-soft: #221219;
+    --card: #20121a;
+    --ink: #f7eae5;
+    --ink-soft: #cda9b1;
+    --wine: #e2547a;
+    --wine-deep: #b93a5e;
+    --wine-bright: #ef7396;
+    --gold: #d9ab4e;
+    --gold-soft: #57451d;
+    --gold-tint: rgba(217, 171, 78, .10);
+    --line: #3d212c;
+    --glow: rgba(226, 84, 122, .16);
+    --star: rgba(236, 217, 168, .5);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 48px -24px rgba(0, 0, 0, .7);
+    --shadow-btn: 0 12px 26px -12px rgba(226, 84, 122, .45);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+::selection { background: var(--gold-soft); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+/* 夜空の気配：上部の灯りと、かすかな星屑 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(90% 46% at 50% -8%, var(--glow), transparent 70%),
+    radial-gradient(circle, var(--star) 1px, transparent 1.5px),
+    radial-gradient(circle, var(--star) 1px, transparent 1.5px);
+  background-size: 100% 100%, 110px 110px, 170px 170px;
+  background-position: 0 0, 0 0, 52px 74px;
+  opacity: .55;
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 30px 20px 64px;
+}
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn .45s ease both; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 共通 ---------- */
+.moon-badge {
+  position: relative;
+  width: 84px; height: 84px;
+  margin: 22px auto 18px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, var(--wine-bright), var(--wine) 55%, var(--wine-deep));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-btn), inset 0 1px 0 rgba(255, 255, 255, .25);
+  animation: floaty 6s ease-in-out infinite alternate;
+}
+.moon-badge::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  opacity: .55;
+}
+.moon-badge svg { width: 42px; height: 42px; fill: var(--gold-soft); }
+@keyframes floaty {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+h1.title {
+  font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+  font-weight: 800;
+  font-size: clamp(2.15rem, 9vw, 2.65rem);
+  text-align: center;
+  margin: 0 0 8px;
+  letter-spacing: .06em;
+  line-height: 1.35;
+}
+.subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: .92rem;
+  letter-spacing: .12em;
+  margin: 0 0 26px;
+}
+.subtitle::before, .subtitle::after {
+  content: "";
+  width: 34px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.subtitle::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30px 26px;
+}
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  border: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  cursor: pointer;
+  padding: 14px 18px;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .16s ease, filter .2s ease, background .2s ease, border-color .2s ease;
+}
+.btn:active { transform: scale(.985); }
+.btn-primary {
+  background: linear-gradient(160deg, var(--wine-bright), var(--wine) 55%, var(--wine-deep));
+  color: #fff;
+  box-shadow: var(--shadow-btn), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  margin-top: 10px;
+}
+.btn-gold {
+  background: linear-gradient(160deg, #d9ab4e, var(--gold) 60%, #9c7423);
+  color: #fff;
+  margin-top: 10px;
+  box-shadow: 0 12px 26px -12px rgba(184, 134, 47, .55), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+@media (hover: hover) {
+  .btn-primary:hover, .btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
+  .btn-ghost:hover { background: var(--bg-soft); }
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.note-small {
+  font-size: .82rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.65;
+}
+
+/* ---------- 年齢確認 ---------- */
+.gate-text { text-align: center; margin: 2px 0 22px; font-size: 1.02rem; }
+.gate-text strong { color: var(--wine); }
+.denied { text-align: center; }
+.denied .big { font-size: 1.15rem; font-weight: 700; margin: 0 0 8px; }
+.denied p { color: var(--ink-soft); margin: 0; }
+
+/* ---------- トップ ---------- */
+.howto {
+  display: flex; gap: 8px; justify-content: center;
+  flex-wrap: wrap; margin: 20px 0 2px;
+}
+.howto span {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: .83rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+}
+.lead { margin: 0 0 22px; }
+.type-preview { margin-top: 38px; }
+.type-preview h2 {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 0 0 6px;
+  letter-spacing: .05em;
+}
+.type-preview .preview-sub {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: .85rem;
+  margin: 0 0 16px;
+}
+.type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.type-chip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 15px;
+  transition: transform .18s ease, box-shadow .22s ease, border-color .2s ease;
+}
+@media (hover: hover) {
+  .type-chip:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--gold);
+  }
+}
+.type-chip .tname { font-weight: 900; font-size: .98rem; display: flex; align-items: center; }
+.type-chip .tcatch { font-size: .78rem; color: var(--ink-soft); line-height: 1.55; margin-top: 3px; }
+.dot {
+  flex: none;
+  width: 11px; height: 11px;
+  border-radius: 50%; margin-right: 8px;
+  box-shadow: 0 0 0 3px var(--gold-tint);
+}
+
+/* ---------- 質問 ---------- */
+.progress-row {
+  display: flex; align-items: center; gap: 14px;
+  margin: 14px 0 22px;
+}
+.progress-label { font-weight: 900; font-size: .92rem; white-space: nowrap; letter-spacing: .06em; }
+.progress-label .total { color: var(--ink-soft); font-weight: 700; }
+.progress-track {
+  flex: 1; height: 8px;
+  background: var(--bg-soft);
+  border-radius: 999px; overflow: hidden;
+  border: 1px solid var(--line);
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--wine-bright) 60%, var(--wine));
+  border-radius: 999px;
+  transition: width .45s cubic-bezier(.22, .8, .3, 1);
+}
+.q-text {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 800;
+  font-size: clamp(1.3rem, 5.6vw, 1.5rem);
+  line-height: 1.6;
+  margin: 6px 0 24px;
+}
+.q-anim { animation: qIn .42s cubic-bezier(.22, .8, .3, 1) backwards; }
+@keyframes qIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.answers { display: grid; gap: 11px; }
+.answer-btn {
+  width: 100%;
+  min-height: 58px;
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 13px;
+  animation: qIn .42s cubic-bezier(.22, .8, .3, 1) backwards;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease, color .18s ease;
+}
+.answers .answer-btn:nth-child(2) { animation-delay: .05s; }
+.answers .answer-btn:nth-child(3) { animation-delay: .1s; }
+.answers .answer-btn:nth-child(4) { animation-delay: .15s; }
+@media (hover: hover) {
+  .answer-btn:hover {
+    border-color: var(--wine);
+    background: var(--bg-soft);
+    transform: translateX(4px);
+  }
+}
+.answer-btn:active { border-color: var(--wine); background: var(--bg-soft); }
+.answer-btn.selected {
+  background: linear-gradient(160deg, var(--wine-bright), var(--wine) 60%, var(--wine-deep));
+  border-color: var(--wine-deep);
+  color: #fff;
+  transform: none;
+}
+.answer-btn .alpha {
+  flex: none;
+  width: 31px; height: 31px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  color: var(--wine);
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.answer-btn.selected .alpha {
+  background: #fff;
+  border-color: #fff;
+  color: var(--wine);
+}
+.back-btn {
+  margin-top: 20px;
+  background: none; border: none;
+  color: var(--ink-soft);
+  font-family: inherit; font-size: .95rem; font-weight: 700;
+  cursor: pointer; padding: 12px 8px; min-height: 44px;
+  transition: color .18s ease;
+}
+@media (hover: hover) { .back-btn:hover { color: var(--wine); } }
+
+/* ---------- 結果 ---------- */
+.result-head { text-align: center; margin-top: 10px; }
+.result-label {
+  font-size: .82rem; font-weight: 900;
+  color: var(--gold);
+  letter-spacing: .34em;
+  text-indent: .34em;
+}
+.result-icon {
+  width: 104px; height: 104px;
+  margin: 18px auto 14px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 6px var(--bg), 0 0 0 7.5px var(--gold), 0 18px 34px -14px rgba(0, 0, 0, .35);
+}
+.result-icon svg { width: 56px; height: 56px; }
+.result-name {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 8.4vw, 2.35rem);
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: .04em;
+}
+.result-catch {
+  font-weight: 700;
+  color: var(--wine);
+  margin: 8px 0 0;
+  font-size: 1.03rem;
+}
+#screen-result.active .rise { animation: riseIn .55s cubic-bezier(.22, .8, .3, 1) backwards; animation-delay: var(--d, 0s); }
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.result-desc { margin: 0 0 22px; }
+.result-block { margin-bottom: 22px; }
+.result-block:last-child { margin-bottom: 4px; }
+.result-block h3 {
+  font-size: .88rem; font-weight: 900;
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+  letter-spacing: .14em;
+  display: flex; align-items: center; gap: 10px;
+}
+.result-block h3::after {
+  content: "";
+  flex: 1; height: 1px;
+  background: var(--line);
+}
+.trait-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.trait-list li {
+  background: var(--bg-soft);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-weight: 500;
+  font-size: .95rem;
+  display: flex; align-items: center; gap: 11px;
+}
+.trait-list li::before {
+  content: "";
+  flex: none;
+  width: 7px; height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.pair-box {
+  border: 1.5px dashed var(--gold);
+  background: var(--gold-tint);
+  border-radius: 12px;
+  padding: 13px 15px;
+  font-size: .95rem;
+  line-height: 1.7;
+}
+.pair-box strong { color: var(--wine); }
+.bars { display: grid; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: 7.5em 1fr 2.6em; align-items: center; gap: 10px; font-size: .88rem; }
+.bar-row .bname { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.bar-fill { height: 100%; width: 0; border-radius: 999px; transition: width .9s cubic-bezier(.22, .8, .3, 1) .2s; }
+.bar-row .bpct { text-align: right; font-weight: 700; color: var(--ink-soft); }
+.result-actions { margin-top: 24px; display: grid; gap: 0; }
+.toast {
+  position: fixed; left: 50%; bottom: 28px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: var(--bg);
+  padding: 12px 22px; border-radius: 999px;
+  font-size: .9rem; font-weight: 700;
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, .4);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 50; white-space: nowrap;
+  max-width: 92vw;
+}
+.toast.show { opacity: 1; transform: translateX(-50%); }
+footer {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: .78rem;
+  margin-top: 44px;
+  letter-spacing: .06em;
+}
+footer::before {
+  content: "";
+  display: block;
+  width: 7px; height: 7px;
+  margin: 0 auto 14px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  opacity: .8;
+}
+
+@media (max-width: 380px) {
+  .wrap { padding: 22px 14px 52px; }
+  .card { padding: 24px 18px; }
+  .bar-row { grid-template-columns: 6.6em 1fr 2.6em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 年齢確認 -->
+<section class="screen active" id="screen-gate">
+  <div class="moon-badge" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"/></svg>
+  </div>
+  <h1 class="title">エロタイプ診断</h1>
+  <p class="subtitle">大人の恋愛・夜の性格タイプ診断</p>
+  <div class="card">
+    <p class="gate-text">この診断は<strong>18歳以上の大人</strong>のためのコンテンツです。<br />あなたは18歳以上ですか？</p>
+    <button class="btn btn-primary" id="btn-age-yes" type="button">はい、18歳以上です</button>
+    <button class="btn btn-ghost" id="btn-age-no" type="button">いいえ</button>
+    <p class="note-small">内容は言葉のユーモアで楽しむ診断です。回答がどこかに送信されることはありません。</p>
+  </div>
+</section>
+
+<!-- 年齢確認NG -->
+<section class="screen" id="screen-denied">
+  <div class="moon-badge" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"/></svg>
+  </div>
+  <div class="card denied">
+    <p class="big">ごめんなさい、この診断は18歳以上限定です</p>
+    <p>大人になったら、また遊びに来てくださいね。</p>
+  </div>
+</section>
+
+<!-- トップ -->
+<section class="screen" id="screen-top">
+  <div class="moon-badge" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"/></svg>
+  </div>
+  <h1 class="title">エロタイプ診断</h1>
+  <p class="subtitle">大人の恋愛・夜の性格タイプ診断</p>
+  <div class="card">
+    <p class="lead">デートの夜、ドキドキの瞬間、二人きりの時間……。10の質問に直感で答えるだけで、あなたの「夜の顔」が分かります。王様？ 小悪魔？ それとも甘えん坊？ 結果は画像で保存して、そのままシェアできます。</p>
+    <button class="btn btn-primary" id="btn-start" type="button">診断をはじめる</button>
+    <div class="howto">
+      <span>全10問</span><span>結果は6タイプ</span><span>約1分</span><span>結果画像つき</span>
+    </div>
+  </div>
+
+  <div class="type-preview">
+    <h2>結果はこの6タイプ</h2>
+    <p class="preview-sub">あなたはどのタイプ？</p>
+    <div class="type-grid" id="type-grid"></div>
+  </div>
+</section>
+
+<!-- 質問 -->
+<section class="screen" id="screen-quiz" aria-live="polite">
+  <div class="progress-row">
+    <span class="progress-label" id="progress-label">Q1 / 10</span>
+    <div class="progress-track" id="progress-track" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+  <p class="q-text" id="q-text"></p>
+  <div class="answers" id="answers"></div>
+  <button class="back-btn" id="btn-back" type="button">← 前の質問にもどる</button>
+</section>
+
+<!-- 結果 -->
+<section class="screen" id="screen-result">
+  <div class="result-head rise" style="--d:0s">
+    <div class="result-label">YOUR TYPE</div>
+    <div class="result-icon" id="result-icon"></div>
+    <h2 class="result-name" id="result-name"></h2>
+    <p class="result-catch" id="result-catch"></p>
+  </div>
+  <div class="card rise" style="margin-top:22px;--d:.12s">
+    <p class="result-desc" id="result-desc"></p>
+    <div class="result-block">
+      <h3>あなたの特徴</h3>
+      <ul class="trait-list" id="result-traits"></ul>
+    </div>
+    <div class="result-block">
+      <h3>夜の必殺技</h3>
+      <div class="pair-box" id="result-skill"></div>
+    </div>
+    <div class="result-block">
+      <h3>相性のいいタイプ</h3>
+      <div class="pair-box" id="result-pair"></div>
+    </div>
+    <div class="result-block">
+      <h3>あなたの成分</h3>
+      <div class="bars" id="result-bars"></div>
+    </div>
+  </div>
+  <div class="result-actions rise" style="--d:.24s">
+    <button class="btn btn-primary" id="btn-save-image" type="button">結果画像を保存する</button>
+    <button class="btn btn-gold" id="btn-share-x" type="button">Xで結果をシェアする</button>
+    <button class="btn btn-ghost" id="btn-retry" type="button">もう一度診断する</button>
+  </div>
+  <p class="note-small rise" style="--d:.3s">画像はこのページの中でその場で作られます。</p>
+</section>
+
+<footer>エロタイプ診断｜18歳以上向けのユーモア診断です</footer>
+</div>
+
+<canvas id="result-canvas" width="1080" height="1350" style="display:none;"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+/* ---------- タイプ定義 ---------- */
+var TYPES = {
+  king: {
+    name: "王様タイプ",
+    catch: "余裕と主導権で魅せる、夜のリーダー",
+    color: "#8e1f38",
+    desc: "どんな場面でも余裕を失わない、頼れる存在。デートの段取りから二人の時間の進め方まで、自然とリードしてしまうタイプです。その自信に惹かれる人は多いけれど、実は独占欲が強めで、好きな人の前だけちょっとワガママになるギャップも持ち味です。",
+    traits: ["リード上手で決断が早い", "余裕のある態度が色気になる", "実は独占欲が強め"],
+    skill: "低めの声で言う「今日は俺に任せろ（私に任せて）」。その一言で場の空気が変わります。",
+    pair: "甘えん坊タイプ",
+    pairText: "素直に甘えてくれる相手といると、守ってあげたい気持ちが満たされて最強の組み合わせに。"
+  },
+  devil: {
+    name: "小悪魔タイプ",
+    catch: "じらして、振り回して、気づけば夢中",
+    color: "#7a2d63",
+    desc: "相手の反応を見るのが大好きな、駆け引きの天才。近づいたと思えばふっと離れる、その絶妙な距離感に振り回される人は数知れず。でも本当は、自分から追いかけるより「追わせる」ことに喜びを感じる、計算と天然が同居したタイプです。",
+    traits: ["駆け引きとじらしの達人", "表情と仕草で空気を作る", "飽きさせない工夫が自然にできる"],
+    skill: "上目遣いのあとの「……なんでもない」。言いかけてやめる、その「間」が一番効きます。",
+    pair: "王様タイプ",
+    pairText: "余裕で受け止めてくれる王様タイプとなら、駆け引きがそのまま二人だけのゲームになります。"
+  },
+  amaenbo: {
+    name: "甘えん坊タイプ",
+    catch: "「かまって」が最強の武器になる愛され上手",
+    color: "#c2547a",
+    desc: "好きな人のそばにいるだけで幸せで、素直に甘えられるのが最大の魅力。我慢したり格好つけたりしない正直さが、相手の「守りたい」気持ちを刺激します。寂しがりな一面もあるけれど、その分、愛情表現もまっすぐで分かりやすいタイプです。",
+    traits: ["素直で愛され上手", "くっついていると安心する", "寂しがりだけど愛情表現はまっすぐ"],
+    skill: "袖をそっとつまんでの小さな「ねえ」。派手じゃないのに、なぜか一番破壊力があります。",
+    pair: "癒し系タイプ",
+    pairText: "全部受け止めてくれる癒し系タイプといると、安心して思いきり甘えられます。"
+  },
+  romantic: {
+    name: "ロマンチストタイプ",
+    catch: "雰囲気づくりは天才級、ムードの演出家",
+    color: "#31517f",
+    desc: "夜景、照明、音楽、言葉選び——「その瞬間をどう彩るか」に本気を出す演出家タイプ。記念日やサプライズの準備は誰にも負けません。気持ちが盛り上がるかどうかはムード次第という面もあり、雰囲気のいい場所では普段の何倍も大胆になれます。",
+    traits: ["ムードづくりの天才", "記念日とサプライズに強い", "言葉選びが上手で余韻を残す"],
+    skill: "完璧にセッティングされた照明とBGM。気づいたら相手の方がその気になっています。",
+    pair: "情熱家タイプ",
+    pairText: "あなたが作ったムードに、まっすぐな熱量で応えてくれる情熱家タイプと好相性。"
+  },
+  iyashi: {
+    name: "癒し系タイプ",
+    catch: "一緒にいるだけでほっとする、包容力の塊",
+    color: "#3f7a5e",
+    desc: "相手の話をじっくり聞いて、どんなことも受け止める包容力の持ち主。一緒にいると肩の力が抜ける、その安心感こそが最大の魅力です。自分から強く出ることは少ないけれど、甘えさせ上手で、気づけば相手が一番素でいられる場所になっています。",
+    traits: ["聞き上手で安心感のかたまり", "甘えさせ上手", "一緒にいると素でいられる"],
+    skill: "頭をぽんぽんしながら出す温かい飲み物。派手さはないのに、心の距離が一気に縮まります。",
+    pair: "甘えん坊タイプ",
+    pairText: "思いきり甘えてくれる甘えん坊タイプといると、あなたの包容力が一番活きます。"
+  },
+  jounetsu: {
+    name: "情熱家タイプ",
+    catch: "好きになったら一直線、熱量で押し切る",
+    color: "#c25e1e",
+    desc: "気持ちが動いたら、考えるより先に行動してしまう情熱派。駆け引きや遠回しな表現は苦手で、「好き」はストレートに伝えるタイプです。その熱量に圧倒される人もいるけれど、一途で裏表のない愛情は、刺さる人には深く刺さります。",
+    traits: ["愛情表現がストレート", "行動力があり一途", "熱量で場を引っ張る"],
+    skill: "真っ直ぐ目を見て言う「好きだ」。シンプルなのに、逃げ場のない一撃です。",
+    pair: "ロマンチストタイプ",
+    pairText: "ムードを大切にするロマンチストタイプが、あなたの熱に物語を与えてくれます。"
+  }
+};
+var TYPE_ORDER = ["king", "devil", "amaenbo", "romantic", "iyashi", "jounetsu"];
+
+/* タイプアイコン（シンプルなSVGパス） */
+var ICONS = {
+  king: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-1.6 9.2a1.5 1.5 0 0 1-1.5 1.3H6.1a1.5 1.5 0 0 1-1.5-1.3L3 8zm3.2 12.5h11.6V22H6.2v-1.5z"/></svg>',
+  devil: '<svg viewBox="0 0 24 24" fill="#fff"><path fill-rule="evenodd" d="M5.3 3.2c.4-.3 1-.1 1.2.4l.8 2.7c1.4-.9 3-1.4 4.7-1.4s3.3.5 4.7 1.4l.8-2.7c.2-.5.8-.7 1.2-.4.4.2.5.7.4 1.1l-.9 3.1c1.1 1.3 1.8 3 1.8 4.9 0 4.7-3.6 8.5-8 8.5s-8-3.8-8-8.5c0-1.9.7-3.6 1.8-4.9L4.9 4.3c-.1-.4 0-.9.4-1.1zM9.2 12.2a1.4 1.4 0 1 0 .1 2.8 1.4 1.4 0 0 0-.1-2.8zm5.6 0a1.4 1.4 0 1 0 .1 2.8 1.4 1.4 0 0 0-.1-2.8z"/></svg>',
+  amaenbo: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+  romantic: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"/><path d="M17.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6.6-1.7z"/></svg>',
+  iyashi: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.05 8.05c-2.73 2.73-2.73 7.15-.02 9.88 1.47-3.4 4.09-6.24 7.36-7.93-2.77 2.34-4.71 5.61-5.39 9.32 2.6 1.23 5.8.78 8.05-1.27C19.43 15.68 22 10.01 22 4 16.5 4 9.89 5.3 6.05 8.05z"/></svg>',
+  jounetsu: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>'
+};
+
+/* ---------- 質問（各選択肢: [文, メインタイプ, サブタイプ]） ---------- */
+var QUESTIONS = [
+  { q: "理想のデートの夜は？", a: [
+    ["予約の取れない店を、スマートにエスコート", "king", "romantic"],
+    ["予定は未定。気分で相手を振り回したい", "devil", "jounetsu"],
+    ["おうちでまったり、くっついて映画", "amaenbo", "iyashi"],
+    ["夜景の見える場所で、じっくり語らう", "romantic", "iyashi"]
+  ]},
+  { q: "相手に言われたら一番弱い一言は？", a: [
+    ["「今日、すごく頼りがいあるね」", "king", "jounetsu"],
+    ["「君には敵わないなあ」", "devil", "king"],
+    ["「ずっとそばにいてほしい」", "amaenbo", "romantic"],
+    ["「あなたといると落ち着く」", "iyashi", "romantic"]
+  ]},
+  { q: "二人きりになったときのあなたは？", a: [
+    ["主導権は自分。リードするのが好き", "king", "jounetsu"],
+    ["駆け引き開始。じらして反応を楽しむ", "devil", "romantic"],
+    ["緊張して、つい相手の顔色をうかがう", "amaenbo", "iyashi"],
+    ["雰囲気づくりから入る。照明と音楽は大事", "romantic", "devil"]
+  ]},
+  { q: "好きな人へのアプローチは？", a: [
+    ["ストレートに誘う。回りくどいのは苦手", "jounetsu", "king"],
+    ["視線と笑顔で、じわじわ距離を詰める", "devil", "romantic"],
+    ["本当は誘いたいけど、待ってしまう", "amaenbo", "iyashi"],
+    ["手料理やプレゼントで気持ちを伝える", "iyashi", "romantic"]
+  ]},
+  { q: "夜、相手の家に誘われたら？", a: [
+    ["「行く」の一択。即答する", "jounetsu", "amaenbo"],
+    ["一度は断るふりをして、反応を見る", "devil", "king"],
+    ["うれしいけど、ドキドキで眠れない", "amaenbo", "romantic"],
+    ["まずはムードのある場所で飲み直したい", "romantic", "iyashi"]
+  ]},
+  { q: "あなたの「武器」はどれ？", a: [
+    ["余裕のある態度と決断力", "king", "iyashi"],
+    ["上目遣いと小悪魔な笑顔", "devil", "amaenbo"],
+    ["包容力。何でも受け止められる", "iyashi", "king"],
+    ["一途さ。好きになったら一直線", "jounetsu", "romantic"]
+  ]},
+  { q: "理想の関係は？", a: [
+    ["自分が守ってあげたい", "king", "iyashi"],
+    ["追われるより、ちょっと追わせたい", "devil", "jounetsu"],
+    ["とにかく甘えたい・甘えられたい", "amaenbo", "iyashi"],
+    ["精神的に深くつながっていたい", "romantic", "jounetsu"]
+  ]},
+  { q: "デートで相手が遅刻。あなたの反応は？", a: [
+    ["先に店に入って、スマートに待つ", "king", "romantic"],
+    ["「お詫びに何かして？」とおねだり", "devil", "amaenbo"],
+    ["心配で何度もスマホを見ちゃう", "amaenbo", "jounetsu"],
+    ["待つ時間も含めて楽しめる", "iyashi", "romantic"]
+  ]},
+  { q: "言われてみたい言葉は？", a: [
+    ["「好きすぎて困る」", "jounetsu", "amaenbo"],
+    ["「今夜は帰したくない」", "romantic", "king"],
+    ["「一緒にいると安心する」", "iyashi", "amaenbo"],
+    ["「頼れるのはあなただけ」", "king", "devil"]
+  ]},
+  { q: "最後に、あなたの夜のモットーは？", a: [
+    ["主導権は渡さない", "king", "devil"],
+    ["じらすのが一番のスパイス", "devil", "romantic"],
+    ["気持ちが通じ合うことが一番", "romantic", "iyashi"],
+    ["考えるより、感じるタイプ", "jounetsu", "devil"]
+  ]}
+];
+
+/* ---------- 状態 ---------- */
+var current = 0;
+var answers = []; // 各問で選んだ選択肢index
+var resultType = null;
+var advancing = false;
+
+function show(id) {
+  var screens = document.querySelectorAll(".screen");
+  for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(function () { t.classList.remove("show"); }, 2400);
+}
+
+/* ---------- 年齢確認 ---------- */
+document.getElementById("btn-age-yes").addEventListener("click", function () { show("screen-top"); });
+document.getElementById("btn-age-no").addEventListener("click", function () { show("screen-denied"); });
+
+/* ---------- トップ：タイプ一覧 ---------- */
+(function buildTypeGrid() {
+  var grid = document.getElementById("type-grid");
+  TYPE_ORDER.forEach(function (key) {
+    var t = TYPES[key];
+    var div = document.createElement("div");
+    div.className = "type-chip";
+    div.innerHTML = '<div class="tname"><span class="dot" style="background:' + t.color + '"></span>' + t.name + '</div><div class="tcatch">' + t.catch + "</div>";
+    grid.appendChild(div);
+  });
+})();
+
+document.getElementById("btn-start").addEventListener("click", function () {
+  current = 0;
+  answers = [];
+  advancing = false;
+  renderQuestion();
+  show("screen-quiz");
+});
+
+/* ---------- 質問 ---------- */
+var ALPHAS = ["A", "B", "C", "D"];
+function renderQuestion() {
+  var item = QUESTIONS[current];
+  var label = document.getElementById("progress-label");
+  label.innerHTML = "";
+  label.appendChild(document.createTextNode("Q" + (current + 1)));
+  var total = document.createElement("span");
+  total.className = "total";
+  total.textContent = " / " + QUESTIONS.length;
+  label.appendChild(total);
+  document.getElementById("progress-fill").style.width = (current / QUESTIONS.length * 100) + "%";
+  document.getElementById("progress-track").setAttribute("aria-valuenow", String(current));
+  var qText = document.getElementById("q-text");
+  qText.textContent = item.q;
+  qText.classList.remove("q-anim");
+  void qText.offsetWidth;
+  qText.classList.add("q-anim");
+  document.getElementById("btn-back").style.visibility = current === 0 ? "hidden" : "visible";
+  var box = document.getElementById("answers");
+  box.innerHTML = "";
+  item.a.forEach(function (opt, idx) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "answer-btn";
+    b.innerHTML = '<span class="alpha">' + ALPHAS[idx] + "</span><span></span>";
+    b.querySelector("span:last-child").textContent = opt[0];
+    b.addEventListener("click", function () {
+      if (advancing) return;
+      advancing = true;
+      b.classList.add("selected");
+      answers[current] = idx;
+      setTimeout(function () {
+        advancing = false;
+        current++;
+        if (current < QUESTIONS.length) {
+          renderQuestion();
+        } else {
+          document.getElementById("progress-fill").style.width = "100%";
+          document.getElementById("progress-track").setAttribute("aria-valuenow", String(QUESTIONS.length));
+          showResult();
+        }
+      }, 300);
+    });
+    box.appendChild(b);
+  });
+}
+document.getElementById("btn-back").addEventListener("click", function () {
+  if (advancing) return;
+  if (current > 0) { current--; renderQuestion(); }
+});
+
+/* ---------- 結果 ---------- */
+function computeScores() {
+  var scores = {};
+  TYPE_ORDER.forEach(function (k) { scores[k] = 0; });
+  answers.forEach(function (choiceIdx, qi) {
+    var opt = QUESTIONS[qi].a[choiceIdx];
+    scores[opt[1]] += 2;
+    if (opt[2]) scores[opt[2]] += 1;
+  });
+  return scores;
+}
+
+function showResult() {
+  var scores = computeScores();
+  var best = TYPE_ORDER[0], bestVal = -1;
+  TYPE_ORDER.forEach(function (k) {
+    if (scores[k] > bestVal) { bestVal = scores[k]; best = k; }
+  });
+  resultType = best;
+  var t = TYPES[best];
+
+  var icon = document.getElementById("result-icon");
+  icon.style.background = t.color;
+  icon.innerHTML = ICONS[best];
+  document.getElementById("result-name").textContent = t.name;
+  document.getElementById("result-catch").textContent = t.catch;
+  document.getElementById("result-desc").textContent = t.desc;
+
+  var traits = document.getElementById("result-traits");
+  traits.innerHTML = "";
+  t.traits.forEach(function (tr) {
+    var li = document.createElement("li");
+    li.textContent = tr;
+    traits.appendChild(li);
+  });
+  document.getElementById("result-skill").textContent = t.skill;
+  var pairBox = document.getElementById("result-pair");
+  pairBox.innerHTML = "";
+  var pairStrong = document.createElement("strong");
+  pairStrong.textContent = t.pair + "：";
+  pairBox.appendChild(pairStrong);
+  pairBox.appendChild(document.createTextNode(t.pairText));
+
+  /* 成分バー（上位3タイプ） */
+  var total = 0;
+  TYPE_ORDER.forEach(function (k) { total += scores[k]; });
+  var sorted = TYPE_ORDER.slice().sort(function (a, b) { return scores[b] - scores[a]; }).slice(0, 3);
+  var bars = document.getElementById("result-bars");
+  bars.innerHTML = "";
+  var fills = [];
+  sorted.forEach(function (k) {
+    var pct = Math.round(scores[k] / total * 100);
+    var row = document.createElement("div");
+    row.className = "bar-row";
+    row.innerHTML = '<span class="bname"></span><div class="bar-track"><div class="bar-fill" style="background:' + TYPES[k].color + '"></div></div><span class="bpct">' + pct + "%</span>";
+    row.querySelector(".bname").textContent = TYPES[k].name;
+    bars.appendChild(row);
+    fills.push({ el: row.querySelector(".bar-fill"), pct: pct });
+  });
+
+  show("screen-result");
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      fills.forEach(function (f) { f.el.style.width = f.pct + "%"; });
+    });
+  });
+}
+
+document.getElementById("btn-retry").addEventListener("click", function () {
+  current = 0;
+  answers = [];
+  resultType = null;
+  advancing = false;
+  show("screen-top");
+});
+
+/* ---------- シェア ---------- */
+function shareText() {
+  var t = TYPES[resultType];
+  return "私は「" + t.name + "」でした！\n" + t.catch + "\n#エロタイプ診断";
+}
+document.getElementById("btn-share-x").addEventListener("click", function () {
+  if (!resultType) return;
+  var url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText());
+  window.open(url, "_blank", "noopener");
+});
+
+/* ---------- 結果画像（Canvas） ---------- */
+function wrapText(ctx, text, maxWidth) {
+  var lines = [], line = "";
+  for (var i = 0; i < text.length; i++) {
+    var test = line + text[i];
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = text[i];
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawResultImage() {
+  var t = TYPES[resultType];
+  var canvas = document.getElementById("result-canvas");
+  var ctx = canvas.getContext("2d");
+  var W = 1080, H = 1350;
+
+  /* 背景 */
+  ctx.fillStyle = "#1d1116";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = t.color;
+  ctx.fillRect(0, 0, W, 340);
+  /* 装飾の円 */
+  ctx.globalAlpha = 0.14;
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.arc(940, 90, 190, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(80, 1290, 150, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  /* 星屑 */
+  ctx.fillStyle = "#ecd9a8";
+  var stars = [[120, 420], [950, 470], [180, 1080], [905, 1010], [90, 700], [985, 760], [240, 1210], [840, 1240]];
+  stars.forEach(function (s, i) {
+    ctx.globalAlpha = 0.35 + (i % 3) * 0.2;
+    ctx.beginPath(); ctx.arc(s[0], s[1], i % 2 ? 3 : 4.5, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
+  /* 金の二重フレーム */
+  ctx.strokeStyle = "rgba(217, 171, 78, .85)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(30, 30, W - 60, H - 60);
+  ctx.strokeStyle = "rgba(217, 171, 78, .4)";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(44, 44, W - 88, H - 88);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f3d9a4";
+  ctx.font = "700 40px 'Zen Kaku Gothic New', sans-serif";
+  ctx.fillText("エ ロ タ イ プ 診 断", W / 2, 108);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "500 30px 'Zen Kaku Gothic New', sans-serif";
+  ctx.fillText("大人の恋愛・夜の性格タイプ", W / 2, 162);
+
+  /* タイプ名バッジ */
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.arc(W / 2, 268, 52, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#f3d9a4";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(W / 2, 268, 62, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = t.color;
+  ctx.font = "900 58px 'Zen Kaku Gothic New', sans-serif";
+  ctx.fillText(t.name.charAt(0), W / 2, 290);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 96px 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif";
+  ctx.fillText("私は「" + t.name + "」", W / 2, 500);
+
+  ctx.fillStyle = t.color === "#31517f" ? "#8fb4e8" : "#f0a8bc";
+  ctx.font = "700 42px 'Zen Kaku Gothic New', sans-serif";
+  var catchLines = wrapText(ctx, t.catch, W - 180);
+  catchLines.forEach(function (ln, i) {
+    ctx.fillText(ln, W / 2, 580 + i * 58);
+  });
+
+  /* 説明文 */
+  ctx.fillStyle = "#f6e8e4";
+  ctx.font = "400 33px 'Zen Kaku Gothic New', sans-serif";
+  var descLines = wrapText(ctx, t.desc, W - 170).slice(0, 8);
+  descLines.forEach(function (ln, i) {
+    ctx.fillText(ln, W / 2, 730 + i * 52);
+  });
+
+  /* 特徴 */
+  var traitY = 730 + descLines.length * 52 + 46;
+  ctx.fillStyle = "#f3d9a4";
+  ctx.font = "900 30px 'Zen Kaku Gothic New', sans-serif";
+  ctx.fillText("― 特徴 ―", W / 2, traitY);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "500 34px 'Zen Kaku Gothic New', sans-serif";
+  t.traits.forEach(function (tr, i) {
+    ctx.fillText("・" + tr, W / 2, traitY + 52 + i * 50);
+  });
+
+  /* 相性 */
+  var pairY = traitY + 52 + t.traits.length * 50 + 30;
+  ctx.fillStyle = "#f3d9a4";
+  ctx.font = "700 34px 'Zen Kaku Gothic New', sans-serif";
+  ctx.fillText("相性のいいタイプ：" + t.pair, W / 2, pairY);
+
+  /* フッター */
+  ctx.fillStyle = "#8d6d75";
+  ctx.font = "500 26px 'Zen Kaku Gothic New', sans-serif";
+  ctx.fillText("エロタイプ診断｜10の質問で分かる、あなたの夜の顔", W / 2, H - 72);
+
+  return canvas;
+}
+
+function canvasToBlobPromise(canvas) {
+  return new Promise(function (resolve) { canvas.toBlob(resolve, "image/png"); });
+}
+
+document.getElementById("btn-save-image").addEventListener("click", function () {
+  if (!resultType) return;
+  var draw = function () {
+    var canvas = drawResultImage();
+    canvasToBlobPromise(canvas).then(function (blob) {
+      if (!blob) { toast("画像を作れませんでした"); return; }
+      var file = new File([blob], "erotype-result.png", { type: "image/png" });
+      /* 対応環境では共有シートを優先 */
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "エロタイプ診断 結果" }).catch(function () {});
+        return;
+      }
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "erotype-result.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      toast("結果画像を保存しました");
+    });
+  };
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(draw);
+  } else {
+    draw();
+  }
+});
+</script>
+</body>
+</html>
