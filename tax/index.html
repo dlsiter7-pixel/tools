@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0b5fa5" />
 <link rel="icon" href="data:," />
-<title>副業・初めての確定申告ナビ｜申告いる？いらない？がすぐ分かる</title>
-<meta name="description" content="副業を始めた会社員と、初めての個人事業主・フリーランスのための確定申告ナビ。かんたん診断で「申告がいる・いらない」の目安が分かり、あなた専用の必要書類チェックリストと経費の○×早見表が作れます（無料）。" />
+<title>副業・初めての確定申告ナビ｜申告いる？いらない？をゲームみたいに楽しく診断</title>
+<meta name="description" content="確定申告が分からない・怖い人の最初の一歩を、ゲームみたいに楽しくする準備ツール。診断・経費クイズ・チェックリストクエスト・青色と白色の比較シミュレーションまで全部入り（無料・登録不要）。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -25,13 +25,17 @@
   --green-soft: #e3f5ec;
   --amber: #e8930c;
   --amber-soft: #fdf1de;
+  --coral: #ff7a59;
+  --coral-soft: #ffe9e2;
   --red: #d64545;
   --red-soft: #fdecec;
+  --gold: #c99612;
+  --gold-soft: #fdf6da;
   --line: #cfe2ef;
   --chip: #eef6fb;
   --shadow: 0 1px 2px rgba(11, 95, 165, .06), 0 24px 48px -24px rgba(11, 95, 165, .28);
   --shadow-btn: 0 12px 26px -12px rgba(11, 116, 201, .55);
-  --radius: 20px;
+  --radius: 24px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -47,8 +51,12 @@
     --green-soft: #123c2c;
     --amber: #f5ac33;
     --amber-soft: #40300f;
+    --coral: #ff9a80;
+    --coral-soft: #452a20;
     --red: #ff7b7b;
     --red-soft: #452020;
+    --gold: #e8c33c;
+    --gold-soft: #3d3410;
     --line: #23507a;
     --chip: #12334f;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 48px -24px rgba(0, 0, 0, .7);
@@ -78,7 +86,8 @@ body::before {
   z-index: 0;
   background:
     radial-gradient(90% 40% at 50% -8%, rgba(11, 116, 201, .16), transparent 70%),
-    radial-gradient(60% 30% at 90% 30%, rgba(29, 158, 108, .10), transparent 70%);
+    radial-gradient(60% 30% at 90% 30%, rgba(29, 158, 108, .10), transparent 70%),
+    radial-gradient(40% 24% at 8% 55%, rgba(255, 122, 89, .08), transparent 70%);
 }
 .wrap {
   position: relative;
@@ -90,30 +99,22 @@ body::before {
 h1, h2, h3, .rounded { font-family: "M PLUS Rounded 1c", "Zen Kaku Gothic New", sans-serif; }
 
 /* ---------- ヒーロー ---------- */
-.hero-badge {
-  width: 84px; height: 84px;
-  margin: 10px auto 16px;
-  border-radius: 24px;
-  background: linear-gradient(155deg, var(--blue), var(--blue-deep) 55%, var(--green));
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--shadow-btn), inset 0 1px 0 rgba(255, 255, 255, .3);
-}
-.hero-badge svg { width: 46px; height: 46px; fill: #fff; }
 h1.title {
   text-align: center;
-  font-size: clamp(1.7rem, 7.4vw, 2.3rem);
+  font-size: clamp(1.65rem, 7.2vw, 2.25rem);
   font-weight: 800;
-  line-height: 1.35;
-  margin: 0 0 6px;
+  line-height: 1.4;
+  margin: 6px 0 8px;
   letter-spacing: .01em;
 }
 h1.title .accent { color: var(--blue-deep); }
+h1.title .accent2 { color: var(--coral); }
 .lead {
   text-align: center;
   color: var(--ink-soft);
-  font-size: .98rem;
+  font-size: .97rem;
   margin: 0 auto 8px;
-  max-width: 30em;
+  max-width: 32em;
 }
 .hero-points {
   display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
@@ -127,6 +128,42 @@ h1.title .accent { color: var(--blue-deep); }
   font-size: .82rem; font-weight: 700;
 }
 .hero-points li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+.about-box {
+  margin-top: 20px;
+  background: var(--card);
+  border: 1.5px dashed var(--blue);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-size: .9rem;
+  box-shadow: var(--shadow);
+}
+.about-box b { color: var(--blue-deep); }
+
+/* ---------- 猫キャラ＋吹き出し ---------- */
+.cat-row { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 16px; }
+.cat-row .cat-face { flex: 0 0 auto; width: 62px; height: 62px; filter: drop-shadow(0 4px 8px rgba(23, 50, 74, .18)); }
+.cat-row.big .cat-face { width: 76px; height: 76px; }
+.bubble {
+  position: relative; flex: 1;
+  background: var(--green-soft);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: .9rem; line-height: 1.7;
+}
+.bubble::before {
+  content: ""; position: absolute; left: -9px; top: 22px;
+  width: 16px; height: 16px;
+  background: var(--green-soft);
+  border-left: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line);
+  transform: rotate(45deg);
+  border-bottom-left-radius: 4px;
+}
+.bubble b { color: var(--green); }
+.cat-eyes { transform-box: fill-box; transform-origin: center; animation: catblink 4.6s infinite; }
+@keyframes catblink { 0%, 91%, 100% { transform: scaleY(1); } 94.5% { transform: scaleY(.08); } }
+.cat-bob { animation: catbob 3.2s ease-in-out infinite; }
+@keyframes catbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 
 /* ---------- カード共通 ---------- */
 .card {
@@ -143,13 +180,12 @@ h1.title .accent { color: var(--blue-deep); }
 .card > h2 .num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 1.7em; height: 1.7em; border-radius: 50%;
-  background: var(--blue-deep); color: #fff;
+  background: linear-gradient(150deg, var(--blue), var(--blue-deep));
+  color: #fff;
   font-size: .82em; margin-right: .45em; vertical-align: .08em;
 }
 .card .sub { color: var(--ink-soft); font-size: .9rem; margin: 0 0 16px; }
-.note {
-  font-size: .8rem; color: var(--ink-soft); margin-top: 14px;
-}
+.note { font-size: .8rem; color: var(--ink-soft); margin-top: 14px; }
 .btn {
   appearance: none; border: 0; cursor: pointer;
   font-family: inherit; font-weight: 800; font-size: 1rem;
@@ -160,20 +196,43 @@ h1.title .accent { color: var(--blue-deep); }
 }
 .btn:hover { filter: brightness(1.06); }
 .btn:active { transform: scale(.97); }
-.btn:focus-visible, .opt:focus-visible, .tab:focus-visible, summary:focus-visible, .check-item input:focus-visible {
+.btn:focus-visible, .opt:focus-visible, .tab:focus-visible, summary:focus-visible,
+.check-item input:focus-visible, .field input:focus-visible, .field select:focus-visible {
   outline: 3px solid var(--amber); outline-offset: 2px;
 }
 .btn.ghost {
   background: var(--chip); color: var(--blue-deep);
   box-shadow: none; border: 1.5px solid var(--line);
 }
+.btn.green { background: linear-gradient(160deg, var(--green), #157a52); box-shadow: 0 12px 26px -12px rgba(29, 158, 108, .55); }
 .btn.small { font-size: .88rem; padding: 9px 18px; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
-/* ---------- カウントダウン ---------- */
-.count-big {
-  text-align: center; padding: 8px 0 2px;
+/* ---------- 入力フォーム ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 800; font-size: .92rem; margin-bottom: 5px; }
+.field label small { font-weight: 500; color: var(--ink-soft); font-size: .8rem; }
+.field input, .field select {
+  width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--chip); border: 2px solid var(--line); border-radius: 12px;
+  padding: 11px 14px;
 }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 420px) { .field-row { grid-template-columns: 1fr; } }
+.big-num {
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  font-size: clamp(2rem, 9.5vw, 2.9rem);
+  font-weight: 800; line-height: 1.15; color: var(--blue-deep);
+}
+.big-num small { font-size: .42em; font-weight: 700; }
+.result-panel {
+  border: 2px solid var(--line); border-radius: 16px;
+  background: var(--chip); padding: 16px; margin-top: 16px;
+}
+.result-panel.good { border-color: var(--green); background: var(--green-soft); }
+
+/* ---------- カウントダウン ---------- */
+.count-big { text-align: center; padding: 8px 0 2px; }
 .count-big .days {
   font-family: "M PLUS Rounded 1c", sans-serif;
   font-size: clamp(3.2rem, 15vw, 4.6rem);
@@ -187,10 +246,7 @@ h1.title .accent { color: var(--blue-deep); }
   padding: 10px 2px; border-top: 1.5px dashed var(--line);
 }
 .schedule li:first-child { border-top: 0; }
-.schedule .date {
-  flex: 0 0 auto; font-weight: 900; color: var(--blue-deep);
-  font-size: .92rem; min-width: 7.5em;
-}
+.schedule .date { flex: 0 0 auto; font-weight: 900; color: var(--blue-deep); font-size: .92rem; min-width: 7.5em; }
 .schedule .what { font-size: .92rem; }
 .schedule .what b { font-weight: 900; }
 .pill {
@@ -198,12 +254,12 @@ h1.title .accent { color: var(--blue-deep); }
   border-radius: 999px; padding: 1px 9px; margin-left: 6px; vertical-align: .15em;
 }
 .pill.plan { background: var(--amber-soft); color: var(--amber); }
-.pill.done { background: var(--green-soft); color: var(--green); }
+.pill.now { background: var(--coral-soft); color: var(--coral); }
 
 /* ---------- 診断 ---------- */
-.q-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.q-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .q-progress .bar {
-  flex: 1; height: 10px; border-radius: 999px; background: var(--chip);
+  flex: 1; height: 12px; border-radius: 999px; background: var(--chip);
   overflow: hidden; border: 1px solid var(--line);
 }
 .q-progress .bar i {
@@ -236,12 +292,14 @@ h1.title .accent { color: var(--blue-deep); }
 .fade { animation: fadeIn .35s ease both; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-/* 結果 */
-.verdict {
-  border-radius: 16px; padding: 18px 16px; text-align: center; margin-bottom: 16px;
-  border: 2px solid;
+/* 結果（結論ドン） */
+.verdict { border-radius: 18px; padding: 22px 16px; text-align: center; margin-bottom: 16px; border: 2.5px solid; }
+.verdict .v-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; margin: 0 0 4px; opacity: .75; }
+.verdict .v-title {
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  font-size: clamp(1.75rem, 8.4vw, 2.35rem);
+  font-weight: 800; line-height: 1.35; margin: 0;
 }
-.verdict .v-title { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 1.35rem; font-weight: 800; line-height: 1.45; margin: 0; }
 .verdict.need { background: var(--red-soft); border-color: var(--red); }
 .verdict.need .v-title { color: var(--red); }
 .verdict.refund { background: var(--green-soft); border-color: var(--green); }
@@ -268,16 +326,31 @@ h1.title .accent { color: var(--blue-deep); }
   border-top: 1.5px dashed var(--line); padding-top: 12px; margin-top: 18px;
 }
 
-/* ---------- チェックリスト ---------- */
+/* ---------- チェックリスト（クエスト） ---------- */
+.level-box {
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(140deg, var(--gold-soft), var(--chip));
+  border: 2px solid var(--gold); border-radius: 16px;
+  padding: 12px 16px; margin-bottom: 14px;
+}
+.lv-badge {
+  flex: 0 0 auto; text-align: center;
+  background: var(--card); border: 2px solid var(--gold); border-radius: 14px;
+  padding: 6px 12px; line-height: 1.3;
+}
+.lv-badge .lv { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--gold); display: block; }
+.lv-badge .lv-name { font-size: .72rem; font-weight: 800; }
+.level-box .xp-wrap { flex: 1; }
+.level-box .xp-label { font-size: .8rem; font-weight: 800; margin-bottom: 4px; }
 .progress-line { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.progress-line .bar {
-  flex: 1; height: 12px; border-radius: 999px; background: var(--chip);
+.progress-line .bar, .level-box .bar {
+  flex: 1; height: 12px; border-radius: 999px; background: var(--card);
   overflow: hidden; border: 1px solid var(--line);
 }
-.progress-line .bar i {
+.progress-line .bar i, .level-box .bar i {
   display: block; height: 100%; width: 0;
-  background: linear-gradient(90deg, var(--green), var(--blue));
-  transition: width .35s ease;
+  background: linear-gradient(90deg, var(--amber), var(--gold));
+  transition: width .45s ease;
 }
 .progress-line .pct { font-weight: 900; color: var(--blue-deep); min-width: 3.2em; text-align: right; }
 .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -287,9 +360,10 @@ h1.title .accent { color: var(--blue-deep); }
   padding: 11px 14px; cursor: pointer;
 }
 .check-item input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--green); flex: 0 0 auto; cursor: pointer; }
-.check-item .ci-body { font-size: .93rem; line-height: 1.6; }
+.check-item .ci-body { font-size: .93rem; line-height: 1.6; flex: 1; }
 .check-item .ci-body b { font-weight: 800; }
 .check-item .ci-body small { display: block; color: var(--ink-soft); font-size: .8rem; }
+.check-item .xp { flex: 0 0 auto; font-size: .72rem; font-weight: 900; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 1px 8px; margin-top: 3px; }
 .check-item.checked { opacity: .62; }
 .check-item.checked .ci-body b { text-decoration: line-through; }
 .check-warn {
@@ -298,6 +372,14 @@ h1.title .accent { color: var(--blue-deep); }
 }
 .check-warn.show { display: block; }
 .check-warn b { color: var(--amber); }
+.cert {
+  display: none; margin-top: 18px; text-align: center;
+  border: 3px double var(--gold); border-radius: 14px;
+  background: var(--gold-soft); padding: 20px 16px;
+}
+.cert.show { display: block; animation: fadeIn .45s ease both; }
+.cert .cert-title { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--gold); margin: 0 0 4px; }
+.cert p { margin: 4px 0; font-size: .92rem; }
 
 /* ---------- 経費表 ---------- */
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -321,6 +403,96 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
 .exp-panel.active { display: block; animation: fadeIn .3s ease both; }
 .legend { font-size: .82rem; color: var(--ink-soft); margin-top: 12px; }
 
+/* ---------- 経費クイズ ---------- */
+.quiz-card {
+  border: 2.5px solid var(--blue); border-radius: 18px;
+  background: linear-gradient(160deg, var(--bg-soft), var(--card));
+  padding: 22px 18px; text-align: center; overflow: hidden;
+}
+.quiz-card .qz-count { font-size: .8rem; font-weight: 800; color: var(--ink-soft); letter-spacing: .08em; }
+.quiz-card .qz-item { font-family: "M PLUS Rounded 1c", sans-serif; font-size: clamp(1.3rem, 6vw, 1.65rem); font-weight: 800; line-height: 1.45; margin: 8px 0 4px; }
+.quiz-card .qz-sub { font-size: .88rem; color: var(--ink-soft); margin: 0 0 6px; }
+.quiz-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.quiz-btn {
+  appearance: none; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 1.05rem;
+  border-radius: 16px; padding: 16px 8px; border: 2.5px solid;
+  transition: transform .12s ease, filter .12s ease;
+}
+.quiz-btn:active { transform: scale(.96); }
+.quiz-btn:disabled { opacity: .55; cursor: default; }
+.quiz-btn.yes { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.quiz-btn.no { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+.quiz-btn .qb-sub { display: block; font-size: .75rem; font-weight: 700; margin-top: 2px; opacity: .8; }
+.quiz-fb { margin-top: 16px; text-align: left; border-radius: 14px; padding: 13px 16px; font-size: .92rem; display: none; }
+.quiz-fb.show { display: block; animation: fadeIn .3s ease both; }
+.quiz-fb.right { background: var(--green-soft); border: 2px solid var(--green); }
+.quiz-fb.wrong { background: var(--red-soft); border: 2px solid var(--red); }
+.quiz-fb .fb-head { font-weight: 900; font-size: 1.02rem; }
+.slide-out-l { animation: slideOutL .28s ease both; }
+.slide-out-r { animation: slideOutR .28s ease both; }
+@keyframes slideOutL { to { opacity: 0; transform: translateX(-46px) rotate(-3deg); } }
+@keyframes slideOutR { to { opacity: 0; transform: translateX(46px) rotate(3deg); } }
+
+/* ---------- シミュレーション比較 ---------- */
+.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.sim-col { border: 2px solid var(--line); border-radius: 16px; padding: 14px; text-align: center; background: var(--card); }
+.sim-col.blue { border-color: var(--blue); background: var(--bg-soft); }
+.sim-col .sc-name { font-weight: 900; font-size: .95rem; }
+.sim-col .sc-tax { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: clamp(1.35rem, 6.4vw, 1.8rem); line-height: 1.25; color: var(--ink); }
+.sim-col.blue .sc-tax { color: var(--blue-deep); }
+.sim-col .sc-sub { font-size: .76rem; color: var(--ink-soft); line-height: 1.55; }
+.sim-diff {
+  margin-top: 14px; text-align: center; border-radius: 16px;
+  background: linear-gradient(140deg, var(--green-soft), var(--gold-soft));
+  border: 2px solid var(--green); padding: 14px;
+}
+.sim-diff .sd-num { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: clamp(1.7rem, 8vw, 2.3rem); color: var(--green); line-height: 1.2; }
+
+/* ---------- カレンダー ---------- */
+.timeline { list-style: none; margin: 6px 0 0; padding: 0 0 0 6px; }
+.timeline li {
+  position: relative; padding: 0 0 18px 26px;
+  border-left: 3px solid var(--line);
+}
+.timeline li:last-child { padding-bottom: 2px; }
+.timeline li::before {
+  content: ""; position: absolute; left: -9px; top: 6px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--card); border: 3px solid var(--blue);
+}
+.timeline li.now { border-left-color: var(--coral); }
+.timeline li.now::before { border-color: var(--coral); background: var(--coral-soft); }
+.timeline .tl-month { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 1.05rem; }
+.timeline ul { margin: 2px 0 0; padding-left: 1.2em; font-size: .9rem; }
+.timeline ul li { border: 0; padding: 0; }
+.timeline ul li::before { display: none; }
+
+/* ---------- データ取り込み ---------- */
+.drop-zone {
+  border: 2.5px dashed var(--blue); border-radius: 16px;
+  padding: 20px 16px; text-align: center; background: var(--chip);
+  font-size: .92rem;
+}
+.privacy-box {
+  background: var(--green-soft); border: 2px solid var(--green); border-radius: 14px;
+  padding: 12px 16px; font-size: .9rem; margin-bottom: 16px;
+}
+.privacy-box b { color: var(--green); }
+table.txn { width: 100%; border-collapse: collapse; font-size: .85rem; }
+table.txn th, table.txn td { padding: 7px 6px; border-bottom: 1.5px solid var(--line); text-align: left; vertical-align: top; }
+table.txn th { font-size: .75rem; color: var(--ink-soft); }
+table.txn td.amt { text-align: right; font-weight: 700; white-space: nowrap; }
+table.txn select { font-family: inherit; font-size: .8rem; max-width: 9.5em; }
+.cand {
+  display: inline-block; font-size: .68rem; font-weight: 900; color: var(--gold);
+  background: var(--gold-soft); border-radius: 999px; padding: 0 7px; margin-left: 5px; vertical-align: .12em;
+}
+.txn-scroll { overflow-x: auto; margin-top: 12px; }
+.del-btn {
+  appearance: none; border: 0; background: none; cursor: pointer;
+  color: var(--red); font-weight: 900; font-size: .95rem; padding: 2px 6px;
+}
+
 /* ---------- 辞典 ---------- */
 details.word {
   border: 1.5px solid var(--line); border-radius: 14px;
@@ -336,6 +508,19 @@ details.word[open ] summary::after { content: "－"; }
 details.word .w-body { padding: 0 16px 14px; font-size: .9rem; color: var(--ink); }
 details.word .w-body p { margin: 0; }
 
+/* ---------- 会計ソフト導線 ---------- */
+.soft-grid { display: grid; gap: 12px; margin-top: 6px; }
+.soft-card {
+  display: block; text-decoration: none; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px;
+  background: var(--chip); transition: border-color .15s ease, transform .12s ease;
+}
+.soft-card:hover { border-color: var(--blue); }
+.soft-card:active { transform: scale(.99); }
+.soft-card .sf-name { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 1.12rem; color: var(--blue-deep); }
+.soft-card .sf-desc { font-size: .88rem; color: var(--ink-soft); margin-top: 2px; }
+.soft-card .sf-go { font-size: .82rem; font-weight: 800; color: var(--green); margin-top: 6px; display: block; }
+
 /* ---------- フッター ---------- */
 footer { margin-top: 34px; font-size: .8rem; color: var(--ink-soft); }
 footer .disclaimer-box {
@@ -347,7 +532,16 @@ footer nav a { color: var(--blue-deep); font-weight: 700; text-decoration: none;
 footer nav a:hover { text-decoration: underline; }
 footer .credit { text-align: center; margin-top: 14px; }
 a { color: var(--blue-deep); }
-canvas#shareCanvas { display: none; }
+canvas.share-canvas { display: none; }
+
+/* ---------- 印刷 ---------- */
+@media print {
+  body::before { display: none; }
+  body { background: #fff; }
+  .no-print, .btn, .btn-row, footer nav, .drop-zone, .quiz-btns { display: none !important; }
+  .card { box-shadow: none; border-color: #bbb; break-inside: avoid; page-break-inside: avoid; }
+  .wrap { max-width: none; padding: 0; }
+}
 </style>
 </head>
 <body>
@@ -355,16 +549,21 @@ canvas#shareCanvas { display: none; }
 
   <!-- ヒーロー -->
   <header>
-    <div class="hero-badge" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+    <h1 class="title">確定申告、<span class="accent2">ゲームみたいに楽しく</span><br />準備しよう。</h1>
+    <p class="lead">「副業・初めての確定申告ナビ」は、確定申告が分からない・怖い人の<b>最初の一歩</b>を応援する準備ツールです。診断に答えて、クイズで遊んで、チェックリストのクエストを進めるうちに、準備が終わっちゃいます。</p>
+    <div class="cat-row big">
+      <span class="cat-mount" aria-hidden="true"></span>
+      <p class="bubble">やあ、案内役の<b>キジトラ</b>だよ。確定申告って言葉がむずかしいだけで、やることは意外とシンプル。このページを上から順に進めればOKだよ！</p>
     </div>
-    <h1 class="title">副業・初めての<br /><span class="accent">確定申告ナビ</span></h1>
-    <p class="lead">「申告って、私もいるの？」——そのモヤモヤを、質問に答えるだけでスッキリさせます。必要書類のチェックリストと、経費の○×早見表つき。</p>
     <ul class="hero-points">
       <li>登録いらず・無料</li>
       <li>むずかしい言葉なし</li>
       <li>結果は画像で保存できる</li>
+      <li>データは端末の中だけ</li>
     </ul>
+    <div class="about-box">
+      <b>会計ソフトとの違いは？</b>　本格的な帳簿づけや、申告書を作って提出するのは会計ソフトの仕事。このツールは、その<b>手前</b>の「自分は申告が必要？」「何をそろえればいい？」「経費って何？」を、楽しくスッキリさせる場所です。準備ができたら、最後に会計ソフトへの案内もあります。
+    </div>
   </header>
 
   <!-- 1. カウントダウン -->
@@ -399,22 +598,40 @@ canvas#shareCanvas { display: none; }
   <!-- 2. 診断 -->
   <section class="card" aria-labelledby="dg-h">
     <h2 id="dg-h"><span class="num">2</span>申告いる？いらない？診断</h2>
-    <p class="sub">6つの質問に答えるだけ。あなたの場合は申告がいるのか、目安が分かります。</p>
+    <p class="sub">キジトラと会話しながら、6つの質問に答えるだけ。あなたの場合は申告がいるのか、目安が分かります。</p>
     <div id="diagRoot"></div>
   </section>
 
   <!-- 3. チェックリスト -->
   <section class="card" aria-labelledby="cl-h">
-    <h2 id="cl-h"><span class="num">3</span>あなた専用チェックリスト</h2>
+    <h2 id="cl-h"><span class="num">3</span>必要書類クエスト</h2>
     <p class="sub" id="checkSub">診断を受けると、あなたの状況に合った必要書類リストになります。いまは一般的なリストを表示中です。</p>
+    <div class="cat-row">
+      <span class="cat-mount" aria-hidden="true"></span>
+      <p class="bubble" id="checkCatText">書類を1つ集めるごとに<b>経験値（XP）</b>が入ってレベルアップ！全部集めると達成の賞状が出るよ。</p>
+    </div>
     <div class="check-warn" id="furusatoWarn" role="alert">
       <b>ふるさと納税の注意！</b> ワンストップ特例を使っていても、<b>確定申告をすると特例は全部ムダになります</b>。寄附した金額の<b>全額</b>を申告書に入れ直してください（入れ忘れが一番多いミスです）。
     </div>
+    <div class="level-box">
+      <div class="lv-badge"><span class="lv" id="lvNum">Lv.1</span><span class="lv-name" id="lvName">見習い申告者</span></div>
+      <div class="xp-wrap">
+        <div class="xp-label" id="xpLabel">経験値 0 XP</div>
+        <div class="bar" role="progressbar" aria-label="クエストの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checkBarWrap"><i id="checkBar"></i></div>
+      </div>
+    </div>
     <div class="progress-line">
-      <div class="bar" role="progressbar" aria-label="書類集めの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checkBarWrap"><i id="checkBar"></i></div>
-      <span class="pct" id="checkPct">0%</span>
+      <span class="pct" id="checkPct" style="margin-left:auto">0%（0/0）</span>
     </div>
     <ul class="check-list" id="checkList"></ul>
+    <div class="cert" id="certBox" role="status">
+      <p class="cert-title">🎉 クエスト達成！</p>
+      <p id="certText">必要書類を全部そろえました。この調子で申告まで進もう！</p>
+      <div class="btn-row" style="justify-content:center">
+        <button type="button" class="btn small green" id="saveCertImg">賞状を画像で保存</button>
+        <button type="button" class="btn small ghost" id="shareCertX">Xでシェア</button>
+      </div>
+    </div>
     <div class="btn-row">
       <button type="button" class="btn small" id="saveCheckImg">チェックリストを画像で保存</button>
       <button type="button" class="btn small ghost" id="shareCheckX">Xでシェア</button>
@@ -443,7 +660,7 @@ canvas#shareCanvas { display: none; }
           <tr><td class="mark ok">◎</td><td><b>仕事の資料にした本・情報</b><small>「何の記事・作業に使ったか」をメモしておくと安心</small></td></tr>
           <tr><td class="mark mid">△</td><td><b>PC・スマホ本体</b><small>仕事で使う分だけ按分。10万円以上は数年に分ける「減価償却」が原則（青色申告なら30万円未満を一括で経費にできる特例あり）</small></td></tr>
           <tr><td class="mark mid">△</td><td><b>通信費（ネット・スマホ代）</b><small>仕事に使った割合だけ按分。割合の根拠（時間など）をメモに残す</small></td></tr>
-          <tr><td class="mark mid">△</td><td><b>自宅の家賃・電気代</b><small>作業スペースや作業時間の分だけ按分できることがある</small></td></tr>
+          <tr><td class="mark mid">△</td><td><b>自宅の家賃・電気代</b><small>作業スペースや作業時間の分だけ按分できることがある。全額そのままはダメ</small></td></tr>
           <tr><td class="mark mid">△</td><td><b>セミナー・勉強会の参加費</b><small>副業に直接関係するものだけ。交通費は日付と目的を記録</small></td></tr>
           <tr><td class="mark ng">×</td><td><b>自分の所得税・住民税</b><small>税金は経費にならない代表選手</small></td></tr>
           <tr><td class="mark ng">×</td><td><b>私物・趣味の買い物</b><small>副業と関係ないものはダメ</small></td></tr>
@@ -487,18 +704,234 @@ canvas#shareCanvas { display: none; }
     <p class="note">按分（あんぶん）したものは「何割を経費にしたか、その理由」をメモに残しておくと、聞かれたときに説明できます。領収書は5年間、帳簿は7年間の保存が目安です。</p>
   </section>
 
-  <!-- 5. 辞典 -->
+  <!-- 5. 経費クイズ -->
+  <section class="card" aria-labelledby="qz-h">
+    <h2 id="qz-h"><span class="num">5</span>経費 ○× スワイプクイズ</h2>
+    <p class="sub">カードを見て「経費になる？ならない？」を当てるクイズ。全10問、正解数でランクが決まります。</p>
+    <div class="cat-row">
+      <span class="cat-mount" aria-hidden="true"></span>
+      <p class="bubble">早見表で見た内容がそのまま出るよ。<b>手数料</b>と<b>税金</b>が狙われやすいポイント！</p>
+    </div>
+    <div id="quizRoot"></div>
+  </section>
+
+  <!-- 6. 青色vs白色シミュレーション -->
+  <section class="card" aria-labelledby="sim-h">
+    <h2 id="sim-h"><span class="num">6</span>青色 vs 白色 シミュレーション</h2>
+    <p class="sub">「青色申告って、実際いくら得なの？」をざっくり計算します。個人事業主・フリーランス向けです。</p>
+    <div class="field-row">
+      <div class="field">
+        <label for="simSales">1年間の売上（万円）</label>
+        <input type="number" id="simSales" inputmode="decimal" min="0" placeholder="例：300" />
+      </div>
+      <div class="field">
+        <label for="simExp">1年間の経費（万円）</label>
+        <input type="number" id="simExp" inputmode="decimal" min="0" placeholder="例：80" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="simSocial">社会保険料の支払額（万円）<small>　国民年金＋国民健康保険など。分からなければ空欄でOK（0円で計算します）</small></label>
+      <input type="number" id="simSocial" inputmode="decimal" min="0" placeholder="例：40" />
+    </div>
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="btn" id="simRun">比べてみる</button>
+    </div>
+    <div id="simResult"></div>
+    <p class="note">※ざっくりした概算です。基礎控除は令和8年分の最大104万円（合計所得489万円以下の場合）で計算しています。所得が多い人は基礎控除が減る場合があります。国保料は自治体で大きく変わるため含めていません。正確な計算は税理士・税務署・会計ソフトで確認してください。住民税は所得税とは別に、課税所得の約10%が目安です（ここには含めていません）。</p>
+  </section>
+
+  <!-- 7. ふるさと納税 -->
+  <section class="card" aria-labelledby="fu-h">
+    <h2 id="fu-h"><span class="num">7</span>ふるさと納税 かんたん上限目安</h2>
+    <p class="sub">「いくらまでなら自己負担2,000円で済む？」の目安を出します。会社員向けの簡易版です。</p>
+    <div class="field-row">
+      <div class="field">
+        <label for="fuIncome">年収（万円）<small>　給与の総額（額面）</small></label>
+        <input type="number" id="fuIncome" inputmode="decimal" min="0" placeholder="例：500" />
+      </div>
+      <div class="field">
+        <label for="fuFamily">家族構成</label>
+        <select id="fuFamily">
+          <option value="single">独身・配偶者なし</option>
+          <option value="spouse">配偶者あり</option>
+          <option value="family">配偶者あり＋扶養家族1人</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="btn" id="fuRun">目安を出す</button>
+    </div>
+    <div id="fuResult"></div>
+    <p class="note">※社会保険料は年収の約15%、扶養家族は16歳以上として概算しています。年齢や他の控除で大きく変わります。正確な上限は、源泉徴収票をもとに確認してください。</p>
+  </section>
+
+  <!-- 8. 医療費控除チェッカー -->
+  <section class="card" aria-labelledby="md-h">
+    <h2 id="md-h"><span class="num">8</span>医療費控除チェッカー</h2>
+    <p class="sub">1年間に払った医療費を入れると、控除の対象になりそうか目安が分かります。</p>
+    <div class="field-row">
+      <div class="field">
+        <label for="mdMed">年間の医療費の合計（円）<small>　家族分も合算OK</small></label>
+        <input type="number" id="mdMed" inputmode="numeric" min="0" placeholder="例：150000" />
+      </div>
+      <div class="field">
+        <label for="mdComp">保険金などで補てんされた金額（円）<small>　なければ空欄</small></label>
+        <input type="number" id="mdComp" inputmode="numeric" min="0" placeholder="例：20000" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="mdIncome">あなたの総所得の目安（万円）<small>　入れると「総所得の5%」の基準でも判定します。分からなければ空欄でOK</small></label>
+      <input type="number" id="mdIncome" inputmode="decimal" min="0" placeholder="例：250" />
+    </div>
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="btn" id="mdRun">チェックする</button>
+    </div>
+    <div id="mdResult"></div>
+    <p class="note">※控除には「医療費控除の明細書」の作成が必要です。領収書は提出しませんが、5年間の保存が必要です。市販薬の「セルフメディケーション税制」とは併用できません（どちらか一方を選びます）。</p>
+  </section>
+
+  <!-- 9. データ取り込み・出力 -->
+  <section class="card" aria-labelledby="dt-h">
+    <h2 id="dt-h"><span class="num">9</span>データ取り込み・出力</h2>
+    <p class="sub">銀行・カード・ASPなどの明細CSVを取り込んで、月別の売上・経費を集計。会計ソフトに渡せるCSVも作れます。</p>
+    <div class="privacy-box">
+      <b>安心ポイント：</b> 読み込んだデータは、<b>この端末のブラウザの中だけで処理</b>します。サーバーに送信されることは一切ありません。明細の内容が外に出ることはないので、安心して使ってください。
+    </div>
+
+    <h3 style="margin:0 0 8px;font-size:1rem">① CSVファイルを取り込む</h3>
+    <div class="drop-zone">
+      <p style="margin:0 0 10px">銀行・クレジットカードの明細、ASPの支払明細、プラットフォームの売上明細などの<br />CSVファイルを選んでください（UTF-8／Shift_JIS 両対応）</p>
+      <input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain" />
+    </div>
+    <div id="csvMapArea"></div>
+
+    <h3 style="margin:20px 0 8px;font-size:1rem">② 取引の一覧と月別集計</h3>
+    <div id="txnArea">
+      <p class="note" style="margin-top:0">まだ取引がありません。CSVを取り込むか、下のフォームから手入力で追加できます。</p>
+    </div>
+    <div id="aggArea"></div>
+
+    <h3 style="margin:20px 0 8px;font-size:1rem">③ 手入力で追加する</h3>
+    <div class="field-row">
+      <div class="field">
+        <label for="txDate">日付</label>
+        <input type="date" id="txDate" />
+      </div>
+      <div class="field">
+        <label for="txAmount">金額（円）<small>　支出はマイナス不要</small></label>
+        <input type="number" id="txAmount" inputmode="numeric" min="0" placeholder="例：5500" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="txDesc">摘要（内容）</label>
+        <input type="text" id="txDesc" placeholder="例：サーバー代" />
+      </div>
+      <div class="field">
+        <label for="txKind">種類</label>
+        <select id="txKind">
+          <option value="expense">経費（支出）</option>
+          <option value="income">売上（収入）</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="btn small" id="txAdd">取引を追加</button>
+      <button type="button" class="btn small ghost" id="txClear">取引を全部消す</button>
+    </div>
+
+    <h3 style="margin:20px 0 8px;font-size:1rem">④ 出力する</h3>
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="btn small green" id="exportCsv">仕訳CSVをダウンロード</button>
+      <button type="button" class="btn small ghost" id="printPage">チェックリスト・集計表を印刷（PDF保存）</button>
+    </div>
+    <p class="note">仕訳CSVは「日付・勘定科目・金額・摘要」の汎用形式です。会計ソフト側の取り込み設定で列を合わせてください。勘定科目は取引一覧のプルダウンで変更できます。印刷では、このページのチェックリストと集計表がPDF保存しやすい形で出ます。</p>
+  </section>
+
+  <!-- 10. 月別カレンダー -->
+  <section class="card" aria-labelledby="cal-h">
+    <h2 id="cal-h"><span class="num">10</span>月別やることカレンダー</h2>
+    <p class="sub">11月から3月まで、月に1つずつ進めれば、期限直前に慌てません。<span id="calNowNote"></span></p>
+    <ol class="timeline" id="calList">
+      <li data-month="10">
+        <span class="tl-month">11月 ― 証明書をなくさない月</span>
+        <ul>
+          <li>国民年金・生命保険・地震保険・iDeCoなどの「控除証明書」が届く時期。封筒ごと保管しよう</li>
+          <li>ふるさと納税をするなら、年内に寄附を済ませよう</li>
+        </ul>
+      </li>
+      <li data-month="11">
+        <span class="tl-month">12月 ― 集計をはじめる月</span>
+        <ul>
+          <li>会社の年末調整が終わる頃。本業の源泉徴収票は年明けに受け取る</li>
+          <li>売上と経費の集計をはじめよう。領収書を月ごとに分けると楽</li>
+        </ul>
+      </li>
+      <li data-month="0">
+        <span class="tl-month">1月 ― 仕上げの月</span>
+        <ul>
+          <li>源泉徴収票が届く。副業の支払明細もダウンロードしておこう</li>
+          <li>帳簿を仕上げて、所得を確定させる</li>
+          <li>還付申告は1月からもう提出できる（5年間いつでもOK）</li>
+        </ul>
+      </li>
+      <li data-month="1">
+        <span class="tl-month">2月 ― 申告スタートの月</span>
+        <ul>
+          <li>2月16日から受付スタート（見込み）。e-Taxなら家から出せる</li>
+          <li>混む前に、早めの提出がおすすめ</li>
+        </ul>
+      </li>
+      <li data-month="2">
+        <span class="tl-month">3月 ― 締め切りの月</span>
+        <ul>
+          <li>3月15日が提出期限（見込み）。納税もこの日まで</li>
+          <li>青色申告の承認申請も原則3月15日まで。来年分に使いたい人も忘れずに</li>
+          <li>消費税の申告は3月31日まで（課税事業者だけ）</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 11. 辞典 -->
   <section class="card" aria-labelledby="wd-h">
-    <h2 id="wd-h"><span class="num">5</span>やさしい用語ミニ辞典</h2>
+    <h2 id="wd-h"><span class="num">11</span>やさしい用語ミニ辞典</h2>
     <p class="sub">申告で出てくる言葉を、短くやさしく。タップで開きます。</p>
     <div id="wordList"></div>
+  </section>
+
+  <!-- 12. 会計ソフト導線 -->
+  <section class="card" aria-labelledby="sf-h">
+    <h2 id="sf-h"><span class="num">12</span>帳簿づけまでやるなら会計ソフト</h2>
+    <p class="sub">このツールで「申告が必要そう」と分かったら、次のステップは帳簿づけです。日々の売上・経費を記録して、申告書まで作れるのが会計ソフトの仕事。代表的な3つを紹介します。</p>
+    <div class="soft-grid">
+      <!-- AFFILIATE-LINK-HERE: freee -->
+      <a class="soft-card" href="https://www.freee.co.jp/" target="_blank" rel="noopener">
+        <span class="sf-name">freee会計</span>
+        <span class="sf-desc">銀行・カードと連携して、取引を自動で取り込むのが得意。初めての青色申告でも、質問に答えていく形式で進められます。</span>
+        <span class="sf-go">公式サイトを見る →</span>
+      </a>
+      <!-- AFFILIATE-LINK-HERE: moneyforward -->
+      <a class="soft-card" href="https://biz.moneyforward.com/" target="_blank" rel="noopener">
+        <span class="sf-name">マネーフォワード クラウド</span>
+        <span class="sf-desc">連携できる銀行・サービスが多く、自動仕訳の精度に定評。家計簿アプリ「マネーフォワード ME」と同じ会社のサービスです。</span>
+        <span class="sf-go">公式サイトを見る →</span>
+      </a>
+      <!-- AFFILIATE-LINK-HERE: yayoi -->
+      <a class="soft-card" href="https://www.yayoi-kk.co.jp/" target="_blank" rel="noopener">
+        <span class="sf-name">弥生（やよいの青色申告オンライン等）</span>
+        <span class="sf-desc">老舗の会計ソフト会社。サポートが手厚く、簿記の知識がなくても使えるオンライン版があります。白色申告向けの無料プランも。</span>
+        <span class="sf-go">公式サイトを見る →</span>
+      </a>
+    </div>
+    <p class="note">どのソフトも無料体験や無料プランから始められます。青色申告の65万円控除には「複式簿記＋e-Tax申告（または電子帳簿保存）」が必要なので、その対応もチェックして選ぼう。</p>
   </section>
 
   <!-- フッター -->
   <footer>
     <div class="disclaimer-box">
       <p style="margin:0 0 8px"><b>ご利用にあたって</b></p>
-      <p style="margin:0">本ツールは一般的な制度の目安を紹介するものです。あなたの状況に対する税務判断ではありません。最終的な判断は、国税庁ホームページ・最寄りの税務署・税理士にご確認ください。金額や期限は令和8年分（2026年分）時点の制度に基づきます。税制改正で変わる場合があります。令和8年分の申告日程は、法律のルールから計算した「見込み」表示です。</p>
+      <p style="margin:0">本ツールは一般的な制度の目安を紹介するものです。あなたの状況に対する税務判断ではありません。最終的な判断は、国税庁ホームページ・最寄りの税務署・税理士にご確認ください。金額や期限は令和8年分（2026年分）時点の制度に基づきます。税制改正で変わる場合があります。令和8年分の申告日程は、法律のルールから計算した「見込み」表示です。各シミュレーションの結果は概算・目安であり、実際の税額を保証するものではありません。</p>
     </div>
     <nav aria-label="ほかのツール">
       <a href="../">ツール置き場トップ</a>
@@ -511,13 +944,38 @@ canvas#shareCanvas { display: none; }
   </footer>
 </div>
 
-<canvas id="shareCanvas" width="1080" height="1350"></canvas>
+<canvas class="share-canvas" id="shareCanvas" width="1080" height="1350"></canvas>
+<canvas class="share-canvas" id="certCanvas" width="1080" height="760"></canvas>
 
 <script>
 "use strict";
+/* ================= 猫キャラ ================= */
+var CAT_SVG =
+'<svg class="cat-face cat-bob" viewBox="0 0 100 100" aria-hidden="true">' +
+'<path d="M18 40 L13 11 L41 21 Z" fill="#b98d55" stroke="#8a6538" stroke-width="2.5" stroke-linejoin="round"/>' +
+'<path d="M82 40 L87 11 L59 21 Z" fill="#b98d55" stroke="#8a6538" stroke-width="2.5" stroke-linejoin="round"/>' +
+'<path d="M21.5 34 L19.5 19 L34 24.5 Z" fill="#eec39f"/>' +
+'<path d="M78.5 34 L80.5 19 L66 24.5 Z" fill="#eec39f"/>' +
+'<ellipse cx="50" cy="59" rx="37" ry="32" fill="#c49a63"/>' +
+'<path d="M38 33 v10 M50 30 v12 M62 33 v10" stroke="#7a5a34" stroke-width="3.4" stroke-linecap="round" fill="none"/>' +
+'<path d="M15 56 l11 3 M16 67 l11 -1 M85 56 l-11 3 M84 67 l-11 -1" stroke="#7a5a34" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+'<g class="cat-eyes">' +
+'<ellipse cx="36" cy="57" rx="5.6" ry="6.6" fill="#2e9e5b"/>' +
+'<ellipse cx="64" cy="57" rx="5.6" ry="6.6" fill="#2e9e5b"/>' +
+'<ellipse cx="36" cy="57" rx="2.3" ry="4.8" fill="#17324a"/>' +
+'<ellipse cx="64" cy="57" rx="2.3" ry="4.8" fill="#17324a"/>' +
+'<circle cx="34.3" cy="53.8" r="1.6" fill="#ffffff"/>' +
+'<circle cx="62.3" cy="53.8" r="1.6" fill="#ffffff"/>' +
+'</g>' +
+'<path d="M45.5 69 h9 l-4.5 5.4 z" fill="#e88ca0"/>' +
+'<path d="M50 74.4 v2.6 M50 77 q-3.2 4.2 -7.4 2.2 M50 77 q3.2 4.2 7.4 2.2" stroke="#7a5a34" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+'<path d="M10 63 L29 66 M11 73 L29 71 M90 63 L71 66 M89 73 L71 71" stroke="#8a6538" stroke-width="1.6" stroke-linecap="round" opacity=".65" fill="none"/>' +
+'</svg>';
+document.querySelectorAll(".cat-mount").forEach(function (el) { el.innerHTML = CAT_SVG; el.className = "cat-face"; });
+
 /* ================= 状態 ================= */
-var LS_KEY = "taxnavi_v1";
-var state = { answers: null, verdict: null, checks: {}, expTab: "affi" };
+var LS_KEY = "taxnavi_v2";
+var state = { answers: null, verdict: null, checks: {}, expTab: "affi", quizBest: 0, txns: [] };
 try {
   var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
   if (saved && typeof saved === "object") state = Object.assign(state, saved);
@@ -525,13 +983,12 @@ try {
 function save() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* 保存できなくても動作は続ける */ }
 }
+function fmtYen(n) { return Math.round(n).toLocaleString("ja-JP") + "円"; }
 
 /* ================= カウントダウン ================= */
 (function () {
   var deadline = new Date(2027, 2, 15, 23, 59, 59); // 2027年3月15日
-  var now = new Date();
-  var ms = deadline - now;
-  var days = Math.max(0, Math.ceil(ms / 86400000));
+  var days = Math.max(0, Math.ceil((deadline - new Date()) / 86400000));
   var el = document.getElementById("daysLeft");
   if (el) el.textContent = days;
 })();
@@ -542,10 +999,6 @@ function save() {
 var SALES_REP = { "0": 0, "s10": 5, "s20": 15, "s50": 35, "s51": 75 };
 // 経費割合の代表値
 var EXP_RATIO = { "e0": 0.05, "e1": 0.2, "e2": 0.4, "e3": 0.6 };
-// answers: { style, kind, sales, expense, reasons:[], filing }
-// style: "employee" | "freelancer" | "other"
-// kind: "affi" | "content" | "sedori" | "creator" | "baito" | "other"
-// reasons: "medical" | "furusato" | "loan" | "stock" | "retire" （空配列=どれもない）
 function estimateIncome(a) {
   var sales = SALES_REP[a.sales] != null ? SALES_REP[a.sales] : 0;
   var ratio = EXP_RATIO[a.expense] != null ? EXP_RATIO[a.expense] : 0.05;
@@ -586,7 +1039,7 @@ function judge(a) {
   }
 
   // 会社員 + 副業
-  var base = isSalarySide ? income : income; // バイトは「給料の額」、それ以外は「所得の目安」
+  var base = income;
   var over = base > 25, gray = base > 15 && base <= 25, under = base <= 15;
 
   if (hardReasons.length) {
@@ -678,12 +1131,174 @@ function buildChecklist(a) {
   add("kouza", "還付金の振込口座（本人名義）", "税金が戻る場合の受け取り先");
   return items;
 }
+
+/* チェックリストのレベル判定 */
+var LEVELS = [
+  { min: 100, lv: 5, name: "確定申告マスター" },
+  { min: 75, lv: 4, name: "申告の達人" },
+  { min: 50, lv: 3, name: "整理上手" },
+  { min: 25, lv: 2, name: "書類ハンター" },
+  { min: 0, lv: 1, name: "見習い申告者" }
+];
+function levelFor(done, total) {
+  var pct = total ? Math.round((done / total) * 100) : 0;
+  for (var i = 0; i < LEVELS.length; i++) {
+    if (pct >= LEVELS[i].min) return { lv: LEVELS[i].lv, name: LEVELS[i].name, pct: pct, xp: done * 10, maxXp: total * 10 };
+  }
+  return { lv: 1, name: LEVELS[LEVELS.length - 1].name, pct: pct, xp: done * 10, maxXp: total * 10 };
+}
+
+/* 所得税の速算（累進税率表＋復興特別所得税1.021、100円未満切り捨て） */
+var TAX_BRACKETS = [
+  [1950000, 0.05, 0], [3300000, 0.10, 97500], [6950000, 0.20, 427500],
+  [9000000, 0.23, 636000], [18000000, 0.33, 1536000], [40000000, 0.40, 2796000],
+  [Infinity, 0.45, 4796000]
+];
+function incomeTax(taxableYen) {
+  var t = Math.max(0, Math.floor(taxableYen));
+  for (var i = 0; i < TAX_BRACKETS.length; i++) {
+    var b = TAX_BRACKETS[i];
+    if (t <= b[0]) {
+      var tax = (t * b[1] - b[2]) * 1.021;
+      return Math.max(0, Math.floor(tax / 100) * 100);
+    }
+  }
+  return 0;
+}
+function marginalRate(taxableYen) {
+  var t = Math.max(0, Math.floor(taxableYen));
+  for (var i = 0; i < TAX_BRACKETS.length; i++) { if (t <= TAX_BRACKETS[i][0]) return TAX_BRACKETS[i][1]; }
+  return 0.45;
+}
+/* 青色 vs 白色（金額は万円で受け取り、円で返す） */
+function simBlueWhite(salesMan, expMan, socialMan) {
+  var income = (salesMan - expMan) * 10000; // 所得（青色控除前）
+  var ded = 1040000 + (socialMan || 0) * 10000; // 基礎控除（令和8年分・最大）＋社会保険料控除
+  var whiteTaxable = Math.max(0, income - ded);
+  var blueTaxable = Math.max(0, income - 650000 - ded);
+  var whiteTax = incomeTax(whiteTaxable);
+  var blueTax = incomeTax(blueTaxable);
+  return { income: income, whiteTaxable: whiteTaxable, blueTaxable: blueTaxable, whiteTax: whiteTax, blueTax: blueTax, diff: whiteTax - blueTax };
+}
+/* 給与所得控除 → 給与所得 */
+function salaryIncomeFromGross(grossYen) {
+  var g = grossYen, d;
+  if (g <= 1625000) d = 550000;
+  else if (g <= 1800000) d = g * 0.4 - 100000;
+  else if (g <= 3600000) d = g * 0.3 + 80000;
+  else if (g <= 6600000) d = g * 0.2 + 440000;
+  else if (g <= 8500000) d = g * 0.1 + 1100000;
+  else d = 1950000;
+  return Math.max(0, g - d);
+}
+/* ふるさと納税の上限目安（簡易式・レンジ用） */
+function furusatoEstimate(incomeMan, family) {
+  var gross = incomeMan * 10000;
+  var si = salaryIncomeFromGross(gross);
+  var social = Math.round(gross * 0.15); // 社会保険料は年収の約15%と仮置き
+  var spouse = family === "spouse" || family === "family";
+  var dep = family === "family";
+  var taxable = Math.max(0, si - social - 1040000 - (spouse ? 380000 : 0) - (dep ? 380000 : 0));
+  var rate = marginalRate(taxable);
+  var resTaxable = Math.max(0, si - social - 430000 - (spouse ? 330000 : 0) - (dep ? 330000 : 0));
+  var residentTax = resTaxable * 0.10; // 住民税所得割の目安
+  var denom = 0.9 - rate * 1.021;
+  var center = (denom > 0 && residentTax > 0) ? Math.round(residentTax * 0.2 / denom + 2000) : 0;
+  if (center <= 2000) center = 0;
+  return {
+    center: center,
+    low: Math.floor(center * 0.85 / 1000) * 1000,
+    high: Math.ceil(center * 1.1 / 1000) * 1000
+  };
+}
+/* 医療費控除チェッカー */
+function medicalCheck(medYen, compYen, totalIncomeMan) {
+  var paid = Math.max(0, (medYen || 0) - (compYen || 0));
+  var threshold = 100000;
+  if (totalIncomeMan != null && !isNaN(totalIncomeMan) && totalIncomeMan > 0) {
+    threshold = Math.min(100000, Math.floor(totalIncomeMan * 10000 * 0.05));
+  }
+  var amount = Math.max(0, Math.min(2000000, paid - threshold));
+  return { paid: paid, threshold: threshold, amount: amount, eligible: amount > 0 };
+}
+
+/* CSV処理（純粋関数） */
+function parseCSV(text) {
+  var rows = [], row = [], field = "", inQ = false, i, c;
+  text = String(text).replace(/^﻿/, "");
+  for (i = 0; i < text.length; i++) {
+    c = text[i];
+    if (inQ) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; }
+      else field += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n") { row.push(field); field = ""; rows.push(row); row = []; }
+    else if (c === "\r") { /* CRは無視 */ }
+    else field += c;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(function (r) { return r.length > 1 || (r.length === 1 && r[0].trim() !== ""); });
+}
+function guessColumn(headers, keywords) {
+  for (var i = 0; i < headers.length; i++) {
+    var h = String(headers[i] || "");
+    for (var k = 0; k < keywords.length; k++) { if (h.indexOf(keywords[k]) >= 0) return i; }
+  }
+  return -1;
+}
+function parseAmountCell(s) {
+  if (s == null) return NaN;
+  var t = String(s).replace(/[,\s¥￥円]/g, "").replace(/（/g, "(").replace(/）/g, ")");
+  var neg = false;
+  if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1); }
+  if (t.charAt(0) === "-" || t.charAt(t.length - 1) === "-") neg = true;
+  t = t.replace(/[^0-9.]/g, "");
+  if (t === "") return NaN;
+  var v = parseFloat(t);
+  return isNaN(v) ? NaN : (neg ? -v : v);
+}
+function parseDateCell(s) {
+  var t = String(s || "").trim().replace(/\//g, "-").replace(/年/g, "-").replace(/月/g, "-").replace(/日/g, "");
+  var m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (!m) return "";
+  return m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
+}
+var EXPENSE_KEYWORDS = ["手数料", "サーバー", "ドメイン", "振込", "会計", "ソフト", "仕入", "送料", "梱包", "資料", "書籍", "交通費", "通信費", "家賃", "セミナー", "広告", "外注", "消耗品", "レンタル", "サブスク", "電気", "ガス", "水道"];
+function isExpenseCandidate(desc) {
+  var d = String(desc || "");
+  return EXPENSE_KEYWORDS.some(function (k) { return d.indexOf(k) >= 0; });
+}
+var ACCOUNTS = ["売上高", "支払手数料", "通信費", "消耗品費", "仕入高", "旅費交通費", "新聞図書費", "会議費", "広告宣伝費", "雑費", "経費（未分類）"];
+function guessAccount(desc, kind) {
+  if (kind === "income") return "売上高";
+  var d = String(desc || "");
+  if (d.indexOf("手数料") >= 0 || d.indexOf("振込") >= 0) return "支払手数料";
+  if (d.indexOf("サーバー") >= 0 || d.indexOf("ドメイン") >= 0 || d.indexOf("通信") >= 0) return "通信費";
+  if (d.indexOf("仕入") >= 0) return "仕入高";
+  if (d.indexOf("本") >= 0 || d.indexOf("書籍") >= 0 || d.indexOf("資料") >= 0) return "新聞図書費";
+  if (d.indexOf("交通") >= 0 || d.indexOf("電車") >= 0 || d.indexOf("バス") >= 0) return "旅費交通費";
+  if (d.indexOf("広告") >= 0) return "広告宣伝費";
+  return "経費（未分類）";
+}
+function aggregateMonthly(txns) {
+  var map = {};
+  txns.forEach(function (t) {
+    var key = (t.date || "").slice(0, 7) || "日付なし";
+    if (!map[key]) map[key] = { income: 0, expense: 0 };
+    if (t.kind === "income") map[key].income += t.amount; else map[key].expense += t.amount;
+  });
+  return Object.keys(map).sort().map(function (k) {
+    return { month: k, income: map[k].income, expense: map[k].expense, diff: map[k].income - map[k].expense };
+  });
+}
 // === LOGIC END ===
 
 /* ================= 診断UI ================= */
 var QUESTIONS = [
   {
     id: "style", title: "あなたの働き方は？", hint: "一番近いものを選んでください。",
+    cat: "まずは働き方から聞くね。ここで流れがだいたい決まるよ。",
     options: [
       { v: "employee", label: "会社員で、副業もしている", sub: "パート・アルバイトで働いていて副業がある人もこちら" },
       { v: "freelancer", label: "個人事業主・フリーランス", sub: "副業ではなく、自分の事業が本業" },
@@ -692,6 +1307,7 @@ var QUESTIONS = [
   },
   {
     id: "kind", title: "副業（お仕事）の種類は？", hint: "メインのものを1つ選んでください。",
+    cat: "副業の種類によって、判定のものさしが変わるんだ。",
     options: [
       { v: "affi", label: "アフィリエイト・ブログ・SNS" },
       { v: "content", label: "note・コンテンツ販売" },
@@ -703,6 +1319,7 @@ var QUESTIONS = [
   },
   {
     id: "sales", title: "副業の売上（1年間の収入）はだいたい？", hint: "経費を引く前の金額です。ざっくりでOK。",
+    cat: "売上は「経費を引く前」の金額でOK。ざっくりで大丈夫だよ。",
     options: [
       { v: "0", label: "まだない・0円" },
       { v: "s10", label: "10万円くらいまで" },
@@ -713,6 +1330,7 @@ var QUESTIONS = [
   },
   {
     id: "expense", title: "経費はどれくらいかかりましたか？", hint: "売上に対しての割合の目安でOKです。",
+    cat: "経費を引いた残りが「所得」。判定は所得でやるのがポイント！",
     options: [
       { v: "e0", label: "ほとんどない", sub: "売上の1割未満" },
       { v: "e1", label: "少しある", sub: "売上の1〜3割くらい" },
@@ -722,6 +1340,7 @@ var QUESTIONS = [
   },
   {
     id: "reasons", title: "ほかに当てはまるものはありますか？", hint: "当てはまるものを全部選んでください（なければ「どれもない」）。",
+    cat: "当てはまるものは全部選んでね。還付のチャンスが隠れてるかも。",
     options: [
       { v: "medical", label: "医療費がたくさんかかった", sub: "家族分と合わせて年10万円以上が目安" },
       { v: "furusato", label: "ふるさと納税をした" },
@@ -733,6 +1352,7 @@ var QUESTIONS = [
   },
   {
     id: "filing", title: "開業届や青色申告の申請は出しましたか？", hint: "個人事業主・フリーランスの人への質問です。会社員の人は「出していない」でOK。",
+    cat: "青色申告は「事前の申請」がカギ。出したかどうか教えてね。",
     options: [
       { v: "both", label: "両方出した" },
       { v: "kaigyo", label: "開業届だけ出した" },
@@ -745,19 +1365,26 @@ var diagRoot = document.getElementById("diagRoot");
 var curQ = 0;
 var draft = { style: null, kind: null, sales: null, expense: null, reasons: [], filing: null };
 
+function catRowHTML(text) {
+  return '<div class="cat-row"><span class="cat-face" aria-hidden="true">' + CAT_SVG + '</span><p class="bubble">' + text + "</p></div>";
+}
 function renderDiag() {
   if (state.verdict && state.answers) { renderResult(); return; }
   renderQuestion();
 }
 function progressHTML() {
   var pct = Math.round((curQ / QUESTIONS.length) * 100);
+  var rest = QUESTIONS.length - curQ - 1;
+  var label = "質問 " + (curQ + 1) + " / " + QUESTIONS.length + (rest > 0 ? " ・ あと" + rest + "問" : " ・ 最後の質問");
   return '<div class="q-progress"><div class="bar"><i style="width:' + pct + '%"></i></div>' +
-    '<span class="count">質問 ' + (curQ + 1) + ' / ' + QUESTIONS.length + '</span></div>';
+    '<span class="count">' + label + "</span></div>";
 }
 function renderQuestion() {
   var q = QUESTIONS[curQ];
-  var html = progressHTML() + '<div class="fade"><p class="q-title">' + q.title + '</p>' +
-    (q.hint ? '<p class="q-hint">' + q.hint + '</p>' : '') + '<div class="opts" role="group" aria-label="' + q.title + '">';
+  var html = progressHTML() + '<div class="fade">' + catRowHTML(q.cat) +
+    '<p class="q-title">' + q.title + "</p>" +
+    (q.hint ? '<p class="q-hint">' + q.hint + "</p>" : "") +
+    '<div class="opts" role="group" aria-label="' + q.title + '">';
   q.options.forEach(function (o) {
     var sel = q.multi ? (draft[q.id].indexOf(o.v) >= 0) : (draft[q.id] === o.v);
     html += '<button type="button" class="opt' + (sel ? " selected" : "") + '" data-v="' + o.v + '" aria-pressed="' + sel + '">' +
@@ -811,21 +1438,21 @@ function finishDiag() {
   save();
   renderResult();
   renderChecklist();
-  // 経費タブを回答に合わせて切り替え
   var tabMap = { affi: "affi", content: "affi", sedori: "sedori", creator: "creator", baito: "affi", other: "affi" };
   switchTab(tabMap[a.kind] || "affi");
-  document.getElementById("cl-h").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("dg-h").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 var VERDICT_META = {
-  need: { title: "確定申告が必要です", cls: "need" },
-  refund: { title: "申告すると、還付が受けられるかもしれません", cls: "refund" },
-  none: { title: "所得税の申告は不要そうです。ただし住民税の申告は必要です", cls: "none" },
-  gray: { title: "境目です。正確な金額で確認しましょう", cls: "gray" }
+  need: { title: "確定申告が必要です", cls: "need", cat: "結果が出たよ。やることは下の「必要書類クエスト」にまとまってるから、1つずつ進めよう！" },
+  refund: { title: "申告すると、還付が受けられるかもしれません", cls: "refund", cat: "お金が戻ってくるチャンスかも。早めに動くと、混む時期を避けられるよ。" },
+  none: { title: "所得税の申告は不要そうです。ただし住民税の申告は必要です", cls: "none", cat: "所得税の方は大丈夫そう。でも住民税の申告は別ものだから、忘れずにね。" },
+  gray: { title: "境目です。正確な金額で確認しましょう", cls: "gray", cat: "境目のときは、正確な金額で計算し直すのが大事。下の「データ取り込み」で明細を集計してみよう。" }
 };
 function renderResult() {
   var a = state.answers, v = state.verdict;
   var meta = VERDICT_META[v.verdict] || VERDICT_META.gray;
-  var html = '<div class="fade"><div class="verdict ' + meta.cls + '"><p class="v-title">' + meta.title + "</p></div>";
+  var html = '<div class="fade">' + catRowHTML(meta.cat) +
+    '<div class="verdict ' + meta.cls + '"><p class="v-kicker">― 診断結果 ―</p><p class="v-title">' + meta.title + "</p></div>";
   html += '<div class="result-block"><h3>理由</h3><ul>';
   v.reasonsList.forEach(function (r) { html += "<li>" + r + "</li>"; });
   html += "</ul>";
@@ -835,11 +1462,9 @@ function renderResult() {
   if (a.style === "employee" && a.kind === "baito") {
     html += '<div class="income-box">副業が給料（バイト）の場合は、売上の数字ではなく<b>バイト代そのもの</b>が20万円を超えるかどうかで判定します。</div>';
   }
-  // ふるさと納税の警告
   if ((a.reasons || []).indexOf("furusato") >= 0 && (v.verdict === "need" || v.verdict === "refund")) {
     html += '<div class="warn-box"><b>ふるさと納税の注意！</b> ワンストップ特例を使っていても、確定申告をすると特例は全部ムダになります。寄附した金額の<b>全額</b>を申告書に入れ直してください。</div>';
   }
-  // 届出まわりのアドバイス
   if (a.style === "freelancer") {
     if (a.filing === "none" || a.filing === "unknown") {
       html += '<div class="warn-box"><b>青色申告について：</b> 青色申告（最大65万円の控除）を使うには、事前の承認申請が必要です。期限は原則その年の3月15日まで（新規開業で1月16日以降に始めた場合は開業から2か月以内）。今年分に間に合わなくても、来年分に向けて早めに出しておきましょう。開業届は事業を始めてから1か月以内が目安です（罰則はありません）。</div>';
@@ -854,7 +1479,7 @@ function renderResult() {
   html += "</ul></div>";
   html += '<p class="disclaimer">※この診断は一般的な制度の目安です。あなたの状況に対する税務判断ではありません。最終的な判断は、国税庁ホームページ・最寄りの税務署・税理士にご確認ください。</p>';
   html += '<div class="btn-row"><button type="button" class="btn ghost" id="redoDiag">もう一度診断する</button>' +
-    '<button type="button" class="btn" id="toChecklist">チェックリストを見る ↓</button></div></div>';
+    '<button type="button" class="btn" id="toChecklist">必要書類クエストへ ↓</button></div></div>';
   diagRoot.innerHTML = html;
   document.getElementById("redoDiag").addEventListener("click", function () {
     state.answers = null; state.verdict = null; curQ = 0;
@@ -866,7 +1491,7 @@ function renderResult() {
   });
 }
 
-/* ================= チェックリスト ================= */
+/* ================= チェックリスト（クエスト） ================= */
 var checkListEl = document.getElementById("checkList");
 function currentChecklist() { return buildChecklist(state.answers); }
 function renderChecklist() {
@@ -895,16 +1520,32 @@ function renderChecklist() {
     body.innerHTML = "<b></b>" + (it.detail ? "<small></small>" : "");
     body.querySelector("b").textContent = it.title;
     if (it.detail) body.querySelector("small").textContent = it.detail;
-    label.appendChild(input); label.appendChild(body);
+    var xp = document.createElement("span");
+    xp.className = "xp"; xp.textContent = "+10 XP";
+    label.appendChild(input); label.appendChild(body); label.appendChild(xp);
     li.appendChild(label);
     checkListEl.appendChild(li);
   });
   var total = items.length;
   var done = items.filter(function (it) { return state.checks[it.id]; }).length;
-  var pct = total ? Math.round((done / total) * 100) : 0;
-  document.getElementById("checkBar").style.width = pct + "%";
-  document.getElementById("checkBarWrap").setAttribute("aria-valuenow", pct);
-  document.getElementById("checkPct").textContent = pct + "%（" + done + "/" + total + "）";
+  var lv = levelFor(done, total);
+  document.getElementById("checkBar").style.width = lv.pct + "%";
+  document.getElementById("checkBarWrap").setAttribute("aria-valuenow", lv.pct);
+  document.getElementById("checkPct").textContent = lv.pct + "%（" + done + "/" + total + "）";
+  document.getElementById("lvNum").textContent = "Lv." + lv.lv;
+  document.getElementById("lvName").textContent = lv.name;
+  document.getElementById("xpLabel").textContent = total === 0
+    ? "経験値 0 XP"
+    : "経験値 " + lv.xp + " / " + lv.maxXp + " XP" + (lv.pct >= 100 ? " ・ レベルMAX！" : "");
+  var catText = document.getElementById("checkCatText");
+  if (total > 0 && done === total) {
+    catText.innerHTML = "全部そろった！すごい！下の<b>賞状</b>を受け取ってね。この調子で申告まで進もう！";
+  } else if (done > 0) {
+    catText.innerHTML = "いい調子！あと <b>" + (total - done) + "個</b> でクエストクリアだよ。";
+  } else {
+    catText.innerHTML = "書類を1つ集めるごとに<b>経験値（XP）</b>が入ってレベルアップ！全部集めると達成の賞状が出るよ。";
+  }
+  document.getElementById("certBox").classList.toggle("show", total > 0 && done === total);
 }
 document.getElementById("resetChecks").addEventListener("click", function () {
   state.checks = {}; save(); renderChecklist();
@@ -912,11 +1553,35 @@ document.getElementById("resetChecks").addEventListener("click", function () {
 document.getElementById("shareCheckX").addEventListener("click", function () {
   var items = currentChecklist();
   var done = items.filter(function (it) { return state.checks[it.id]; }).length;
-  var text = "確定申告の必要書類チェックリスト、進み具合は " + done + "/" + items.length + " でした。申告がいる・いらないの診断もできる無料ツールです。";
+  var text = "確定申告の必要書類クエスト、進み具合は " + done + "/" + items.length + " でした。申告がいる・いらないの診断もできる無料ツールです。";
+  shareX(text);
+});
+document.getElementById("shareCertX").addEventListener("click", function () {
+  shareX("確定申告の必要書類クエスト、全項目クリアで「確定申告マスター」になりました！診断もできる無料ツールです。");
+});
+function shareX(text) {
   var url = "https://dlsiter7-pixel.github.io/tools/tax/";
   window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url), "_blank", "noopener");
-});
-
+}
+function shareCanvasImage(canvas, filename) {
+  var finish = function (blob) {
+    if (!blob) return;
+    var file = new File([blob], filename, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch(function () { download(); });
+    } else { download(); }
+    function download() {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    }
+  };
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { canvas.toBlob(finish, "image/png"); });
+  } else { canvas.toBlob(finish, "image/png"); }
+}
 /* チェックリスト画像化 */
 document.getElementById("saveCheckImg").addEventListener("click", function () {
   var items = currentChecklist();
@@ -930,9 +1595,10 @@ document.getElementById("saveCheckImg").addEventListener("click", function () {
   ctx.fillText("確定申告 必要書類", 80, 140);
   ctx.fillText("チェックリスト", 80, 210);
   var done = items.filter(function (it) { return state.checks[it.id]; }).length;
+  var lv = levelFor(done, items.length);
   ctx.font = "700 34px 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillStyle = "#0b5fa5";
-  ctx.fillText("進み具合 " + done + " / " + items.length, 80, 285);
+  ctx.fillText("進み具合 " + done + " / " + items.length + "（Lv." + lv.lv + " " + lv.name + "）", 80, 285);
   ctx.strokeStyle = "#cfe2ef"; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(80, 320); ctx.lineTo(W - 80, 320); ctx.stroke();
   ctx.font = "500 33px 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif";
@@ -960,31 +1626,51 @@ document.getElementById("saveCheckImg").addEventListener("click", function () {
   ctx.font = "500 26px 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillText("副業・初めての確定申告ナビ（無料ツール）", 80, H - 105);
   ctx.fillText("※一般的な目安です。最終判断は税務署・税理士へ", 80, H - 65);
-  var finish = function (blob) {
-    if (!blob) return;
-    var file = new File([blob], "kakutei-checklist.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file] }).catch(function () { download(); });
-    } else { download(); }
-    function download() {
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "kakutei-checklist.png";
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    }
-  };
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { canvas.toBlob(finish, "image/png"); });
-  } else { canvas.toBlob(finish, "image/png"); }
+  shareCanvasImage(canvas, "kakutei-checklist.png");
+});
+/* 賞状画像化 */
+document.getElementById("saveCertImg").addEventListener("click", function () {
+  var items = currentChecklist();
+  var done = items.filter(function (it) { return state.checks[it.id]; }).length;
+  var lv = levelFor(done, items.length);
+  var canvas = document.getElementById("certCanvas");
+  var ctx = canvas.getContext("2d");
+  var W = 1080, H = 760;
+  ctx.fillStyle = "#fdf6da"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#c99612"; ctx.lineWidth = 6; ctx.strokeRect(28, 28, W - 56, H - 56);
+  ctx.lineWidth = 2; ctx.strokeRect(44, 44, W - 88, H - 88);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#c99612";
+  ctx.font = "800 74px 'M PLUS Rounded 1c','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.fillText("達 成 証", W / 2, 170);
+  ctx.fillStyle = "#17324a";
+  ctx.font = "700 38px 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.fillText("確定申告 必要書類クエスト", W / 2, 290);
+  ctx.fillText("全 " + items.length + " 項目クリア！", W / 2, 350);
+  ctx.font = "800 44px 'M PLUS Rounded 1c','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.fillStyle = "#0b5fa5";
+  ctx.fillText("称号：Lv." + lv.lv + " " + lv.name, W / 2, 450);
+  ctx.font = "500 30px 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.fillStyle = "#5b7186";
+  var today = new Date();
+  var ds = today.getFullYear() + "年" + (today.getMonth() + 1) + "月" + today.getDate() + "日";
+  ctx.fillText(ds + "　副業・初めての確定申告ナビ", W / 2, 580);
+  ctx.fillText("※一般的な目安のツールです。最終判断は税務署・税理士へ", W / 2, 640);
+  // 達成スタンプ
+  ctx.strokeStyle = "#d64545"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(W - 190, H - 170, 62, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = "#d64545";
+  ctx.font = "800 40px 'M PLUS Rounded 1c',sans-serif";
+  ctx.fillText("達成", W - 190, H - 155);
+  ctx.textAlign = "left";
+  shareCanvasImage(canvas, "kakutei-certificate.png");
 });
 
 /* ================= 経費タブ ================= */
 function switchTab(name) {
   state.expTab = name; save();
   document.querySelectorAll(".tab").forEach(function (t) {
-    var on = t.getAttribute("data-tab") === name;
-    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false");
   });
   document.querySelectorAll(".exp-panel").forEach(function (p) {
     var on = p.id === "panel-" + name;
@@ -995,6 +1681,368 @@ function switchTab(name) {
 document.querySelectorAll(".tab").forEach(function (t) {
   t.addEventListener("click", function () { switchTab(t.getAttribute("data-tab")); });
 });
+
+/* ================= 経費クイズ ================= */
+var QUIZ = [
+  { item: "noteの販売手数料", sub: "コンテンツを売ったときに引かれた手数料", ans: true, exp: "プラットフォームの手数料は経費になります。見落とし1位の項目！売上明細を保存しておこう。" },
+  { item: "自分の所得税", sub: "去年分の税金を払った", ans: false, exp: "税金は経費になりません。所得税・住民税は「経費にならないもの」の代表です。" },
+  { item: "報酬の振込手数料", sub: "ASPから報酬が振り込まれるときの手数料", ans: true, exp: "振込手数料も経費になります。小さい金額でも、積み重なると効いてきます。" },
+  { item: "ブログのサーバー代", sub: "副業のサイト運営に使っている", ans: true, exp: "収入を得るための運営費なので経費になります。副業専用なら全額OK。" },
+  { item: "自宅の家賃（全額そのまま）", sub: "在宅で副業をしている", ans: false, exp: "全額そのままはダメ。仕事で使う分だけを、面積や時間で按分した分が経費になります。" },
+  { item: "会計ソフトの利用料", sub: "申告のために契約した", ans: true, exp: "申告や帳簿づけのための支出は経費になります。" },
+  { item: "12万円のPCを買った年に全額経費", sub: "副業用に買ったパソコン", ans: false, exp: "10万円以上のものは、数年に分けて経費にする「減価償却」が原則。買った年に全額はできません（青色申告なら30万円未満を一括にできる特例あり）。" },
+  { item: "Skebのサービス手数料", sub: "依頼収入から引かれた手数料", ans: true, exp: "プラットフォームの手数料は経費になります。クリエイターの見落としポイント！" },
+  { item: "趣味で買った画材", sub: "仕事とは関係ない趣味の買い物", ans: false, exp: "副業と関係ない私物の買い物は経費になりません。仕事と混ざる場合は、仕事の分だけ按分します。" },
+  { item: "仕事の資料にした本", sub: "記事を書くために買った参考書", ans: true, exp: "仕事に直接関係する資料代は経費になります。「何に使ったか」をメモしておくと安心。" }
+];
+function quizRank(score) {
+  if (score >= 10) return "経費マスター";
+  if (score >= 8) return "経費博士";
+  if (score >= 6) return "経費の達人";
+  if (score >= 4) return "経費見習い";
+  return "経費ビギナー";
+}
+var quizRoot = document.getElementById("quizRoot");
+var qzIdx = 0, qzScore = 0, qzPhase = "start"; // start | ask | feedback | done
+var qzLastRight = false;
+function renderQuiz() {
+  if (qzPhase === "start") {
+    quizRoot.innerHTML =
+      '<div class="quiz-card fade"><p class="qz-count">EXPENSE QUIZ</p>' +
+      '<p class="qz-item">経費 ○× クイズ</p>' +
+      '<p class="qz-sub">全' + QUIZ.length + '問に挑戦しよう。' + (state.quizBest > 0 ? "これまでのベストは " + state.quizBest + " 問正解（" + quizRank(state.quizBest) + "）です。" : "") + "</p>" +
+      '<div class="btn-row" style="justify-content:center"><button type="button" class="btn" id="qzStart">スタート</button></div></div>';
+    document.getElementById("qzStart").addEventListener("click", function () {
+      qzIdx = 0; qzScore = 0; qzPhase = "ask"; renderQuiz();
+    });
+    return;
+  }
+  if (qzPhase === "done") {
+    var rank = quizRank(qzScore);
+    quizRoot.innerHTML =
+      '<div class="quiz-card fade"><p class="qz-count">RESULT</p>' +
+      '<p class="qz-sub" style="margin-top:6px">あなたの結果は…</p>' +
+      '<p class="big-num">' + qzScore + " <small>/ " + QUIZ.length + " 問正解</small></p>" +
+      '<p class="qz-item" style="margin-top:2px">ランク：' + rank + "</p>" +
+      '<p class="qz-sub">間違えた問題は、上の「経費 ○× 早見表」で復習してみよう。</p>' +
+      '<div class="btn-row" style="justify-content:center"><button type="button" class="btn" id="qzRetry">もう一度挑戦</button>' +
+      '<button type="button" class="btn ghost" id="qzShare">結果をXでシェア</button></div></div>';
+    document.getElementById("qzRetry").addEventListener("click", function () {
+      qzIdx = 0; qzScore = 0; qzPhase = "ask"; renderQuiz();
+    });
+    document.getElementById("qzShare").addEventListener("click", function () {
+      shareX("経費○×クイズで " + QUIZ.length + "問中 " + qzScore + " 問正解、ランクは「" + rank + "」でした！確定申告の準備ができる無料ツールです。");
+    });
+    return;
+  }
+  var q = QUIZ[qzIdx];
+  var html =
+    '<div class="quiz-card fade" id="qzCard"><p class="qz-count">第 ' + (qzIdx + 1) + " 問 / " + QUIZ.length + " 問 ・ 正解 " + qzScore + "</p>" +
+    '<p class="qz-item">' + q.item + "</p>" +
+    '<p class="qz-sub">' + q.sub + "</p>" +
+    '<p style="font-weight:800;margin:6px 0 0">これは経費になる？</p>' +
+    '<div class="quiz-btns">' +
+    '<button type="button" class="quiz-btn yes" id="qzYes"' + (qzPhase === "feedback" ? " disabled" : "") + '>○ なる<span class="qb-sub">経費にできる</span></button>' +
+    '<button type="button" class="quiz-btn no" id="qzNo"' + (qzPhase === "feedback" ? " disabled" : "") + '>× ならない<span class="qb-sub">経費にできない</span></button>' +
+    "</div>";
+  if (qzPhase === "feedback") {
+    html += '<div class="quiz-fb show ' + (qzLastRight ? "right" : "wrong") + '">' +
+      '<span class="fb-head">' + (qzLastRight ? "⭕ 正解！" : "❌ 残念…") + " 答えは「経費に" + (q.ans ? "なる" : "ならない") + "」</span><br />" + q.exp +
+      '<div class="btn-row"><button type="button" class="btn small" id="qzNext">' + (qzIdx + 1 >= QUIZ.length ? "結果を見る" : "つぎの問題へ") + "</button></div></div>";
+  }
+  html += "</div>";
+  quizRoot.innerHTML = html;
+  if (qzPhase === "ask") {
+    var answer = function (choice) {
+      if (qzPhase !== "ask") return; // 二重クリック防止
+      qzPhase = "wait";
+      qzLastRight = choice === q.ans;
+      if (qzLastRight) qzScore++;
+      var card = document.getElementById("qzCard");
+      if (card) card.classList.add(choice ? "slide-out-r" : "slide-out-l");
+      setTimeout(function () {
+        qzPhase = "feedback";
+        if (qzScore > state.quizBest && qzIdx + 1 >= QUIZ.length) { /* ベスト更新は結果画面で確定 */ }
+        renderQuiz();
+      }, 240);
+    };
+    document.getElementById("qzYes").addEventListener("click", function () { answer(true); });
+    document.getElementById("qzNo").addEventListener("click", function () { answer(false); });
+  } else if (qzPhase === "feedback") {
+    document.getElementById("qzNext").addEventListener("click", function () {
+      qzIdx++;
+      if (qzIdx >= QUIZ.length) {
+        qzPhase = "done";
+        if (qzScore > state.quizBest) { state.quizBest = qzScore; save(); }
+      } else { qzPhase = "ask"; }
+      renderQuiz();
+    });
+  }
+}
+
+/* ================= シミュレーション ================= */
+function numVal(id) {
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) || v < 0 ? null : v;
+}
+document.getElementById("simRun").addEventListener("click", function () {
+  var sales = numVal("simSales"), exp = numVal("simExp"), social = numVal("simSocial");
+  var box = document.getElementById("simResult");
+  if (sales === null || exp === null) {
+    box.innerHTML = '<div class="warn-box">売上と経費を入力してください（社会保険料は空欄でもOKです）。</div>';
+    return;
+  }
+  var r = simBlueWhite(sales, exp, social || 0);
+  var html = '<div class="sim-grid">' +
+    '<div class="sim-col"><div class="sc-name">白色申告</div><div class="sc-tax">' + fmtYen(r.whiteTax) + '</div><div class="sc-sub">所得税の概算<br />課税所得の目安 ' + fmtYen(r.whiteTaxable) + "</div></div>" +
+    '<div class="sim-col blue"><div class="sc-name">青色申告（65万円控除）</div><div class="sc-tax">' + fmtYen(r.blueTax) + '</div><div class="sc-sub">所得税の概算<br />課税所得の目安 ' + fmtYen(r.blueTaxable) + "</div></div></div>";
+  if (r.diff > 0) {
+    html += '<div class="sim-diff"><div style="font-weight:800">青色申告だと、所得税は約</div><div class="sd-num">' + fmtYen(r.diff) + ' お得</div>' +
+      '<div style="font-size:.82rem">※住民税（約10%）でも差が出るので、実際の差はもう少し大きくなります。青色には事前の申請と複式簿記が必要です。</div></div>';
+  } else {
+    html += '<div class="result-panel"><b>この金額では、所得税の差は出ませんでした。</b><br />所得が控除の範囲に収まっているためです。売上が増えてきたら、青色の差が効いてきます。青色には事前の申請（原則3月15日まで）と帳簿づけが必要です。</div>';
+  }
+  html += '<p class="note">計算のしくみ：所得 ＝ 売上 − 経費（青色はさらに −65万円）。課税所得 ＝ 所得 − 基礎控除104万円 − 社会保険料。所得税は累進税率で計算し、復興特別所得税（×1.021）を含みます。</p>';
+  box.innerHTML = html;
+});
+
+/* ================= ふるさと納税 ================= */
+document.getElementById("fuRun").addEventListener("click", function () {
+  var income = numVal("fuIncome");
+  var box = document.getElementById("fuResult");
+  if (income === null || income <= 0) {
+    box.innerHTML = '<div class="warn-box">年収を入力してください。</div>';
+    return;
+  }
+  var r = furusatoEstimate(income, document.getElementById("fuFamily").value);
+  if (r.center <= 0) {
+    box.innerHTML = '<div class="result-panel"><b>この年収では、控除上限はほぼ0円の目安です。</b><br />住民税が少ない（または非課税の）場合は、ふるさと納税の控除メリットが小さくなります。</div>';
+    return;
+  }
+  box.innerHTML =
+    '<div class="result-panel good"><div style="font-size:.85rem;font-weight:800">自己負担2,000円で済む寄附額の目安</div>' +
+    '<div class="big-num">約 ' + r.low.toLocaleString("ja-JP") + " 〜 " + r.high.toLocaleString("ja-JP") + ' <small>円</small></div>' +
+    '<p style="margin:6px 0 0;font-size:.9rem">あくまで目安です。正確な上限は、源泉徴収票をもとに確認してください（他の控除があると変わります）。</p></div>' +
+    '<div class="warn-box"><b>大事な注意：</b> 確定申告をすると、ワンストップ特例は<b>全部ムダ</b>になります。寄附の全額を申告書に入れ直すのを忘れずに。自分が申告するかどうかは、上の診断で確認できます。</div>' +
+    '<div class="btn-row"><button type="button" class="btn small" id="fuToDiag">診断してみる ↑</button></div>';
+  document.getElementById("fuToDiag").addEventListener("click", function () {
+    document.getElementById("dg-h").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+/* ================= 医療費控除 ================= */
+document.getElementById("mdRun").addEventListener("click", function () {
+  var med = numVal("mdMed"), comp = numVal("mdComp"), inc = numVal("mdIncome");
+  var box = document.getElementById("mdResult");
+  if (med === null || med <= 0) {
+    box.innerHTML = '<div class="warn-box">年間の医療費の合計を入力してください。</div>';
+    return;
+  }
+  var r = medicalCheck(med, comp || 0, inc);
+  if (r.eligible) {
+    box.innerHTML =
+      '<div class="result-panel good"><div style="font-size:.85rem;font-weight:800">医療費控除の対象になりそうです</div>' +
+      '<div class="big-num">控除額の目安 ' + fmtYen(r.amount) + "</div>" +
+      '<p style="margin:6px 0 0;font-size:.9rem">計算：医療費 ' + fmtYen(r.paid) + "（補てん分を引いた額）− 足切り額 " + fmtYen(r.threshold) + " ＝ " + fmtYen(r.amount) + "。この金額が所得から差し引かれます（戻る税金は、あなたの税率をかけた分です）。確定申告で手続きします。</p></div>";
+  } else {
+    box.innerHTML =
+      '<div class="result-panel"><b>今回は対象にならなさそうです。</b><br />補てん分を引いた医療費は ' + fmtYen(r.paid) + " で、足切り額 " + fmtYen(r.threshold) + " に届きませんでした（あと約 " + fmtYen(r.threshold - r.paid) + "）。家族分を合算すると届くこともあります。</div>";
+  }
+});
+
+/* ================= データ取り込み・出力 ================= */
+function decodeCSVBuffer(buf) {
+  var u8 = new Uint8Array(buf);
+  var utf8 = new TextDecoder("utf-8").decode(u8);
+  var bad = (utf8.match(/�/g) || []).length;
+  if (bad === 0) return utf8;
+  try {
+    var sjis = new TextDecoder("shift_jis").decode(u8);
+    var bad2 = (sjis.match(/�/g) || []).length;
+    return bad2 < bad ? sjis : utf8;
+  } catch (e) { return utf8; }
+}
+var pendingRows = null; // { headers:[], rows:[[]] }
+var csvMapArea = document.getElementById("csvMapArea");
+document.getElementById("csvFile").addEventListener("change", function (ev) {
+  var file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  file.arrayBuffer().then(function (buf) {
+    var text = decodeCSVBuffer(buf);
+    var rows = parseCSV(text);
+    if (!rows.length) {
+      csvMapArea.innerHTML = '<div class="warn-box">CSVを読み取れませんでした。ファイルの形式を確認してください。</div>';
+      return;
+    }
+    // 1行目がヘッダーらしいか判定（金額として読めない文字列が多い）
+    var first = rows[0];
+    var headerLike = first.some(function (c) { return /[^\d,.\-\/\s]/.test(String(c)) && isNaN(parseAmountCell(c)); });
+    var headers = headerLike ? first : first.map(function (_, i) { return "列" + (i + 1); });
+    var dataRows = headerLike ? rows.slice(1) : rows;
+    pendingRows = { headers: headers, rows: dataRows };
+    renderMapping(headers, dataRows.length);
+  }).catch(function () {
+    csvMapArea.innerHTML = '<div class="warn-box">ファイルの読み込みに失敗しました。</div>';
+  });
+});
+function colOptions(headers, selected) {
+  var html = '<option value="-1">（選んでください）</option>';
+  headers.forEach(function (h, i) {
+    html += '<option value="' + i + '"' + (i === selected ? " selected" : "") + ">列" + (i + 1) + "：" + escapeHTML(String(h).slice(0, 24)) + "</option>";
+  });
+  return html;
+}
+function escapeHTML(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function renderMapping(headers, rowCount) {
+  var gDate = guessColumn(headers, ["日付", "利用日", "取引日", "年月日", "date", "Date"]);
+  var gAmt = guessColumn(headers, ["金額", "利用金額", "支払金額", "amount"]);
+  if (gAmt < 0) gAmt = guessColumn(headers, ["入金", "出金"]);
+  var gDesc = guessColumn(headers, ["摘要", "内容", "項目", "店舗", "加盟店", "メモ", "description"]);
+  var gOut = guessColumn(headers, ["出金"]);
+  var html =
+    '<div class="result-panel"><p style="margin:0 0 10px"><b>' + rowCount + ' 行のデータを読み込みました。</b>どの列が何かを選んでください（自動で推測済みです）。</p>' +
+    '<div class="field"><label for="mapDate">日付の列</label><select id="mapDate">' + colOptions(headers, gDate) + "</select></div>" +
+    '<div class="field"><label for="mapAmt">金額の列<small>　入金・出金が分かれている明細は、ここに「入金」の列を選び、下で「出金」の列も選んでください</small></label><select id="mapAmt">' + colOptions(headers, gAmt) + "</select></div>" +
+    '<div class="field"><label for="mapOut">出金の列（任意）</label><select id="mapOut"><option value="-1">使わない</option>' +
+    headers.map(function (h, i) { return '<option value="' + i + '"' + (i === gOut && gAmt !== gOut ? " selected" : "") + ">列" + (i + 1) + "：" + escapeHTML(String(h).slice(0, 24)) + "</option>"; }).join("") + "</select></div>" +
+    '<div class="field"><label for="mapDesc">摘要（内容）の列</label><select id="mapDesc">' + colOptions(headers, gDesc) + "</select></div>" +
+    '<div class="btn-row"><button type="button" class="btn" id="doImport">この内容で取り込む</button></div>' +
+    '<p class="note">金額がマイナスの行は「経費」、プラスは「売上」として取り込みます。摘要に「手数料」「サーバー」などの言葉がある行には「経費候補」の印が付きます（あとから種類は変えられます）。</p></div>';
+  csvMapArea.innerHTML = html;
+  document.getElementById("doImport").addEventListener("click", doImport);
+}
+function doImport() {
+  var dI = parseInt(document.getElementById("mapDate").value, 10);
+  var aI = parseInt(document.getElementById("mapAmt").value, 10);
+  var oI = parseInt(document.getElementById("mapOut").value, 10);
+  var sI = parseInt(document.getElementById("mapDesc").value, 10);
+  if (dI < 0 || aI < 0) {
+    csvMapArea.insertAdjacentHTML("beforeend", '<div class="warn-box">日付の列と金額の列は必ず選んでください。</div>');
+    return;
+  }
+  var added = 0;
+  pendingRows.rows.forEach(function (r) {
+    var amount = parseAmountCell(r[aI]);
+    if (oI >= 0 && oI !== aI) {
+      var out = parseAmountCell(r[oI]);
+      amount = (isNaN(amount) ? 0 : amount) - (isNaN(out) ? 0 : out);
+      if (amount === 0 && isNaN(parseAmountCell(r[aI])) && isNaN(out)) amount = NaN;
+    }
+    if (isNaN(amount) || amount === 0) return;
+    var date = parseDateCell(r[dI]);
+    var desc = sI >= 0 ? String(r[sI] || "").trim() : "";
+    var kind = amount < 0 ? "expense" : "income";
+    state.txns.push({
+      date: date, desc: desc || "（摘要なし）", amount: Math.abs(Math.round(amount)),
+      kind: kind, account: guessAccount(desc, kind), cand: isExpenseCandidate(desc)
+    });
+    added++;
+  });
+  save();
+  renderTxns();
+  csvMapArea.innerHTML = '<div class="privacy-box"><b>取り込み完了：</b> ' + added + ' 件の取引を追加しました。下の一覧で内容を確認してください。</div>';
+  document.getElementById("csvFile").value = "";
+}
+var ACCOUNT_OPTIONS = ACCOUNTS;
+function renderTxns() {
+  var area = document.getElementById("txnArea");
+  var aggArea = document.getElementById("aggArea");
+  if (!state.txns.length) {
+    area.innerHTML = '<p class="note" style="margin-top:0">まだ取引がありません。CSVを取り込むか、下のフォームから手入力で追加できます。</p>';
+    aggArea.innerHTML = "";
+    return;
+  }
+  var html = '<div class="txn-scroll"><table class="txn"><thead><tr><th>日付</th><th>摘要</th><th>種類</th><th>勘定科目</th><th style="text-align:right">金額</th><th></th></tr></thead><tbody>';
+  state.txns.forEach(function (t, idx) {
+    html += "<tr><td>" + escapeHTML(t.date || "―") + "</td>" +
+      "<td>" + escapeHTML(t.desc) + (t.cand ? '<span class="cand">経費候補</span>' : "") + "</td>" +
+      '<td><select data-tx="' + idx + '" data-f="kind"><option value="income"' + (t.kind === "income" ? " selected" : "") + '>売上</option><option value="expense"' + (t.kind === "expense" ? " selected" : "") + ">経費</option></select></td>" +
+      '<td><select data-tx="' + idx + '" data-f="account">' + ACCOUNT_OPTIONS.map(function (ac) {
+        return '<option value="' + ac + '"' + (t.account === ac ? " selected" : "") + ">" + ac + "</option>";
+      }).join("") + "</select></td>" +
+      '<td class="amt">' + (t.kind === "expense" ? "−" : "") + t.amount.toLocaleString("ja-JP") + "</td>" +
+      '<td><button type="button" class="del-btn" data-del="' + idx + '" aria-label="この取引を削除">×</button></td></tr>';
+  });
+  html += "</tbody></table></div>";
+  area.innerHTML = html;
+  area.querySelectorAll("select[data-tx]").forEach(function (sel) {
+    sel.addEventListener("change", function () {
+      var i = parseInt(sel.getAttribute("data-tx"), 10);
+      state.txns[i][sel.getAttribute("data-f")] = sel.value;
+      save(); renderTxns();
+    });
+  });
+  area.querySelectorAll("button[data-del]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.txns.splice(parseInt(btn.getAttribute("data-del"), 10), 1);
+      save(); renderTxns();
+    });
+  });
+  var agg = aggregateMonthly(state.txns);
+  var ti = 0, te = 0;
+  var ah = '<h3 style="margin:16px 0 8px;font-size:1rem">月別集計</h3><table class="exp"><thead><tr><th>月</th><th style="text-align:right">売上</th><th style="text-align:right">経費</th><th style="text-align:right">差引</th></tr></thead><tbody>';
+  agg.forEach(function (m) {
+    ti += m.income; te += m.expense;
+    ah += "<tr><td>" + escapeHTML(m.month) + '</td><td style="text-align:right">' + m.income.toLocaleString("ja-JP") + '</td><td style="text-align:right">' + m.expense.toLocaleString("ja-JP") + '</td><td style="text-align:right"><b>' + m.diff.toLocaleString("ja-JP") + "</b></td></tr>";
+  });
+  ah += '<tr><td><b>合計</b></td><td style="text-align:right"><b>' + ti.toLocaleString("ja-JP") + '</b></td><td style="text-align:right"><b>' + te.toLocaleString("ja-JP") + '</b></td><td style="text-align:right"><b>' + (ti - te).toLocaleString("ja-JP") + "</b></td></tr>";
+  ah += "</tbody></table>";
+  ah += '<p class="note">差引の合計が、だいたいの「所得」の目安です（青色申告の控除などは含みません）。</p>';
+  aggArea.innerHTML = ah;
+}
+document.getElementById("txAdd").addEventListener("click", function () {
+  var date = document.getElementById("txDate").value;
+  var amount = parseFloat(document.getElementById("txAmount").value);
+  var desc = document.getElementById("txDesc").value.trim();
+  var kind = document.getElementById("txKind").value;
+  if (!date || isNaN(amount) || amount <= 0) {
+    alert("日付と金額（1円以上）を入れてください。");
+    return;
+  }
+  state.txns.push({ date: date, desc: desc || "（摘要なし）", amount: Math.round(amount), kind: kind, account: guessAccount(desc, kind), cand: isExpenseCandidate(desc) });
+  save(); renderTxns();
+  document.getElementById("txAmount").value = "";
+  document.getElementById("txDesc").value = "";
+});
+document.getElementById("txClear").addEventListener("click", function () {
+  if (!state.txns.length) return;
+  if (window.confirm("取り込んだ取引を全部消しますか？")) {
+    state.txns = []; save(); renderTxns();
+  }
+});
+document.getElementById("exportCsv").addEventListener("click", function () {
+  if (!state.txns.length) { alert("まだ取引がありません。"); return; }
+  var lines = ["日付,勘定科目,金額,摘要"];
+  var sorted = state.txns.slice().sort(function (a, b) { return (a.date || "") < (b.date || "") ? -1 : 1; });
+  sorted.forEach(function (t) {
+    var esc = function (s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    lines.push([esc(t.date), esc(t.account), t.amount, esc(t.desc)].join(","));
+  });
+  var blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "shiwake.csv";
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+});
+document.getElementById("printPage").addEventListener("click", function () { window.print(); });
+
+/* ================= カレンダー：今月ハイライト ================= */
+(function () {
+  var m = new Date().getMonth();
+  var li = document.querySelector('#calList li[data-month="' + m + '"]');
+  var note = document.getElementById("calNowNote");
+  if (li) {
+    li.classList.add("now");
+    var label = li.querySelector(".tl-month");
+    if (label) label.innerHTML += ' <span class="pill now">いまここ</span>';
+    if (note) note.textContent = "あなたは今 " + (m + 1) + "月。印のついた月が現在のステップです。";
+  } else if (note) {
+    note.textContent = "今は準備のオフシーズン（4〜10月）。11月から本番が始まります。";
+  }
+})();
 
 /* ================= 用語辞典 ================= */
 var WORDS = [
@@ -1033,6 +2081,8 @@ var WORDS = [
 renderDiag();
 renderChecklist();
 switchTab(state.expTab || "affi");
+renderQuiz();
+renderTxns();
 </script>
 </body>
 </html>
