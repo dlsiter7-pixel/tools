@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#17100d" />
+<link rel="icon" href="data:," />
+<title>DLsite セール中のおすすめ同人ゲーム｜Dlsiter セール情報</title>
+<meta name="description" content="DLsiteでセール中の同人ゲームから、実際に買った中から選んだおすすめ8本をまとめました。価格は2026年11月28日確認（18歳以上向け）。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #17100d;
+  --bg-soft: #211712;
+  --card: #241a14;
+  --card-line: #3d2b1e;
+  --ink: #f5ead9;
+  --ink-soft: #c9b299;
+  --gold: #d9a441;
+  --gold-bright: #f0bc58;
+  --red: #e2483d;
+  --red-deep: #b92e26;
+  --shadow: 0 1px 2px rgba(0,0,0,.45), 0 22px 44px -22px rgba(0,0,0,.75);
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+::selection { background: rgba(217,164,65,.4); }
+body {
+  margin: 0;
+  background:
+    radial-gradient(90% 40% at 50% -6%, rgba(217,164,65,.13), transparent 70%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 34px 20px 64px; }
+
+/* ---------- 年齢確認ゲート ---------- */
+#gate {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(16,10,7,.96);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+#gate.hidden { display: none; }
+.gate-box {
+  max-width: 420px; width: 100%;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 34px 28px 30px;
+  text-align: center;
+}
+.gate-box .gate-mark {
+  font-size: .78rem; font-weight: 900; letter-spacing: .35em;
+  color: var(--gold); margin-bottom: 12px;
+}
+.gate-box h2 { font-size: 1.25rem; margin: 0 0 14px; line-height: 1.5; }
+.gate-text { font-size: .98rem; color: var(--ink-soft); margin: 0 0 24px; }
+.gate-text strong { color: var(--gold-bright); }
+.btn {
+  display: block; width: 100%;
+  font: inherit; font-weight: 700; font-size: 1rem;
+  padding: 14px 18px; border-radius: 12px;
+  border: 1px solid transparent; cursor: pointer;
+  margin-top: 10px;
+}
+.btn-primary { background: linear-gradient(160deg, var(--gold-bright), var(--gold)); color: #2a1a05; box-shadow: 0 12px 24px -12px rgba(217,164,65,.6); }
+.btn-ghost { background: transparent; color: var(--ink-soft); border-color: var(--card-line); }
+#gate-denied { display: none; }
+#gate-denied .big { font-size: 1.05rem; font-weight: 700; color: var(--ink); margin: 0 0 10px; }
+#gate-denied p { color: var(--ink-soft); font-size: .92rem; margin: 0; }
+
+/* ---------- 本体 ---------- */
+#content { display: none; }
+#content.active { display: block; animation: fadeIn .45s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.back { display: inline-block; font-size: .85rem; color: var(--gold); text-decoration: none; margin-bottom: 18px; }
+.back:hover { text-decoration: underline; }
+
+header.top { text-align: center; margin-bottom: 8px; }
+header.top .kicker { font-size: .78rem; font-weight: 900; letter-spacing: .3em; color: var(--gold); margin-bottom: 10px; }
+header.top h1 { font-size: clamp(1.45rem, 5.4vw, 2.1rem); line-height: 1.45; margin: 0 0 14px; font-weight: 900; }
+header.top .lead { font-size: .95rem; color: var(--ink-soft); max-width: 620px; margin: 0 auto; }
+.disclosure {
+  margin: 20px auto 0; max-width: 620px;
+  font-size: .8rem; color: var(--ink-soft);
+  border: 1px solid var(--card-line); border-radius: 10px;
+  padding: 8px 14px; background: var(--bg-soft);
+}
+.updated { text-align: center; font-size: .8rem; color: var(--ink-soft); margin: 14px 0 30px; }
+
+/* ---------- 作品カード ---------- */
+.grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+.work {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.work .thumb { position: relative; background: #0d0906; }
+.work .thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.badge-off {
+  position: absolute; top: 12px; left: 12px;
+  background: linear-gradient(160deg, var(--red), var(--red-deep));
+  color: #fff; font-weight: 900; line-height: 1.1;
+  padding: 8px 12px; border-radius: 10px;
+  box-shadow: 0 10px 20px -8px rgba(226,72,61,.7);
+  text-align: center;
+}
+.badge-off .num { font-size: 1.45rem; }
+.badge-off .unit { font-size: .72rem; letter-spacing: .12em; }
+.badge-steady {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(23,16,13,.88); color: var(--gold-bright);
+  border: 1px solid var(--gold);
+  font-weight: 900; font-size: .82rem;
+  padding: 7px 12px; border-radius: 10px;
+}
+.work .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.work h2 { font-size: 1.08rem; line-height: 1.55; margin: 0 0 4px; }
+.work .circle { font-size: .8rem; color: var(--gold); margin: 0 0 10px; }
+.work .intro { font-size: .9rem; color: var(--ink-soft); margin: 0 0 16px; flex: 1; }
+.price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.price-was { font-size: .88rem; color: var(--ink-soft); text-decoration: line-through; }
+.price-now { font-size: 1.6rem; font-weight: 900; color: var(--gold-bright); line-height: 1; }
+.price-note { font-size: .78rem; color: var(--ink-soft); }
+a.work-link {
+  display: block; text-align: center;
+  background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+  color: #2a1a05; font-weight: 900; text-decoration: none;
+  padding: 12px 16px; border-radius: 12px; font-size: .98rem;
+}
+a.work-link:hover { filter: brightness(1.06); }
+
+footer.notes { margin-top: 36px; font-size: .82rem; color: var(--ink-soft); line-height: 1.9; }
+footer.notes .back { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<!-- 年齢確認 -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-box">
+    <div id="gate-ask">
+      <p class="gate-mark">ADULT ONLY</p>
+      <h2 id="gate-title">年齢確認</h2>
+      <p class="gate-text">このページは<strong>18歳以上の大人</strong>向けのコンテンツです。<br />あなたは18歳以上ですか？</p>
+      <button class="btn btn-primary" id="btn-age-yes" type="button">はい、18歳以上です</button>
+      <button class="btn btn-ghost" id="btn-age-no" type="button">いいえ</button>
+    </div>
+    <div id="gate-denied">
+      <p class="big">ごめんなさい、このページは18歳以上限定です</p>
+      <p>18歳未満の方はご利用いただけません。</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="content">
+  <a class="back" href="../">← Dlsiter 無料ツール置き場に戻る</a>
+
+  <header class="top">
+    <p class="kicker">DLSITER SALE INFO</p>
+    <h1>DLsite セール中のおすすめ同人ゲーム</h1>
+    <p class="lead">DLsiteで300本以上買ってきた中から、セールで安くなっている人妻系を中心に8本まとめました。背徳感の強いものから、甘い純愛まで。</p>
+    <p class="disclosure">このページにはアフィリエイトリンクを含みます。リンク先で購入されると、運営者に少しだけ報酬が入ります。</p>
+    <p class="updated">最終更新日：2026年11月28日（価格は同日確認）</p>
+  </header>
+
+  <main class="grid">
+
+    <article class="work">
+      <div class="thumb">
+        <img src="https://img.dlsite.jp/modpub/images2/work/doujin/RJ310000/RJ309639_img_main.jpg" alt="おとなりの奥様は今日も独り" loading="lazy" />
+        <div class="badge-off"><span class="num">50%</span><br /><span class="unit">OFF</span></div>
+      </div>
+      <div class="body">
+        <h2>おとなりの奥様は今日も独り</h2>
+        <p class="circle">やさにき</p>
+        <p class="intro">お隣に住む、明るくて元気な人妻を攻略するシミュレーション。夫が長期出張中で独り、という設定がもう反則級に刺さります。絵の可愛さと「お隣さん」という距離感の近さが売りで、紹介したとき一番反応が多かったのもこの作品。人妻ものの入口にちょうどいい王道の一本です。</p>
+        <div class="price-row">
+          <span class="price-was">¥1,430</span>
+          <span class="price-now">¥715</span>
+          <span class="price-note">セール価格</span>
+        </div>
+        <!-- AFFILIATE-LINK-HERE -->
+        <a class="work-link" href="https://www.dlsite.com/maniax/work/=/product_id/RJ309639.html" target="_blank" rel="noopener">DLsiteで見る →</a>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="thumb">
+        <img src="https://img.dlsite.jp/modpub/images2/work/doujin/RJ01063000/RJ01062555_img_main.jpg" alt="社畜サキュバス" loading="lazy" />
+        <div class="badge-off"><span class="num">50%</span><br /><span class="unit">OFF</span></div>
+      </div>
+      <div class="body">
+        <h2>社畜サキュバス ～消耗品扱いの新人淫魔咲姫ちゃんのブラック企業サバイバル～</h2>
+        <p class="circle">桃丼屋</p>
+        <p class="intro">サキュバスなのに、ブラック企業で消耗している新人社員。内定を取り消されて流れ着いた先が淫魔の会社だった、という設定の時点で勝ちだと思いました。コメディ寄りの空気で笑いながら進められるRPG。「大人の女性が働いてる話」が好きな人に推したい一本です。</p>
+        <div class="price-row">
+          <span class="price-was">¥2,750</span>
+          <span class="price-now">¥1,375</span>
+          <span class="price-note">セール価格</span>
+        </div>
+        <!-- AFFILIATE-LINK-HERE -->
+        <a class="work-link" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01062555.html" target="_blank" rel="noopener">DLsiteで見る →</a>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="thumb">
+        <img src="https://img.dlsite.jp/modpub/images2/work/doujin/RJ01460000/RJ01459897_img_main.jpg" alt="近所の人妻2" loading="lazy" />
+        <div class="badge-off"><span class="num">30%</span><br /><span class="unit">OFF</span></div>
+      </div>
+      <div class="body">
+        <h2>近所の人妻2</h2>
+        <p class="circle">AibanWork</p>
+        <p class="intro">近所に住む人妻・彩乃さんが主役のシミュレーション。「旦那の隣」という、バレるかバレないかの距離感がこの作品の心臓です。背徳感の強いのが好きな人はまずこれ。アニメーション表現が売りのサークルさんなので、絵が動くタイプが好きな人にも。</p>
+        <div class="price-row">
+          <span class="price-was">¥1,210</span>
+          <span class="price-now">¥847</span>
+          <span class="price-note">セール価格</span>
+        </div>
+        <!-- AFFILIATE-LINK-HERE -->
+        <a class="work-link" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01459897.html" target="_blank" rel="noopener">DLsiteで見る →</a>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="thumb">
+        <img src="https://img.dlsite.jp/modpub/images2/work/doujin/RJ01499000/RJ01498884_img_main.jpg" alt="えっちな嫁ちゃんと朝から晩までとろとろ発情生活" loading="lazy" />
+        <div class="badge-off"><span class="num">30%</span><br /><span class="unit">OFF</span></div>
+      </div>
+      <div class="body">
+        <h2>えっちな嫁ちゃんと朝から晩までとろとろ発情生活</h2>
+        <p class="circle">とろね屋</p>
+        <p class="intro">純愛ど真ん中の一本。新婚の嫁ちゃんと一つ屋根の下で暮らす、3Dの同棲生活シミュレーションです。浮気も寝取りもなし、ただただ甘い新婚生活。人妻系は背徳感のものが多いけど、「自分の嫁がいちばん可愛い」で貫くこの感じ、たまに無性に欲しくなります。</p>
+        <div class="price-row">
+          <span class="price-was">¥2,640</span>
+          <span class="price-now">¥1,848</span>
+          <span class="price-note">セール価格</span>
+        </div>
+        <!-- AFFILIATE-LINK-HERE -->
+        <a class="work-link" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01498884.html" target="_blank" rel="noopener">DLsiteで見る →</a>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="thumb">
+        <img src="https://img.dlsite.jp/modpub/images2/work/doujin/RJ01324000/RJ01323899_img_main.jpg" alt="奥様はNTR志望 純愛?復讐?" loading="lazy" />
+        <div class="badge-off"><span class="num">30%</span><br /><span class="unit">OFF</span></div>
+      </div>
+      <div class="body">
+        <h2>奥様はNTR志望 純愛?復讐?</h2>
+        <p class="circle">azucat</p>
+        <p class="intro">タイトルが強い。「寝取られたい」と本人が言い出す奥様、という逆転の設定です。好感度や淫乱度を上げて進める育成タイプで、純愛ルートと復讐ルートに分かれるのも面白いところ。人妻だけじゃなく婦警さんも出てくるので、大人の女性のバリエーションが広い3D作品です。</p>
+        <div class="price-row">
+          <span class="price-was">¥3,300</span>
+          <span class="price-now">¥2,310</span>
+          <span class="price-note">セール価格</span>
+        </div>
+        <!-- AFFILIATE-LINK-HERE -->
+        <a class="work-link" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01323899.html" target="_blank" rel="noopener">DLsiteで見る →</a>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="thumb">
+        <img src="https://img.dlsite.jp/modpub/images2/work/doujin/RJ01462000/RJ01461468_img_main.jpg" alt="ヒトヅマイスター！" loading="lazy" />
+        <div class="badge-off"><span class="num">20%</span><br /><span class="unit">OFF</span></div>
+      </div>
+      <div class="body">
+        <h2>ヒトヅマイスター！</h2>
+        <p class="circle">ごーるでんぽっと</p>
+        <p class="intro">サキュバスとのハーフで、エルフな人妻が主役のファンタジーRPG。「欲求不満で困っている人妻を助けてあげる」という名目が、もう全部を物語っています。クエストを受けて街を回るRPGの骨格があるので、ただ読むだけじゃなく「遊んだ感」があるのが好きです。人妻×ファンタジーは珍しい組み合わせ。</p>
+        <div class="price-row">
+          <span class="price-was">¥2,750</span>
+          <span class="price-now">¥2,200</span>
+          <span class="price-note">セール価格</span>
+        </div>
+        <!-- AFFILIATE-LINK-HERE -->
+        <a class="work-link" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01461468.html" target="_blank" rel="noopener">DLsiteで見る →</a>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="thumb">
+        <img src="https://img.dlsite.jp/modpub/images2/work/doujin/RJ01344000/RJ01343868_img_main.jpg" alt="デリヘル呼んだら同僚だったのでリピしまくった" loading="lazy" />
+        <div class="badge-off"><span class="num">10%</span><br /><span class="unit">OFF</span></div>
+      </div>
+      <div class="body">
+        <h2>デリヘル呼んだら同僚だったのでリピしまくった</h2>
+        <p class="circle">ゴヌーチョ</p>
+        <p class="intro">人妻じゃなくて同僚のOLが主役。デリヘルを呼んだら職場の同僚が来た、という最悪で最高の出会いから始まります。上司や店員さんも含めて、出てくるのは社会人の大人の女性だけ。「オールハッピー」を掲げている作品なので、重い話が苦手な人でも安心して読めます。</p>
+        <div class="price-row">
+          <span class="price-was">¥1,320</span>
+          <span class="price-now">¥1,188</span>
+          <span class="price-note">セール価格</span>
+        </div>
+        <!-- AFFILIATE-LINK-HERE -->
+        <a class="work-link" href="https://www.dlsite.com/maniax/work/=/product_id/RJ01343868.html" target="_blank" rel="noopener">DLsiteで見る →</a>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="thumb">
+        <img src="https://img.dlsite.jp/modpub/images2/work/doujin/RJ324000/RJ323674_img_main.jpg" alt="雪屋温泉～子宝の湯～" loading="lazy" />
+        <div class="badge-steady">定番</div>
+      </div>
+      <div class="body">
+        <h2>雪屋温泉～子宝の湯～</h2>
+        <p class="circle">こぐま企画</p>
+        <p class="intro">雪の温泉旅館が舞台の、箱庭タイプのドット絵シミュレーション。子宝の神様になって、旅館に来た3組の夫婦に「幸せ」を届ける、という設定が面白いんです。女将さんまで含めて全員大人の女性。ドット絵の温かさと温泉旅館のゆったりした空気で、背徳感よりも「ほっこり＋どきどき」で進むタイプです。セール対象外ですが定番枠で。</p>
+        <div class="price-row">
+          <span class="price-now">¥1,430</span>
+          <span class="price-note">通常価格</span>
+        </div>
+        <!-- AFFILIATE-LINK-HERE -->
+        <a class="work-link" href="https://www.dlsite.com/maniax/work/=/product_id/RJ323674.html" target="_blank" rel="noopener">DLsiteで見る →</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="notes">
+    <p>価格は変動します。セールは2027年2月15日まで（対象作品）。購入前にDLsiteの作品ページで最新の価格を確認してください。</p>
+    <p>紹介文は、実際に購入した運営者（Dlsiter）の個人的な感想です。</p>
+    <a class="back" href="../">← Dlsiter 無料ツール置き場に戻る</a>
+  </footer>
+</div>
+
+<script>
+document.getElementById("btn-age-yes").addEventListener("click", function () {
+  document.getElementById("gate").classList.add("hidden");
+  document.getElementById("content").classList.add("active");
+  window.scrollTo(0, 0);
+});
+document.getElementById("btn-age-no").addEventListener("click", function () {
+  document.getElementById("gate-ask").style.display = "none";
+  document.getElementById("gate-denied").style.display = "block";
+});
+</script>
+</body>
+</html>
