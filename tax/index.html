@@ -740,9 +740,48 @@ canvas.share-canvas { display: none; }
     <p class="note">※ざっくりした概算です。基礎控除は令和8年分の最大104万円（合計所得489万円以下の場合）で計算しています。所得が多い人は基礎控除が減る場合があります。国保料は自治体で大きく変わるため含めていません。正確な計算は税理士・税務署・会計ソフトで確認してください。住民税は所得税とは別に、課税所得の約10%が目安です（ここには含めていません）。</p>
   </section>
 
-  <!-- 7. ふるさと納税 -->
+  <!-- 7. 所得税・住民税シミュレーター -->
+  <section class="card" aria-labelledby="tx-h">
+    <h2 id="tx-h"><span class="num">7</span>所得税・住民税・手取りシミュレーター</h2>
+    <p class="sub">売上と経費を入れるだけ。所得税・住民税の目安と、残るお金（手取り）が分かります。個人事業主・フリーランス向けです。</p>
+    <div class="field-row">
+      <div class="field">
+        <label for="txSales">1年間の売上（万円）</label>
+        <input type="number" id="txSales" inputmode="decimal" min="0" placeholder="例：300" />
+      </div>
+      <div class="field">
+        <label for="txExp">1年間の経費（万円）</label>
+        <input type="number" id="txExp" inputmode="decimal" min="0" placeholder="例：80" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="txType">申告の方法</label>
+        <select id="txType">
+          <option value="blue65">青色申告（65万円控除）</option>
+          <option value="blue10">青色申告（10万円控除）</option>
+          <option value="white">白色申告</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="txSocial">社会保険料の支払額（万円）<small>　国民年金＋国民健康保険など。空欄なら0円で計算</small></label>
+        <input type="number" id="txSocial" inputmode="decimal" min="0" placeholder="例：40" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="txOther">その他の控除（万円）<small>　生命保険料控除・iDeCo・小規模企業共済などの合計。分からなければ空欄でOK</small></label>
+      <input type="number" id="txOther" inputmode="decimal" min="0" placeholder="例：10" />
+    </div>
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="btn" id="txRun">税金と手取りを見てみる</button>
+    </div>
+    <div id="txResult"></div>
+    <p class="note">※ざっくりした概算です。基礎控除は所得税104万円・住民税43万円（令和8年分の最大額）で計算しています。住民税は課税所得の約10％＋均等割5,000円の目安で、自治体によって変わります。国民健康保険料そのものは計算に含めていません（社会保険料の欄に支払額を入れると、その分を所得から差し引いて計算します）。正確な計算は税理士・税務署・会計ソフトで確認してください。</p>
+  </section>
+
+  <!-- 8. ふるさと納税 -->
   <section class="card" aria-labelledby="fu-h">
-    <h2 id="fu-h"><span class="num">7</span>ふるさと納税 かんたん上限目安</h2>
+    <h2 id="fu-h"><span class="num">8</span>ふるさと納税 かんたん上限目安</h2>
     <p class="sub">「いくらまでなら自己負担2,000円で済む？」の目安を出します。会社員向けの簡易版です。</p>
     <div class="field-row">
       <div class="field">
@@ -767,7 +806,7 @@ canvas.share-canvas { display: none; }
 
   <!-- 8. 医療費控除チェッカー -->
   <section class="card" aria-labelledby="md-h">
-    <h2 id="md-h"><span class="num">8</span>医療費控除チェッカー</h2>
+    <h2 id="md-h"><span class="num">9</span>医療費控除チェッカー</h2>
     <p class="sub">1年間に払った医療費を入れると、控除の対象になりそうか目安が分かります。</p>
     <div class="field-row">
       <div class="field">
@@ -792,7 +831,7 @@ canvas.share-canvas { display: none; }
 
   <!-- 9. データ取り込み・出力 -->
   <section class="card" aria-labelledby="dt-h">
-    <h2 id="dt-h"><span class="num">9</span>データ取り込み・出力</h2>
+    <h2 id="dt-h"><span class="num">10</span>データ取り込み・出力</h2>
     <p class="sub">銀行・カード・ASPなどの明細CSVを取り込んで、月別の売上・経費を集計。会計ソフトに渡せるCSVも作れます。</p>
     <div class="privacy-box">
       <b>安心ポイント：</b> 読み込んだデータは、<b>この端末のブラウザの中だけで処理</b>します。サーバーに送信されることは一切ありません。明細の内容が外に出ることはないので、安心して使ってください。
@@ -850,7 +889,7 @@ canvas.share-canvas { display: none; }
 
   <!-- 10. 月別カレンダー -->
   <section class="card" aria-labelledby="cal-h">
-    <h2 id="cal-h"><span class="num">10</span>月別やることカレンダー</h2>
+    <h2 id="cal-h"><span class="num">11</span>月別やることカレンダー</h2>
     <p class="sub">11月から3月まで、月に1つずつ進めれば、期限直前に慌てません。<span id="calNowNote"></span></p>
     <ol class="timeline" id="calList">
       <li data-month="10">
@@ -895,14 +934,14 @@ canvas.share-canvas { display: none; }
 
   <!-- 11. 辞典 -->
   <section class="card" aria-labelledby="wd-h">
-    <h2 id="wd-h"><span class="num">11</span>やさしい用語ミニ辞典</h2>
+    <h2 id="wd-h"><span class="num">12</span>やさしい用語ミニ辞典</h2>
     <p class="sub">申告で出てくる言葉を、短くやさしく。タップで開きます。</p>
     <div id="wordList"></div>
   </section>
 
   <!-- 12. 会計ソフト導線 -->
   <section class="card" aria-labelledby="sf-h">
-    <h2 id="sf-h"><span class="num">12</span>帳簿づけまでやるなら会計ソフト</h2>
+    <h2 id="sf-h"><span class="num">13</span>帳簿づけまでやるなら会計ソフト</h2>
     <p class="sub">このツールで「申告が必要そう」と分かったら、次のステップは帳簿づけです。日々の売上・経費を記録して、申告書まで作れるのが会計ソフトの仕事。代表的な3つを紹介します。<br>※この紹介には広告（アフィリエイトリンク）が含まれます。</p>
     <div class="soft-grid">
       <!-- freee: A8提携は未申請のため公式リンクのまま (確定率2.5%で優先度低) -->
@@ -1805,6 +1844,40 @@ document.getElementById("simRun").addEventListener("click", function () {
   }
   html += '<p class="note">計算のしくみ：所得 ＝ 売上 − 経費（青色はさらに −65万円）。課税所得 ＝ 所得 − 基礎控除104万円 − 社会保険料。所得税は累進税率で計算し、復興特別所得税（×1.021）を含みます。</p>';
   box.innerHTML = html;
+});
+
+/* ================= 所得税・住民税シミュレーター ================= */
+function taxFullSim(salesMan, expMan, type, socialMan, otherMan) {
+  var blueDed = type === "blue65" ? 650000 : (type === "blue10" ? 100000 : 0);
+  var profit = (salesMan - expMan) * 10000;
+  var income = Math.max(0, profit - blueDed);
+  var social = (socialMan || 0) * 10000;
+  var other = (otherMan || 0) * 10000;
+  var taxableIT = Math.max(0, income - 1040000 - social - other);
+  var it = incomeTax(taxableIT);
+  var taxableRT = Math.max(0, income - 430000 - social - other);
+  var rt = taxableRT > 0 ? Math.floor(taxableRT * 0.10 / 100) * 100 + 5000 : 0;
+  var total = it + rt;
+  var takeHome = profit - social - total;
+  return { income: income, taxableIT: taxableIT, it: it, rt: rt, total: total, takeHome: takeHome };
+}
+document.getElementById("txRun").addEventListener("click", function () {
+  var sales = numVal("txSales"), exp = numVal("txExp"), social = numVal("txSocial"), other = numVal("txOther");
+  var box = document.getElementById("txResult");
+  if (sales === null || exp === null) {
+    box.innerHTML = '<div class="warn-box">売上と経費を入力してください（社会保険料・その他の控除は空欄でもOKです）。</div>';
+    return;
+  }
+  var r = taxFullSim(sales, exp, document.getElementById("txType").value, social || 0, other || 0);
+  box.innerHTML =
+    '<div class="result-panel good"><div style="font-size:.85rem;font-weight:800">手取りの目安（売上 − 経費 − 社会保険料 − 税金）</div>' +
+    '<div class="big-num">約 ' + fmtYen(r.takeHome) + '</div>' +
+    '<p style="margin:6px 0 0;font-size:.9rem">事業所得の目安 ' + fmtYen(r.income) + ' ／ 課税所得の目安 ' + fmtYen(r.taxableIT) + '</p></div>' +
+    '<div class="sim-grid">' +
+    '<div class="sim-col"><div class="sc-name">所得税（概算）</div><div class="sc-tax">' + fmtYen(r.it) + '</div><div class="sc-sub">復興特別所得税を含みます</div></div>' +
+    '<div class="sim-col"><div class="sc-name">住民税（目安）</div><div class="sc-tax">' + fmtYen(r.rt) + '</div><div class="sc-sub">約10%＋均等割5,000円で計算</div></div></div>' +
+    '<div class="sim-diff"><div style="font-weight:800">税金の合計は約</div><div class="sd-num">' + fmtYen(r.total) + '</div>' +
+    '<div style="font-size:.82rem">この金額、帳簿づけと控除のもれで大きく変わります。正確な金額を出すなら会計ソフトで計算するのが確実です（下の「13 帳簿づけまでやるなら会計ソフト」へ）。</div></div>';
 });
 
 /* ================= ふるさと納税 ================= */
