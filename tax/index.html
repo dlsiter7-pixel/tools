@@ -521,6 +521,25 @@ details.word .w-body p { margin: 0; }
 .soft-card .sf-desc { font-size: .88rem; color: var(--ink-soft); margin-top: 2px; }
 .soft-card .sf-go { font-size: .82rem; font-weight: 800; color: var(--green); margin-top: 6px; display: block; }
 
+/* ---------- 結果連動CTA（セクション7の計算結果直後） ---------- */
+.cta-box {
+  margin-top: 16px; border: 2px solid var(--amber); border-radius: 16px;
+  background: var(--amber-soft); padding: 18px;
+}
+.cta-box .cta-head { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--ink); }
+.cta-box .cta-lead { font-size: .9rem; color: var(--ink); margin: 6px 0 0; }
+.cta-box .cta-btns { display: grid; gap: 10px; margin-top: 14px; }
+.cta-btn {
+  display: block; text-align: center; text-decoration: none; font-weight: 800;
+  border-radius: 999px; padding: 13px 18px; font-size: .95rem;
+  transition: filter .15s ease, transform .12s ease;
+}
+.cta-btn:hover { filter: brightness(1.06); }
+.cta-btn:active { transform: scale(.99); }
+.cta-btn.primary { background: linear-gradient(160deg, var(--blue), var(--blue-dark)); color: #fff; box-shadow: var(--shadow-btn); font-size: 1.02rem; padding: 15px 18px; }
+.cta-btn.sub { background: var(--card); color: var(--blue-deep); border: 2px solid var(--blue); }
+.cta-box .cta-ad { font-size: .75rem; color: var(--ink-soft); margin: 10px 0 0; }
+
 /* ---------- フッター ---------- */
 footer { margin-top: 34px; font-size: .8rem; color: var(--ink-soft); }
 footer .disclaimer-box {
@@ -776,6 +795,17 @@ canvas.share-canvas { display: none; }
       <button type="button" class="btn" id="txRun">税金と手取りを見てみる</button>
     </div>
     <div id="txResult"></div>
+    <div class="cta-box" id="txCta" hidden>
+      <div class="cta-head">計算おつかれさまでした。この数字、そのまま申告書にできます</div>
+      <p class="cta-lead">ここで出た税金の目安は、会計ソフトに日々の売上・経費を入れておけば、そのまま確定申告書の数字になります。どちらも無料プラン・無料体験から始められます。</p>
+      <div class="cta-btns">
+        <a class="cta-btn primary" href="https://px.a8.net/svt/ejp?a8mat=4BGVYD+ARL7LE+35XE+5YJRM" target="_blank" rel="nofollow noopener">【第1推奨】弥生（やよいの青色申告オンライン等）で無料ではじめる →</a>
+        <a class="cta-btn sub" href="https://px.a8.net/svt/ejp?a8mat=4BGVYD+APSWS2+4JGQ+BWVTE" target="_blank" rel="nofollow noopener">マネーフォワード クラウド確定申告を見る →</a>
+      </div>
+      <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGVYD+ARL7LE+35XE+5YJRM" alt="">
+      <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGVYD+APSWS2+4JGQ+BWVTE" alt="">
+      <p class="cta-ad">※この紹介には広告（アフィリエイトリンク）が含まれます。くわしい比較は下の「13 帳簿づけまでやるなら会計ソフト」でも紹介しています。</p>
+    </div>
     <p class="note">※ざっくりした概算です。基礎控除は所得税104万円・住民税43万円（令和8年分の最大額）で計算しています。住民税は課税所得の約10％＋均等割5,000円の目安で、自治体によって変わります。国民健康保険料そのものは計算に含めていません（社会保険料の欄に支払額を入れると、その分を所得から差し引いて計算します）。正確な計算は税理士・税務署・会計ソフトで確認してください。</p>
   </section>
 
@@ -1866,6 +1896,7 @@ document.getElementById("txRun").addEventListener("click", function () {
   var box = document.getElementById("txResult");
   if (sales === null || exp === null) {
     box.innerHTML = '<div class="warn-box">売上と経費を入力してください（社会保険料・その他の控除は空欄でもOKです）。</div>';
+    document.getElementById("txCta").hidden = true;
     return;
   }
   var r = taxFullSim(sales, exp, document.getElementById("txType").value, social || 0, other || 0);
@@ -1878,6 +1909,7 @@ document.getElementById("txRun").addEventListener("click", function () {
     '<div class="sim-col"><div class="sc-name">住民税（目安）</div><div class="sc-tax">' + fmtYen(r.rt) + '</div><div class="sc-sub">約10%＋均等割5,000円で計算</div></div></div>' +
     '<div class="sim-diff"><div style="font-weight:800">税金の合計は約</div><div class="sd-num">' + fmtYen(r.total) + '</div>' +
     '<div style="font-size:.82rem">この金額、帳簿づけと控除のもれで大きく変わります。正確な金額を出すなら会計ソフトで計算するのが確実です（下の「13 帳簿づけまでやるなら会計ソフト」へ）。</div></div>';
+  document.getElementById("txCta").hidden = false;
 });
 
 /* ================= ふるさと納税 ================= */
