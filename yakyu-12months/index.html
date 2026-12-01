@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#060a1e">
+<title>野球人生ガチャ｜小1から高3まで、1ヶ月ずつ生きる144ヶ月</title>
+<meta name="description" content="小1から高3まで144ヶ月。学年ガチャと大会で特殊能力を手に入れる、本格版・野球人生ガチャ。プロになれるのは約200人に1人。">
+<meta property="og:title" content="野球人生ガチャ">
+<meta property="og:description" content="1ヶ月ずつ生きる144ヶ月。あなたの野球人生は、どこまで行く？">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlsiter7-pixel.github.io/tools/yakyu-12months/">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Rajdhani:wght@600;700&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#060a1e; --panel:rgba(16,22,48,.82); --panel2:rgba(23,31,64,.92);
+--line:rgba(140,170,255,.22); --txt:#eef2ff; --mut:#b3c4e8;
+--gold:#ffc93c; --gold2:#ff8a1c; --cyan:#39d5ff; --pink:#ff5d8f;
+--n:#aab6d3; --r:#39d5ff; --sr:#c77dff; --ssr:#ffd23c; --bad:#ff5d6c;
+--blue:#3f8cff; --red:#ff4d5e;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#04061a;color:var(--txt);font-family:"Noto Sans JP",sans-serif}
+body{min-height:100dvh;display:flex;justify-content:center;
+background:
+radial-gradient(900px 480px at 15% -5%, rgba(57,213,255,.20), transparent 60%),
+radial-gradient(900px 520px at 85% -5%, rgba(255,201,60,.16), transparent 60%),
+radial-gradient(1200px 700px at 50% 115%, rgba(80,60,220,.25), transparent 60%),
+linear-gradient(180deg,#05081c,#04061a);}
+.phone{width:min(430px,100vw);min-height:100dvh;position:relative;padding:14px 14px 232px;overflow:hidden}
+.rays{position:absolute;inset:-40% -20%;pointer-events:none;opacity:.5;
+background:conic-gradient(from 0deg at 50% 0%, transparent 0deg, rgba(255,220,120,.05) 12deg, transparent 24deg, rgba(120,200,255,.05) 40deg, transparent 55deg, rgba(255,220,120,.04) 75deg, transparent 90deg, rgba(120,200,255,.05) 120deg, transparent 140deg);
+animation:raySpin 60s linear infinite}
+@keyframes raySpin{to{transform:rotate(360deg)}}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px);box-shadow:0 12px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)}
+.hidden{display:none!important}
+
+/* ---------- title ---------- */
+.tt{text-align:center;padding-top:26px;position:relative;z-index:1}
+.tt-lead{color:var(--cyan);font-weight:700;letter-spacing:.14em;font-size:12px;margin:0 0 8px}
+.tt-logo{font-family:"Shippori Mincho",serif;font-weight:800;font-size:52px;line-height:1.08;margin:0;
+background:linear-gradient(180deg,#fff8d6 5%,#ffd23c 38%,#ff8a1c 62%,#ffe9a8 95%);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 4px 18px rgba(255,170,30,.35))}
+.tt-logo small{display:block;font-size:19px;letter-spacing:.5em;margin-top:6px}
+.tt-sub{color:var(--mut);font-size:13px;line-height:1.7;margin:14px 8px 20px}
+.tt-form{text-align:left;padding:16px;position:relative;z-index:1}
+.tt-form label{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:10px 0 6px}
+.tt-form input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(6,10,30,.7);color:var(--txt);font-size:16px;font-weight:700}
+.posGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.posGrid button{padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:rgba(10,16,40,.7);color:var(--txt);font-weight:700;font-size:14px;cursor:pointer}
+.posGrid button.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,201,60,.28),rgba(255,138,28,.16));color:#ffe9a8;box-shadow:0 0 0 1px var(--gold), 0 6px 18px rgba(255,160,30,.25)}
+.btn-main{width:100%;margin-top:16px;padding:15px;border:none;border-radius:999px;cursor:pointer;
+font-size:17px;font-weight:900;color:#231300;letter-spacing:.06em;
+background:linear-gradient(180deg,#ffe98a,#ffc93c 45%,#ff8a1c);box-shadow:0 10px 26px rgba(255,150,20,.4), inset 0 1px 0 #fff8;
+position:relative;overflow:hidden}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 2.8s ease infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.btn-sub{width:100%;margin-top:10px;padding:12px;border-radius:999px;border:1px solid var(--line);background:rgba(10,16,40,.6);color:var(--mut);font-weight:700;cursor:pointer}
+.tt-note{font-size:11px;color:var(--mut);text-align:center;margin-top:12px;line-height:1.7}
+
+/* ---------- game HUD ---------- */
+.hud{position:relative;z-index:1;padding:12px 14px;margin-bottom:10px}
+.hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.grade{font-size:21px;font-weight:900}
+.grade small{display:block;font-size:11px;color:var(--mut);font-weight:700;margin-top:2px}
+.hud-right{text-align:right}
+.sndBtn{border:1px solid var(--line);background:rgba(10,16,40,.6);color:var(--mut);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.rail{display:flex;gap:4px;margin-top:10px}
+.rail i{flex:1;height:7px;border-radius:99px;background:rgba(140,170,255,.18)}
+.rail i.done{background:linear-gradient(90deg,var(--cyan),#7be3ff);box-shadow:0 0 8px rgba(57,213,255,.6)}
+.rail i.now{background:linear-gradient(90deg,var(--gold),#ffe98a);box-shadow:0 0 10px rgba(255,201,60,.8);animation:pulse 1s ease infinite alternate}
+@keyframes pulse{from{opacity:.6}to{opacity:1}}
+.stats{position:relative;z-index:1;padding:12px 14px;margin-bottom:10px}
+.statRow{display:flex;align-items:center;gap:8px;margin:7px 0}
+.statRow .nm{width:52px;font-size:12px;font-weight:700;color:var(--mut)}
+.statRow .bar{flex:1;height:10px;border-radius:99px;background:rgba(140,170,255,.14);overflow:hidden}
+.statRow .bar b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f7bff,#39d5ff);transition:width.6s cubic-bezier(.2,.9,.25,1.2)}
+.statRow.hot .bar b{background:linear-gradient(90deg,#ff8a1c,#ffc93c)}
+.statRow .val{width:64px;text-align:right;font-family:Rajdhani,sans-serif;font-weight:700;font-size:17px}
+.rankBadge{display:inline-block;min-width:22px;text-align:center;padding:1px 5px;border-radius:6px;font-family:Rajdhani,sans-serif;font-weight:700;font-size:13px;background:#26305c;color:#cfe0ff;margin-left:4px}
+.rankBadge.A{background:linear-gradient(180deg,#ff9d5c,#e85d04);color:#fff}
+.rankBadge.S{background:linear-gradient(180deg,#ffe98a,#ffb703);color:#4a2b00;box-shadow:0 0 10px rgba(255,190,40,.7)}
+.totalRow{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);margin-top:9px;padding-top:9px}
+.totalRow .k{font-size:12px;color:var(--mut);font-weight:700}
+.totalRow .v{font-family:Rajdhani,sans-serif;font-size:30px;font-weight:700;color:#ffe9a8}
+.abilities{position:relative;z-index:1;padding:10px 14px;margin-bottom:10px;min-height:52px}
+.abilities .k{font-size:11px;color:var(--mut);font-weight:700;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:900;padding:4px 9px;border-radius:999px;border:1px solid}
+.chip.rainbow{background:linear-gradient(90deg,#ff5d8f,#ffc93c,#7be3ff,#c77dff);color:#241038;border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.55)}
+.chip.gold{background:linear-gradient(180deg,#fff3b0,#ffc93c);color:#4a2b00;border-color:#ffe98a;box-shadow:0 0 12px rgba(255,200,50,.55)}
+.chip.blue{background:rgba(63,140,255,.18);color:#a9ccff;border-color:rgba(63,140,255,.65)}
+.chip.red{background:rgba(255,77,94,.14);color:#ff9aa5;border-color:rgba(255,77,94,.6)}
+.chip.none{background:transparent;color:var(--mut);border-color:var(--line);font-weight:700}
+.log{position:relative;z-index:1;padding:10px 14px;margin-bottom:12px;max-height:118px;overflow:hidden}
+.log .k{font-size:11px;color:var(--mut);font-weight:700;margin-bottom:5px}
+.log ul{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.65;color:#c9d6f8}
+.log li b{color:#ffe9a8}
+.gachaZone{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(430px,100vw);padding:12px 14px calc(10px + env(safe-area-inset-bottom));z-index:30;background:linear-gradient(180deg,rgba(4,6,26,0),rgba(4,6,26,.97) 30%);backdrop-filter:blur(7px)}
+.btn-gacha{width:100%;padding:18px;border:none;border-radius:22px;cursor:pointer;color:#231300;
+background:linear-gradient(180deg,#fff3b0,#ffc93c 48%,#ff8a1c);box-shadow:0 14px 34px rgba(255,150,20,.45), inset 0 1px 0 #fff9;
+font-size:19px;font-weight:900;letter-spacing:.05em;position:relative;overflow:hidden}
+.btn-gacha small{display:block;font-size:11px;font-weight:700;color:#6b4400;margin-top:2px}
+.btn-gacha:active{transform:scale(.985)}
+.btn-gacha[disabled]{filter:grayscale(.4) brightness(.75)}
+.speedRow{display:flex;gap:8px;margin-top:8px}
+.speedRow button{flex:1;padding:8px;border-radius:12px;border:1px solid var(--line);background:rgba(10,16,40,.65);color:var(--mut);font-size:12px;font-weight:700;cursor:pointer}
+.speedRow button.on{color:#ffe9a8;border-color:var(--gold)}
+
+.rail i.tourney{border:1.5px solid var(--gold)}
+.sched{margin-top:8px;font-size:12px;color:#ffe9a8;font-weight:700}
+.sched span{color:var(--mut)}
+.bulkRow{display:flex;gap:8px;margin-top:8px;align-items:center}
+.bulkRow .bulkLbl{font-size:11px;color:var(--mut);font-weight:700;white-space:nowrap}
+.bulkRow button{flex:1;padding:8px;border-radius:12px;border:1px solid var(--line);background:rgba(10,16,40,.65);color:var(--mut);font-size:12px;font-weight:700;cursor:pointer}
+.bulkRow button.on{color:#ffe9a8;border-color:var(--gold)}
+.lastEv{position:relative;z-index:1;padding:10px 14px;margin-bottom:10px;font-size:13px;line-height:1.6}
+.lastEv .rvtag{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.2em;margin-right:8px}
+.lastEv .gains{color:#aee9ff;font-size:12px;margin-top:2px}
+.lastEv.pop{animation:lastPop .18s ease}
+@keyframes lastPop{from{transform:scale(.985)}to{transform:scale(1)}}
+
+.jersey{display:inline-block;margin-top:6px;background:linear-gradient(180deg,#f7f3e8,#e9e3d1);color:#16204d;font-size:11px;font-weight:700;padding:3px 9px;border-radius:8px;border:2px solid #16204d;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.jersey b{font-family:Rajdhani,sans-serif;font-size:17px;margin-left:2px}
+.jersey.none{background:rgba(10,16,40,.6);color:var(--mut);border-color:var(--line);box-shadow:none}
+.resultHero{margin:-20px -18px 14px;position:relative}
+.resultHero img{width:100%;height:158px;object-fit:cover;display:block}
+.resultHeroTitle{position:absolute;left:14px;right:14px;bottom:10px;font-family:"Shippori Mincho",serif;font-size:23px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6);line-height:1.35}
+
+/* ---------- reveal overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:60;display:flex;overflow-y:auto;padding:18px;background:rgba(2,4,16,.72);backdrop-filter:blur(3px);-webkit-overflow-scrolling:touch}
+.revealCard{width:min(360px,92vw);border-radius:22px;padding:20px 18px;text-align:center;position:relative;overflow:hidden;
+background:linear-gradient(180deg,#141c44,#0a1030);border:1.5px solid var(--n);box-shadow:0 24px 60px rgba(0,0,0,.6);
+animation:cardIn.38s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cardIn{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.revealCard.pulling{animation:cardIn .38s cubic-bezier(.2,1.4,.4,1),pullShake .12s linear infinite alternate}
+@keyframes pullShake{from{transform:rotate(-1.6deg) scale(1)}to{transform:rotate(1.6deg) scale(1.03)}}
+.pullOrb{width:92px;height:92px;margin:4px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff8d6,#ffc93c 38%,#ff8a1c 68%,#b3541e);box-shadow:0 0 44px rgba(255,190,40,.75),inset 0 -10px 22px rgba(0,0,0,.25);animation:orbPulse .45s ease-in-out infinite alternate}
+@keyframes orbPulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+.revealCard.R{border-color:var(--r);box-shadow:0 0 34px rgba(57,213,255,.35)}
+.revealCard.SR{border-color:var(--sr);box-shadow:0 0 40px rgba(199,125,255,.45)}
+.revealCard.SSR{border-color:var(--ssr);box-shadow:0 0 54px rgba(255,210,60,.65)}
+.revealCard.SSR::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,rgba(255,210,60,.22),transparent,rgba(57,213,255,.2),transparent,rgba(255,93,143,.2),transparent);animation:raySpin 5s linear infinite}
+.revealCard.BAD{border-color:var(--bad)}
+.rv-rarity{font-family:Rajdhani,sans-serif;font-size:15px;font-weight:700;letter-spacing:.35em;position:relative}
+.rv-title{font-size:21px;font-weight:900;margin:8px 0 4px;line-height:1.4;position:relative}
+.rv-flavor{font-size:13px;color:#c9d6f8;line-height:1.8;position:relative}
+.rv-gains{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:relative}
+.gain{font-family:Rajdhani,sans-serif;font-weight:700;font-size:15px;padding:4px 10px;border-radius:999px;background:rgba(57,213,255,.16);color:#aee9ff;border:1px solid rgba(57,213,255,.5)}
+.gain.down{background:rgba(255,77,94,.15);color:#ff9aa5;border-color:rgba(255,77,94,.5)}
+.rv-ability{margin-top:10px;position:relative}
+.rv-tourney{margin-top:12px;padding:10px;border-radius:14px;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.4);font-size:13px;line-height:1.7;position:relative}
+.rv-tap{margin-top:14px;font-size:11px;color:var(--mut);position:relative}
+
+.specialCard{width:min(380px,94vw);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#151d47,#0a1030);border:1.5px solid var(--gold);box-shadow:0 0 54px rgba(255,180,40,.4),0 24px 60px rgba(0,0,0,.65);animation:cardIn .45s cubic-bezier(.2,1.4,.4,1)}
+.specialCard img{width:100%;height:190px;object-fit:cover;display:block}
+.sp-body{padding:16px 18px 20px;text-align:center}
+.sp-kicker{color:var(--gold);font-weight:900;letter-spacing:.3em;font-size:12px}
+.sp-body h2{margin:6px 0 8px;font-size:23px;font-family:"Shippori Mincho",serif}
+.sp-body p{color:#c9d6f8;font-size:13px;line-height:1.8;margin:0}
+
+/* ---------- modals ---------- */
+.modalCard{margin:auto;width:min(380px,94vw);border-radius:22px;padding:20px 18px;background:linear-gradient(180deg,#151d47,#0a1030);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.65);animation:cardIn.35s cubic-bezier(.2,1.4,.4,1)}
+.modalCard h2{margin:0 0 6px;font-size:20px}
+.modalCard .sub{color:var(--mut);font-size:12px;line-height:1.7;margin-bottom:12px}
+.choiceBtn{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 14px;border-radius:16px;cursor:pointer;color:var(--txt);
+background:rgba(10,16,40,.75);border:1.5px solid var(--line);font-size:14px;line-height:1.55}
+.choiceBtn b{font-size:15px}
+.choiceBtn .rt{float:right;font-family:Rajdhani,sans-serif;font-weight:700;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--n);color:var(--n)}
+.choiceBtn.R{border-color:rgba(57,213,255,.6)}.choiceBtn.R .rt{border-color:var(--r);color:var(--r)}
+.choiceBtn.SR{border-color:rgba(199,125,255,.7)}.choiceBtn.SR .rt{border-color:var(--sr);color:var(--sr)}
+.choiceBtn.SSR{border-color:var(--ssr);box-shadow:0 0 18px rgba(255,210,60,.35)}.choiceBtn.SSR .rt{border-color:var(--ssr);color:var(--ssr)}
+.choiceBtn small{display:block;color:var(--mut);margin-top:3px}
+.sumList{font-size:13px;line-height:1.9;color:#c9d6f8}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tile{background:rgba(57,213,255,.06);border:1px solid var(--line);border-radius:12px;padding:7px 3px;text-align:center}
+.tile.hot{border-color:rgba(255,183,0,.55)}
+.tName{font-size:11px;color:var(--mut);font-weight:700}
+.tVal{font-family:Rajdhani,sans-serif;font-size:18px;font-weight:700;color:#fff;line-height:1.2}
+.tVal small{font-size:10px;color:var(--gold);font-weight:700}
+.tSub{font-size:9.5px;color:var(--mut);white-space:nowrap}
+.tSub .up{color:#54e08a}.tSub .down{color:#ff8296}
+.appeal{font-size:12.5px;line-height:1.85;color:#c9d6f8}
+.ycards{display:flex;gap:8px;justify-content:center;margin:14px 0 6px}
+.ycard{flex:1;max-width:106px;height:142px;background:none;border:none;perspective:700px;cursor:pointer;padding:0}
+.ycInner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.4,1.2)}
+.ycard.flipped .ycInner{transform:rotateY(180deg)}
+.ycFace{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;overflow:hidden}
+.ycBack{background:linear-gradient(160deg,#2a3566,#131a3d);border:1px solid var(--line);font-size:30px;color:#ffe9a8}
+.ycFront{transform:rotateY(180deg);background:#101736;border:2px solid #5a6ca8;font-size:11px;text-align:center;color:#dbe6ff;line-height:1.5}
+.ycFront.R{border-color:var(--r)}.ycFront.SR{border-color:var(--sr);box-shadow:0 0 14px rgba(199,125,255,.45)}.ycFront.SSR{border-color:var(--gold);box-shadow:0 0 20px rgba(255,183,0,.6)}
+.ycR{font-family:Rajdhani,sans-serif;font-size:23px;font-weight:700}
+.ycard.picked .ycFace.ycFront{box-shadow:0 0 0 2px #fff,0 0 22px rgba(255,255,255,.45)}
+.tourneyBig{font-family:"Shippori Mincho",serif;font-size:31px;font-weight:800;color:#ffd76a;text-align:center;margin:10px 0 2px;text-shadow:0 3px 16px rgba(255,183,0,.35)}
+.tourneyLine{font-size:22px;font-weight:800;text-align:center;color:#fff;margin-bottom:12px;letter-spacing:.02em}
+.mate{display:flex;gap:9px;margin:9px 0;align-items:flex-start;text-align:left}
+.avatar{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.bubble{flex:1;background:rgba(57,213,255,.09);border:1px solid var(--line);border-radius:14px;border-top-left-radius:4px;padding:8px 11px;font-size:13px;line-height:1.6;color:#e6eeff}
+.bubble .mname{display:block;font-size:11px;color:var(--cyan);font-weight:700;margin-bottom:2px}
+.sumList b{color:#ffe9a8}
+
+/* ---------- result ---------- */
+.resultCard{background:linear-gradient(160deg,#1a2456,#0a1030 55%,#131a42);border:1.5px solid rgba(255,201,60,.55);border-radius:22px;padding:20px 18px;box-shadow:0 0 44px rgba(255,180,40,.22)}
+.resultCard .ending{font-family:"Shippori Mincho",serif;font-size:24px;font-weight:800;color:#ffe9a8;line-height:1.4}
+.resultCard .who{margin-top:8px;font-size:14px;color:#c9d6f8}
+.bigRank{font-family:Rajdhani,sans-serif;font-size:44px;font-weight:700;color:#fff;line-height:1.1}
+.bigRank small{font-size:15px;color:var(--mut)}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.btn-row button,.btn-row a{flex:1;text-align:center;padding:12px 6px;border-radius:14px;font-weight:900;font-size:14px;cursor:pointer;text-decoration:none;border:1px solid var(--line);background:rgba(10,16,40,.7);color:var(--txt)}
+.btn-row .primary{background:linear-gradient(180deg,#ffe98a,#ffc93c 50%,#ff8a1c);color:#231300;border:none}
+.foot{font-size:10px;color:var(--mut);text-align:center;margin-top:14px;line-height:1.7;position:relative;z-index:1}
+
+/* ===== v15: decoration & animation ===== */
+.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.deco i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a8;opacity:.25;animation:twinkle 3.4s ease-in-out infinite}
+.deco i:nth-child(1){left:8%;top:120px}.deco i:nth-child(2){left:22%;top:60px;animation-delay:.7s;width:3px;height:3px}
+.deco i:nth-child(3){left:38%;top:150px;animation-delay:1.3s}.deco i:nth-child(4){left:55%;top:80px;animation-delay:.4s;width:4px;height:4px}
+.deco i:nth-child(5){left:70%;top:130px;animation-delay:1.8s;width:3px;height:3px}.deco i:nth-child(6){left:84%;top:70px;animation-delay:1s}
+.deco i:nth-child(7){left:92%;top:170px;animation-delay:2.2s;width:3px;height:3px}.deco i:nth-child(8){left:15%;top:210px;animation-delay:2.6s;width:4px;height:4px}
+.deco i:nth-child(9){left:63%;top:200px;animation-delay:.2s}.deco i:nth-child(10){left:45%;top:40px;animation-delay:1.5s;width:3px;height:3px}
+@keyframes twinkle{0%,100%{opacity:.12;transform:translateY(0)}50%{opacity:.55;transform:translateY(-7px)}}
+.hud,.stats,.log,.abilities,.lastEv{animation:fadeUp .45s both}
+.stats{animation-delay:.05s}.abilities{animation-delay:.09s}.lastEv{animation-delay:.13s}.log{animation-delay:.17s}
+.k{border-left:3px solid var(--gold);padding-left:7px}
+.btn-gacha{position:relative;overflow:hidden;animation:glowPulse 2.6s ease-in-out infinite}
+.btn-gacha::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:sheen 3.4s ease-in-out infinite}
+@keyframes sheen{0%,55%{left:-70%}90%,100%{left:130%}}
+@keyframes glowPulse{0%,100%{box-shadow:0 8px 24px rgba(255,209,102,.28)}50%{box-shadow:0 8px 34px rgba(255,209,102,.55)}}
+.btn-gacha:active{transform:scale(.97)}
+.chip{animation:chipIn .35s both}
+@keyframes chipIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.lastEv.go{animation:slideDown .3s both}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tt-logo{animation:logoFloat 4.5s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.awakenTitle{animation:awakenPulse .7s ease-in-out infinite alternate;text-shadow:0 0 18px rgba(255,209,102,.8)}
+@keyframes awakenPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.tRound{background:rgba(57,213,255,.07);border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin:7px 0;opacity:0;animation:roundIn .45s forwards;text-align:left}
+.tRoundHead{font-weight:700;font-size:13px}
+.tScore{float:right;font-family:Rajdhani,sans-serif;font-weight:700;font-size:17px;color:#ffe9a8}
+.tLine{font-size:12.5px;color:#9fe8ff;margin-top:2px}
+#tRounds.fast .tRound{animation-delay:0s!important}
+@keyframes roundIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.tourneyBig,.tourneyLine{animation:fadeUp .5s both}
+.choiceBtn.locked{opacity:.45;filter:grayscale(.7)}
+.choiceBtn:disabled{cursor:not-allowed}
+.lockNote{color:#ff8296!important;font-weight:700}
+.ycFront.club{justify-content:center;gap:5px;padding:8px 5px}
+.ycClubName{font-weight:800;font-size:12.5px;line-height:1.45}
+.ycClubPow{font-size:12px;color:#ffe9a8}
+.ycClubDesc{font-size:9.5px;color:var(--mut);line-height:1.55}
+.sumList{font-size:13.5px}
+.modalCard .sub{font-size:12.5px}
+.choiceBtn small{font-size:12px;line-height:1.6}
+.jersey{box-shadow:0 0 0 1px rgba(255,233,168,.35),0 4px 14px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="rays"></div>
+<div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- TITLE -->
+<section id="scrTitle">
+<div class="tt">
+<p class="tt-lead">小1から高3まで、1ヶ月ずつ生きる</p>
+<h1 class="tt-logo">野球人生<small>ガチャ</small></h1>
+<p class="tt-sub">小1から高3まで、1年ごとじゃなく<b>1ヶ月ずつ</b>生きる144ヶ月。<br>
+特殊能力のチャンスは、毎年3月の「学年ガチャ」と夏の大会だけ。SR以上で特殊能力ゲット。<br>
+プロになれるのは、約200人に1人。</p>
+</div>
+<form class="tt-form glass" id="ttForm">
+<label>名前</label>
+<input id="ttName" maxlength="8" placeholder="空欄ならランダムで名前が付きます" autocomplete="off">
+<label>ポジション</label>
+<div class="posGrid" id="ttPos"></div>
+<button class="btn-main" type="submit">人生をはじめる</button>
+<button class="btn-sub hidden" type="button" id="ttResume">つづきから（セーブあり）</button>
+<p class="tt-note" id="dexLine"></p>
+<button class="btn-sub" type="button" id="dexBtn">📖 人生図鑑を見る</button>
+<p class="tt-note">所要時間 約3〜5分 ／ 途中で閉じても続きから遊べます<br>確率は現実寄り。でも今回は、ちょっとだけ夢があります。</p>
+</form>
+</section>
+
+<!-- GAME -->
+<section id="scrGame" class="hidden">
+<div class="hud glass">
+<div class="hud-top">
+<div class="grade"><span id="hudGrade">小学1年</span> <span id="hudMonth" style="color:var(--gold)">4月</span>
+<small id="hudName">―</small><small id="hudRole" style="color:#ffe9a8"></small><small id="hudTeam" style="color:#9fe8ff"></small></div>
+<div class="hud-right">
+<button class="sndBtn" id="sndBtn" type="button">音 OFF</button>
+<div style="font-size:11px;color:var(--mut);margin-top:6px" id="hudLife">1回目の人生</div>
+<div id="hudJersey"></div>
+</div>
+</div>
+<div class="rail" id="rail"></div>
+<div class="sched" id="schedLine"></div>
+</div>
+
+<div class="glass lastEv hidden" id="lastEv"></div>
+
+<div class="stats glass" id="statsBox"></div>
+
+<div class="log glass">
+<div class="k">これまでの歩み</div>
+<ul id="logList"></ul>
+</div>
+
+<div class="gachaZone">
+<button class="btn-gacha" id="gachaBtn" type="button">ガチャを引く<small id="gachaSub">タップで1ヶ月が進む</small></button>
+<div class="bulkRow"><span class="bulkLbl">まとめ引き</span>
+<button type="button" data-bulk="1" class="on">1ヶ月</button>
+<button type="button" data-bulk="2">2ヶ月</button>
+<button type="button" data-bulk="3">3ヶ月</button>
+</div>
+<div class="speedRow">
+<button type="button" id="skipBtn">演出スキップ OFF</button>
+<button type="button" id="resetBtn">人生をやめる</button>
+</div>
+</div>
+<p class="foot">野球人生ガチャ ／ 数値はシミュレーション20,000人生で調整済み</p>
+</section>
+
+<!-- REVEAL -->
+<div class="overlay hidden" id="revealOverlay">
+<div class="revealCard" id="revealCard">
+<div class="rv-rarity" id="rvRarity">N</div>
+<div class="rv-title" id="rvTitle">―</div>
+<div class="rv-flavor" id="rvFlavor">―</div>
+<div class="rv-gains" id="rvGains"></div>
+<div class="rv-ability" id="rvAbility"></div>
+<div class="rv-tourney hidden" id="rvTourney"></div>
+<div class="rv-tap">タップで次へ</div>
+</div>
+</div>
+
+<!-- SPECIAL (last summer) -->
+<div class="overlay hidden" id="specialOverlay">
+<div class="specialCard">
+<img id="spImg" src="" alt="最後の夏の球場">
+<div class="sp-body">
+<div class="sp-kicker" id="spKicker">最後の夏</div>
+<h2 id="spTitle">夏の大会</h2>
+<p id="spText"></p>
+<button class="btn-main" type="button" id="spBtn">大会に臨む</button>
+</div>
+</div>
+</div>
+
+<!-- MODAL (year summary / choice / result) -->
+<div class="overlay hidden" id="modalOverlay">
+<div class="modalCard" id="modalCard"></div>
+</div>
+</div>
+
+<script src="./img.js"></script>
+<script>
+"use strict";
+/* ================= CORE (pure logic) ================= */
+const GRADES = ["小学1年","小学2年","小学3年","小学4年","小学5年","小学6年","中学1年","中学2年","中学3年","高校1年","高校2年","高校3年"];
+const MONTHS = ["4月","5月","6月","7月","8月","9月","10月","11月","12月","1月","2月","3月"];
+const POSITIONS = {
+"投手": {stats:["球速","制球","スタミナ","変化球","守備力"], w:[0.30,0.24,0.18,0.20,0.08], draft:2, pitcher:true},
+"捕手": {stats:["ミート","パワー","走力","肩力","守備力"], w:[0.22,0.18,0.08,0.24,0.28], draft:3},
+"一塁手": {stats:["ミート","パワー","走力","肩力","守備力"], w:[0.28,0.32,0.10,0.08,0.22], draft:-3},
+"二塁手": {stats:["ミート","パワー","走力","肩力","守備力"], w:[0.24,0.10,0.22,0.14,0.30], draft:1},
+"三塁手": {stats:["ミート","パワー","走力","肩力","守備力"], w:[0.24,0.26,0.12,0.20,0.18], draft:0},
+"遊撃手": {stats:["ミート","パワー","走力","肩力","守備力"], w:[0.22,0.10,0.20,0.18,0.30], draft:2},
+"左翼手": {stats:["ミート","パワー","走力","肩力","守備力"], w:[0.26,0.24,0.18,0.10,0.22], draft:-2},
+"中堅手": {stats:["ミート","パワー","走力","肩力","守備力"], w:[0.22,0.16,0.26,0.14,0.22], draft:1},
+"右翼手": {stats:["ミート","パワー","走力","肩力","守備力"], w:[0.24,0.26,0.14,0.22,0.14], draft:-1},
+};
+const RARITY = [["N",0.50,0.8],["R",0.35,1.4],["SR",0.10,2.4],["SSR",0.03,4.0],["BAD",0.02,0]];
+const CARD_TEXT = {
+N:["地道な素振り","放課後のキャッチボール","基礎体力づくりのランニング","ノックを黙々と受ける","バットの素振りを数える日々","守備位置の確認","キャッチボールの距離が伸びた","フォームの動画を見て研究","グラウンド整備で下半身が鍛えられた","朝練に遅刻せず行けた"],
+R:["練習試合でいい当たり","コーチに名前を覚えられた","紅白戦でアピール成功","先輩に技術を教わった","地区の小さい大会で活躍","フォーム改造がハマった","チームメイトと自主練が続いた","苦手コースを克服しつつある","地元紙の小さな記事に載った","背番号が少し良くなった"],
+SR:["公式戦で大活躍","監督の信頼を勝ち取った","ライバルとの競争に勝った月","覚醒のきっかけを掴んだ","スカウトの目に留まるプレー","チームの中心選手になってきた","大舞台で結果を残した","練習の質が一段上がった"],
+SSR:["伝説のコーチとの出会い","全国レベルの選手と対戦して開眼","信じられない大活躍で話題に","天才と呼ばれる選手との自主練","甲子園球児のプレーを間近で見て覚醒"],
+BAD:["小さな怪我で練習を休んだ","スランプで結果が出ない月","風邪で大事な練習を欠席","モチベーションが落ちた月"]
+};
+const FLAVOR = {
+N:"派手さはない。でも、こういう月の積み重ねが土台になる。",
+R:"手応えのある1ヶ月だった。この調子を続けたい。",
+SR:"明らかに一段階上がった気がする。周りの見る目も変わってきた。",
+SSR:"この出会いと経験は、一生モノかもしれない。",
+BAD:"うまくいかない月もある。野球人生は長い。"
+};
+const ABILITIES = {
+goldF:["広角砲","恐怖の満塁男","伝説の引っ張り屋","サヨナラ男","甲子園の怪物"],
+blueF:["チャンス◎","パワーヒッター","アベレージヒッター","盗塁◎","守備職人","レーザービーム","ムード◎","怪我しにくさ◎","初球◎","代打◎","広角打法","粘り打ち"],
+redF:["チャンス×","三振","エラー","内気","夏バテ","プレッシャー×"],
+goldP:["怪物球威","精密機械","奪三振王","鉄腕","マウンドの支配者"],
+rainbowF:["天才打者","伝説の大砲","神のバットコントロール","不死身の主砲","球史に残る男"],
+rainbowP:["神の右腕","伝説の豪腕","無敗神話","魔神","球史に残る男"],
+blueP:["ノビ◎","キレ◎","奪三振","ピンチ◎","回復◎","コントロール◎","勝ち運","怪我しにくさ◎"],
+redP:["ノミの心臓","一発病","制球難","疲労感"]
+};
+const FIRST_NAMES = ["蓮","陽翔","湊","樹","大和","悠真","陸","蒼","健太","翔太","颯太","海斗"];
+const LAST_NAMES = ["山田","佐藤","鈴木","高橋","田中","伊藤","渡辺","中村","小林","加藤","吉田","山本"];
+
+function rnd(a,b){return a+Math.random()*(b-a)}
+function gauss(m,sd){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();
+  return m+sd*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function rankLetter(v){return v>=90?"S":v>=80?"A":v>=70?"B":v>=60?"C":v>=50?"D":v>=40?"E":v>=30?"F":"G"}
+function speedKmh(S,v){const st=stageOf(Math.min(S.month,143));return Math.round((st===0?62:st===1?82:102)+v*(st===2?0.60:0.62))}
+function weightedEval(S){const w=POSITIONS[S.pos].w;return S.stats.reduce((s,v,i)=>s+v*w[i],0)+clamp(S.bonus||0,-4,6)}
+function newState(name,pos){
+const common=clamp(gauss(1.0,0.35),0.35,2.0);
+const talent=Array.from({length:5},()=>clamp(common*gauss(1.0,0.18),0.3,2.2));
+const gtype=(()=>{const r=Math.random();return r<0.20?"early":r<0.75?"normal":"late"})();;
+return {name,pos,month:0,stats:Array.from({length:5},()=>rnd(8,22)),talent,common,gtype,
+mult:1.0,team:0.15,yPity:0,sinceGold:0,bonus:0,abilities:[],log:[],yearBest:[],specialPulls:0,
+tourneyLog:[],injuries:0,tourneyMiss:0,jerseyStage:-1,jerseyNum:null,teamPower:ri(10,85),awakened:false,talentBoost:1,lastCaptain:"",captainName:"",mates:genMates(0),path:"地元の少年野球チーム",life:1,pathMultName:""};
+}
+function stageOf(month){return month<72?0:month<108?1:2}
+function typeMult(S,stage){return {early:[1.30,1.05,0.75],normal:[1,1,1],late:[0.65,1.0,1.40]}[S.gtype][stage]}
+function rollRarity(S){
+let x=Math.random(),acc=0;
+for(const [n,p,pts] of RARITY){acc+=p;if(x<acc)return [n,pts]}
+return ["N",0.8];
+}
+function grantAbility(S,kind,pool){
+const owned=new Set(S.abilities.map(a=>a.name));
+const cand=pool.filter(n=>!owned.has(n));
+if(!cand.length)return null;
+const name=pick(cand);
+S.abilities.push({name,kind,lv:1});
+S.bonus+= ({rainbow:4.0,gold:2.5,blue:1.0,red:-1.0})[kind]||0;
+return {name,kind,up:false};
+}
+function growthFallback(S){
+const i=Math.floor(Math.random()*5);
+S.stats[i]=Math.min(99,S.stats[i]+3);
+return {type:"growth",ab:{name:POSITIONS[S.pos].stats[i]+" +3",kind:"blue"}};
+}
+function specialPull(S){
+S.specialPulls++;
+const isP=!!POSITIONS[S.pos].pitcher;
+const bluePool=isP?ABILITIES.blueP:ABILITIES.blueF, goldPool=isP?ABILITIES.goldP:ABILITIES.goldF;
+let r=Math.random();
+if(S.sinceGold>=7) r=0;
+if(r<0.10){S.sinceGold=0;let ab=null;
+if(Math.random()<0.15)ab=grantAbility(S,"rainbow",isP?ABILITIES.rainbowP:ABILITIES.rainbowF);
+if(!ab)ab=grantAbility(S,"gold",goldPool)||grantAbility(S,"blue",bluePool);
+if(ab)return {type:ab.kind,ab};return growthFallback(S)}
+S.sinceGold++;
+if(r<0.90){const ab=grantAbility(S,"blue",bluePool);if(ab)return {type:"blue",ab}}
+const reds=S.abilities.filter(a=>a.kind==="red");
+if(reds.length){const a=pick(reds);S.abilities=S.abilities.filter(x=>x!==a);S.bonus+=1.0;return {type:"erase",ab:{name:a.name,kind:"red"}}}
+const ab2=grantAbility(S,"blue",bluePool);
+if(ab2)return {type:"blue",ab:ab2};
+return growthFallback(S);
+}
+function doMonth(S){
+const month=S.month, stage=stageOf(month), mi=month%12;
+const cap=stage===0?55:stage===1?75:99;
+const ageMult=(stage===0?0.75:stage===1?1.0:1.12)*typeMult(S,stage);
+const ev={month,grade:GRADES[Math.floor(month/12)],monthName:MONTHS[mi],gains:[0,0,0,0,0]};
+const [rarity,pts]=rollRarity(S);
+ev.rarity=rarity;
+if(rarity==="BAD"){
+S.injuries++;
+const sev=Math.random(); const idx=Math.floor(Math.random()*5);
+if(sev>=0.70){const d=rnd(1,3);S.stats[idx]=Math.max(5,S.stats[idx]-d);ev.gains[idx]=-Math.round(d)}
+ev.title=pick(CARD_TEXT.BAD); ev.flavor=FLAVOR.BAD;
+
+}else{
+ev.title=pick(CARD_TEXT[rarity]); ev.flavor=FLAVOR[rarity];
+const w=POSITIONS[S.pos].w;
+const weights=S.stats.map((_,i)=>w[i]*S.talent[i]);
+let primary=0,best=-1;{let tot=weights.reduce((a,b)=>a+b,0),x=Math.random()*tot;for(let i=0;i<5;i++){x-=weights[i];if(x<=0){primary=i;break}}}
+const secondary=Math.floor(Math.random()*5);
+const tp=S.teamPower||40;
+let teamMult=1;
+if(tp>=65){const bnd=teamRole(S).band;teamMult=bnd>=3?1.15:bnd<=1?0.85:1}
+else if(tp<=25)teamMult=0.95;
+const gp=pts*0.65*S.talent[primary]*S.mult*ageMult*0.74*teamMult*(S.talentBoost||1), gs=pts*0.35*S.talent[secondary]*S.mult*ageMult*0.74*teamMult*(S.talentBoost||1);
+for(const [idx,g] of [[primary,gp],[secondary,gs]]){
+let gain=S.stats[idx]>=cap?g*0.25:g;
+S.stats[idx]=Math.min(99,S.stats[idx]+gain); ev.gains[idx]+=gain;
+}
+if(!S.awakened&&Math.random()<0.001){S.awakened=true;S.talentBoost=1.3;S.stats[primary]=Math.min(99,S.stats[primary]+8);ev.gains[primary]+=8;ev.awaken=true}
+}
+/* tournament: July every year, October in high school */
+const isTourney=(mi===3)||(mi===6&&stage===2);
+if(isTourney){
+const curEv=weightedEval(S);
+const bandNow=teamRole(S).band;
+let pPlay=bandNow>=3?1:bandNow===2?0.85:bandNow===1?0.55:0.25;
+if(mi===3)pPlay=Math.min(1,pPlay+(S.tourneyMiss||0)*0.3);
+if(S.path&&S.path.includes("名門"))pPlay*=0.95;
+const played=Math.random()<pPlay;
+if(mi===3)S.tourneyMiss=played?0:(S.tourneyMiss||0)+1;
+const T=simTournament(S,{played,curEv,partial:played&&bandNow<=2});
+if(T.qualified&&mi===3)T.special=specialPull(S);
+ev.tourney=T; S.tourneyLog.push({grade:ev.grade,monthName:ev.monthName,...T});
+}
+S.month++;
+S.yearBest.push(ev);
+return ev;
+}
+const OPP_BASE=["青葉","東雲","白鷺","紅葉","蒼太","緑ヶ丘","星稜","大和","桐生","瑞穂","港南","北辰"];
+function simTournament(S,ctx){
+const stage=stageOf(S.month), tp=S.teamPower||40, P=POSITIONS[S.pos];
+const maxRounds=(stage===2&&S.month%12===6)?4:5;
+const labels=maxRounds===5?["初戦敗退","2回戦敗退","ベスト8","ベスト4","準優勝"]:["初戦敗退","2回戦敗退","ベスト4","準優勝"];
+const rounds=[];
+let totAB=0,totH=0,totHR=0,totK=0,pWins=0;
+const pHit=clamp(0.10+S.stats[0]/100*0.30,0.08,0.48), pHr=S.stats[1]/100*0.055;
+for(let r=0;r<maxRounds;r++){
+const opp=pick(OPP_BASE)+(stage===0?"少年団":stage===1?"中学校":"高校");
+const oppPow=clamp(Math.round(tp+rnd(-22,14)+r*7),5,99);
+const roll=tp+rnd(-18,18)+(ctx.curEv-50)*0.15;
+const win=roll>=oppPow;
+let gf=Math.max(0,Math.round((tp-oppPow)/8+rnd(1,5))), ga=Math.max(0,Math.round((oppPow-tp)/8+rnd(0,4)));
+if(win)gf=Math.max(gf,ga+1);else ga=Math.max(ga,gf+1);
+let line="";
+if(ctx.played){
+const appears=ctx.partial?(r===0||Math.random()<0.55):true;
+if(appears){
+if(P.pitcher){
+const ip=ctx.partial?ri(1,2):ri(5,7);
+const k=Math.max(0,Math.round(ip*(0.3+S.stats[0]/45)+rnd(-1,1.5)));
+totK+=k;if(win&&!ctx.partial)pWins++;
+line=ctx.partial?`救援 ${ip}回 ${k}奪三振`:`${ip}回 ${k}奪三振${win?"・勝利投手":""}`;
+}else{
+const ab=ctx.partial?2:4;
+let h=0,hr=0;for(let i=0;i<ab;i++){if(Math.random()<pHit)h++;if(Math.random()<pHr)hr++}
+totAB+=ab;totH+=h;totHR+=hr;
+line=`${ab}打数 ${h}安打${hr?` ${hr}本塁打`:""}`;
+}
+}else line="出場なし";
+}
+rounds.push({opp,win,score:gf+"-"+ga,line});
+if(!win)break;
+}
+const wonAll=rounds.length===maxRounds&&rounds[rounds.length-1].win;
+const headline=wonAll?"🏆 優勝！！":"チームは"+labels[rounds.length-1];
+let qualified=false, line, text;
+if(P.pitcher){
+line=ctx.played?`通算 ${totK}奪三振${pWins?` ／ ${pWins}勝`:""}`:"出場機会なし";
+qualified=ctx.played&&(pWins>=2||totK>=9||(pWins>=1&&totK>=6));
+text=ctx.played?(qualified?"マウンドで結果を残した！":"登板したが、結果は残せなかった"):"大会では出場機会がなかった";
+}else{
+line=ctx.played?`${totAB}打数 ${totH}安打${totHR?` ${totHR}本塁打`:""}`:"出場機会なし";
+qualified=ctx.played&&((totAB>=8&&totH/Math.max(1,totAB)>=0.3)||totHR>=1||(ctx.partial&&totH>=2));
+if(ctx.played&&!qualified){
+const defScore=S.stats[2]*0.34+S.stats[3]*0.33+S.stats[4]*0.33;
+if(Math.random()<clamp((defScore-45)/180,0.02,0.30))qualified=true;
+}
+text=ctx.played?(qualified?"大会で結果を出した！":"大会で奮闘したが、あと一歩"):"大会では出場機会がなかった";
+}
+return {played:ctx.played,partial:ctx.partial,qualified,rounds,headline,line,text,special:null};
+}
+/* ===== year-end gacha: SR+ guarantees an ability ===== */
+const YEAR_RARITY=[["N",0.56,2.5],["R",0.362,5],["SR",0.06,8],["SSR",0.018,12]];
+function doYearGacha(S){
+const grade=GRADES[Math.floor((S.month-1)/12)];
+let rarity="N",pts=3;
+if((S.yPity||0)>=4){rarity=Math.random()<0.8?"SR":"SSR";pts=rarity==="SR"?8:12}
+else{let x=Math.random(),acc=0;for(const [n,p,pp] of YEAR_RARITY){acc+=p;if(x<acc){rarity=n;pts=pp;break}}}
+S.yPity=(rarity==="SR"||rarity==="SSR")?0:(S.yPity||0)+1;
+const ev={rarity,gains:[0,0,0,0,0],grade};
+const stage=stageOf(S.month-1);
+const ageMult=(stage===0?0.75:stage===1?1.0:1.12)*typeMult(S,stage);
+const cap=stage===0?55:stage===1?75:99;
+const w=POSITIONS[S.pos].w;
+const weights=S.stats.map((_,i)=>w[i]*S.talent[i]);
+let primary=0;{let tot=weights.reduce((a,b)=>a+b,0),x=Math.random()*tot;for(let i=0;i<5;i++){x-=weights[i];if(x<=0){primary=i;break}}}
+const secondary=Math.floor(Math.random()*5);
+for(const [idx,g0] of [[primary,pts*0.65],[secondary,pts*0.35]]){
+const g=g0*S.talent[idx]*S.mult*ageMult*(S.talentBoost||1);
+const gain=S.stats[idx]>=cap?g*0.25:g;
+S.stats[idx]=Math.min(99,S.stats[idx]+gain);ev.gains[idx]+=gain;
+}
+const isP=!!POSITIONS[S.pos].pitcher;
+if(rarity==="SSR"){if(Math.random()<0.7)ev.ability=grantAbility(S,"rainbow",isP?ABILITIES.rainbowP:ABILITIES.rainbowF);if(!ev.ability)ev.ability=grantAbility(S,"gold",isP?ABILITIES.goldP:ABILITIES.goldF)||grantAbility(S,"blue",isP?ABILITIES.blueP:ABILITIES.blueF);S.sinceGold=0}
+else if(rarity==="SR"){ev.ability=grantAbility(S,"blue",isP?ABILITIES.blueP:ABILITIES.blueF)}
+if((rarity==="SR"||rarity==="SSR")&&!ev.ability){S.stats[primary]=Math.min(99,S.stats[primary]+4);ev.gains[primary]+=4;ev.bonusGrowth=true}
+return ev;
+}
+/* ===== team standing ===== */
+const MATE_NAMES=["タクヤ","ケンジ","ショウ","リョウ","ダイキ","ユウタ","ソウタ","カズキ","ヒロト","レオ","イツキ","ハルト"];
+function genMates(stage){
+const stageLen=stage===0?6:3;
+const perss=["normal","muscle","brain"].sort(()=>Math.random()-0.5);
+const out=[],used=new Set(),mgs=stage===0?[1,3,5]:[1,2,3];
+for(let i=0;i<3;i++){let n=pick(MATE_NAMES),g=0;while(used.has(n)&&g++<20)n=pick(MATE_NAMES);used.add(n);out.push({name:n,pers:perss[i],mg:mgs[i]})}
+return out;
+}
+function normalizeMates(S){
+const gi=Math.min(11,Math.floor((S.month||0)/12)), stg=stageOf(Math.min(S.month||0,143));
+const pg=gi-(stg===0?0:stg===1?6:9)+1;
+if(!Array.isArray(S.mates)||!S.mates.length){S.mates=genMates(stg);return S.mates}
+S.mates=S.mates.map((m,i)=>{
+if(typeof m==="string")return {name:m,pers:["normal","muscle","brain"][i%3],mg:pg};
+if(m&&m.name)return {name:m.name,pers:m.pers||(m.type==="muscle"?"muscle":m.type==="brain"?"brain":"normal"),mg:m.mg||pg};
+return {name:"タクヤ",pers:"normal",mg:pg};
+});
+return S.mates;
+}
+function rotateMates(S){
+const stage=stageOf(Math.min(S.month,143)), stageLen=stage===0?6:3;
+normalizeMates(S);
+S.mates.forEach(m=>m.mg++);
+S.mates=S.mates.filter(m=>m.mg<=stageLen);
+const used=new Set(S.mates.map(m=>m.name));
+while(S.mates.length<3){const n=pick(MATE_NAMES);if(used.has(n))continue;used.add(n);S.mates.push({name:n,pers:pick(["normal","muscle","brain"]),mg:1})}
+}
+function captainNameFor(S){
+normalizeMates(S);
+if(!S.captainName||S.mates.some(m=>m.name===S.captainName)){
+const used=new Set(S.mates.map(m=>m.name));let n=pick(MATE_NAMES),g=0;
+while(used.has(n)&&g++<20)n=pick(MATE_NAMES);
+S.captainName=n;
+}
+return S.captainName;
+}
+function rotateCaptain(S){
+const used=new Set(normalizeMates(S).map(m=>m.name));
+let n=pick(MATE_NAMES),g=0;
+while((used.has(n)||n===S.captainName)&&g++<20)n=pick(MATE_NAMES);
+S.captainName=n;
+}
+function captainOf(S){
+normalizeMates(S);
+const sorted=[...S.mates].sort((a,b)=>b.mg-a.mg);
+const c=sorted.find(m=>m.name!==S.lastCaptain)||sorted[0];
+return c?c.name:null;
+}
+function teamPowerLabel(p){return p>=85?"全国レベル":p>=70?"県内強豪":p>=55?"中堅":p>=40?"普通":"弱小"}
+function teamRole(S){
+const ev=weightedEval(S), isP=!!POSITIONS[S.pos].pitcher;
+const stage=stageOf(Math.min(S.month,143));
+let adj=ev+(stage===0?16:stage===1?7:0);
+const pg=Math.min(11,Math.floor(Math.min(S.month,143)/12))-(stage===0?0:stage===1?6:9)+1;
+adj+=(pg-1)*(stage===0?1.5:3);
+let band, variants;
+if(isP){
+if(adj>=80){band=5;variants=["絶対的エース","エース（チームの顔）"]}
+else if(adj>=66){band=4;variants=["先発ローテーション","先発の柱"]}
+else if(adj>=54){band=3;variants=["リリーフエース（抑え）","中継ぎの柱","第2先発"]}
+else if(adj>=42){band=2;variants=["中継ぎ要員","ロングリリーフ"]}
+else if(adj>=30){band=1;variants=["ベンチ（ブルペン待機）","控え投手"]}
+else{band=0;variants=["ベンチ外（練習生）"]}
+}else{
+if(adj>=80){band=5;variants=["チームの中心","主軸（4番クラス）","チームの顔"]}
+else if(adj>=66){band=4;variants=["不動のレギュラー","レギュラーの柱"]}
+else if(adj>=54){band=3;variants=["レギュラー","レギュラー定着"]}
+else if(adj>=42){band=2;variants=["準レギュラー（守備固め・代走要員）","プラトーン起用"]}
+else if(adj>=28){band=1;variants=["ベンチメンバー（代打要員）","ベンチメンバー"]}
+else{band=0;variants=["ベンチ外（練習生）"]}
+}
+const role=variants[(S.life+Math.floor(S.month/12))%variants.length];
+const P=POSITIONS[S.pos];let bi=0;S.stats.forEach((v,i)=>{if(v>S.stats[bi])bi=i});
+const tag=S.stats[bi]>=55?P.stats[bi]+"はチームNo.1":"";
+return {role,tag,band};
+}
+function appealPoints(S){
+const P=POSITIONS[S.pos];const out=[];
+let bi=0;S.stats.forEach((v,i)=>{if(v>S.stats[bi])bi=i});
+const bv=S.stats[bi];
+if(P.pitcher&&speedKmh(S,S.stats[0])>=140)out.push(`球速 ${speedKmh(S,S.stats[0])}km/h ― スカウトがざわつく速さ`);
+if(bv>=70)out.push(`${P.stats[bi]} ${Math.floor(bv)}（${rankLetter(bv)}）― 一芸として通用するレベル`);
+else if(bv>=58)out.push(`${P.stats[bi]} ${Math.floor(bv)} ― チームNo.1級の武器`);
+const special=S.abilities.find(a=>a.kind==="rainbow")||S.abilities.find(a=>a.kind==="gold");
+if(special)out.push(`特殊能力『${special.name}』持ち`);
+const qc=S.tourneyLog.filter(t=>t.qualified).length;
+if(qc>=2)out.push(`大会で結果を出した実績 ${qc}回`);
+if(!out.length)out.push("まだない ― まずは一つの能力を磨こう");
+return out.slice(0,3);
+}
+function jerseyNumber(S){
+if(S.month<12)return null;
+const band=teamRole(S).band;
+if(band===0)return null;
+const posNo={"投手":1,"捕手":2,"一塁手":3,"二塁手":4,"三塁手":5,"遊撃手":6,"左翼手":7,"中堅手":8,"右翼手":9}[S.pos];
+if(band>=3)return posNo;
+if(band===2)return 10+(posNo%5);
+return 16+(posNo%8);
+}
+/* choice appearance by grade-end eval: [eval, R%, SR%, SSR%] */
+const CHOICE_TABLE=[[40,20,5,1],[60,30,10,3],[80,42,18,6],[95,50,24,9]];
+function choiceOdds(ev){
+const t=CHOICE_TABLE;
+if(ev<=t[0][0]) return t[0].slice(1);
+for(let i=0;i<t.length-1;i++){const [e1,...r1]=t[i],[e2,...r2]=t[i+1];
+if(ev<=e2){const k=(ev-e1)/(e2-e1);return r1.map((v,j)=>v+(r2[j]-v)*k)}}
+return t[t.length-1].slice(1);
+}
+/* ================= UI ================= */
+const CLUB_TIERS=[
+{key:"weak",names:["近所のサンデークラブ","町の少年野球チーム","のんびりベースボールクラブ"],range:[10,35],desc:"のんびり楽しく。出場機会はたっぷりある。"},
+{key:"mid",names:["地区大会常連クラブ","バランス型の町クラブ","伝統ある少年団"],range:[40,65],desc:"そこそこ強くて、競争もある。ちょうどいい刺激。"},
+{key:"strong",names:["全国大会常連の強豪少年団","県内最強と名高いクラブ","プロを輩出した名門少年団"],range:[70,95],desc:"超強豪。レギュラーになれば一気に伸びる。でもベンチの現実も待っている…。"}];
+let clubCards=null;
+function showClubGacha(){
+const tiers=[...CLUB_TIERS].sort(()=>Math.random()-0.5);
+clubCards=tiers.map(t=>({name:pick(t.names),power:ri(t.range[0],t.range[1]),desc:t.desc}));
+openModal(`<h2>⚾ クラブガチャ</h2>
+<p class="sub">小学校のクラブは、3枚のカードから選ぶ。<br>チームが強いほど、レギュラーなら大きく伸びる。ベンチだと挫折のリスクも…。</p>
+<div class="ycards">${clubCards.map((c,i)=>`<button class="ycard" data-i="${i}" type="button"><div class="ycInner"><div class="ycFace ycBack">⚾</div><div class="ycFace ycFront club"><div class="ycClubName">${c.name}</div><div class="ycClubPow">チーム力 <b>${c.power}</b></div><div class="ycClubDesc">${teamPowerLabel(c.power)}<br>${c.desc}</div></div></div></button>`).join("")}</div>
+<p class="sub" style="text-align:center;margin-top:10px">タップしたカードが君のクラブになる</p>`);
+document.querySelectorAll(".ycard").forEach(card=>{card.onclick=()=>{
+if(!clubCards)return;
+const c=clubCards[parseInt(card.dataset.i)];
+card.classList.add("flipped","picked");
+S.teamPower=c.power;S.path=c.name;
+S.log.push(`<b>入団</b> ${c.name}（チーム力${c.power}）`);
+beep(660,0.1,"triangle",0.05);
+setTimeout(()=>{closeModal();clubCards=null;render();save()},skipAnim?150:800);
+}});
+}
+let S=null, skipAnim=false, soundOn=false, audioCtx=null;
+if(window.__SPIMG){const _si=document.getElementById("spImg");if(_si)_si.src=window.__SPIMG}
+const $=id=>document.getElementById(id);
+function beep(freq,dur,type="sine",vol=0.05){
+if(!soundOn) return;
+try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+o.type=type;o.frequency.value=freq;g.gain.value=vol;
+o.connect(g);g.connect(audioCtx.destination);o.start();
+g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);o.stop(audioCtx.currentTime+dur);}
+catch(e){}
+}
+function fanfare(ssr){[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,0.16,"triangle",0.06),i*90));
+if(ssr) setTimeout(()=>beep(1046,0.3,"triangle",0.07),300)}
+function save(){try{localStorage.setItem("yakyuGachaSaveV1",JSON.stringify(S))}catch(e){}}
+function loadSave(){try{const s=localStorage.getItem("yakyuGachaSaveV1");return s?JSON.parse(s):null}catch(e){return null}}
+
+/* position select */
+let selPos="遊撃手";
+(function(){
+const box=$("ttPos");
+Object.keys(POSITIONS).forEach(p=>{
+const b=document.createElement("button");b.type="button";b.textContent=p;
+if(p===selPos)b.className="on";
+b.onclick=()=>{selPos=p;[...box.children].forEach(c=>c.className=c.textContent===p?"on":"");beep(660,0.06)};
+box.appendChild(b);
+});
+if(loadSave()) $("ttResume").classList.remove("hidden");
+{const _d=loadDex();if(_d.lives)$("dexLine").textContent=`これまでの人生 ${_d.lives}回 ／ 最高総合 ${_d.best||0} ／ プロ到達 ${_d.pro||0}回 ／ 図鑑を集めよう`;
+$("dexBtn").addEventListener("click",showDex);}
+})();
+$("ttForm").addEventListener("submit",e=>{
+e.preventDefault();
+const nm=$("ttName").value.trim()||(pick(LAST_NAMES)+" "+pick(FIRST_NAMES));
+S=newState(nm,selPos);
+const prev=loadSave(); S.life=prev? (prev.life||1): 1;
+if(!prev) S.life=parseInt(localStorage.getItem("yakyuGachaLife")||"1");
+startGame();
+showClubGacha();
+});
+$("ttResume").addEventListener("click",()=>{S=loadSave();if(S)startGame()});
+$("sndBtn").addEventListener("click",()=>{soundOn=!soundOn;$("sndBtn").textContent=soundOn?"音 ON":"音 OFF";beep(660,0.08)});
+$("skipBtn").addEventListener("click",()=>{skipAnim=!skipAnim;$("skipBtn").textContent="演出スキップ "+(skipAnim?"ON":"OFF");$("skipBtn").className=skipAnim?"on":""});
+$("resetBtn").addEventListener("click",()=>{if(confirm("この人生をやめて、タイトルに戻りますか？")){localStorage.removeItem("yakyuGachaSaveV1");location.reload()}});
+
+function startGame(){
+$("scrTitle").classList.add("hidden");$("scrGame").classList.remove("hidden");
+$("hudLife").textContent=S.life+"回目の人生";
+render(); save();
+}
+function render(){
+const gradeIdx=Math.min(11,Math.floor(S.month/12)), mi=S.month%12;
+$("hudGrade").textContent=S.month>=144?"卒業":GRADES[gradeIdx];
+$("hudMonth").textContent=S.month>=144?"":MONTHS[mi];
+$("hudName").textContent=S.name+"（"+S.pos+"）";
+const rail=$("rail");rail.innerHTML="";
+for(let i=0;i<12;i++){const d=document.createElement("i");
+const absM=gradeIdx*12+i, isT=(i===3)||(i===6&&stageOf(absM)===2);
+let cls=isT?"tourney":"";
+if(S.month>=144||i<mi)cls+=" done";else if(i===mi)cls+=" now";
+d.className=cls.trim();rail.appendChild(d)}
+const sl=$("schedLine");
+if(S.month>=144){sl.textContent=""}
+else{let t=-1;for(let m=S.month;m<144;m++){const mm=m%12;if(mm===3||(mm===6&&stageOf(m)===2)){t=m;break}}
+if(t===S.month)sl.innerHTML="🏆 今月は大会月！ 結果を出せば特殊能力ガチャ";
+else if(t>0)sl.innerHTML=`🏆 次の大会: ${GRADES[Math.floor(t/12)]} ${MONTHS[t%12]} <span>（あと${t-S.month}ヶ月）</span>`;
+else sl.textContent=""}
+const P=POSITIONS[S.pos], box=$("statsBox");box.innerHTML="";
+const avgBase=14+gradeIdx*4, offs=P.pitcher?[0,-2,0,-3,0]:[0,-4,2,-2,0];
+const tiles=document.createElement("div");tiles.className="tiles";
+S.stats.forEach((v,i)=>{
+const avg=avgBase+offs[i];
+const tile=document.createElement("div");tile.className="tile"+(v>=70?" hot":"");
+let valHtml, subHtml;
+if(P.pitcher&&i===0){valHtml=`${speedKmh(S,v)}<small>km/h</small>`;subHtml=`平均 ${speedKmh(S,avg)}km/h`}
+else{const d=Math.round(v-avg);valHtml=`${Math.floor(v)}<small> ${rankLetter(v)}</small>`;subHtml=`平均 ${avg} <span class="${d>=0?"up":"down"}">${d>=0?"+":""}${d}</span>`}
+tile.innerHTML=`<div class="tName">${P.stats[i]}</div><div class="tVal">${valHtml}</div><div class="tSub">${subHtml}</div>`;
+tiles.appendChild(tile);
+});
+box.appendChild(tiles);
+const ev=weightedEval(S);
+const tr=document.createElement("div");tr.className="totalRow";
+tr.innerHTML=`<span class="k">総合（${S.pos}評価）</span><span class="v">${Math.floor(ev)}</span>`;
+box.appendChild(tr);
+const ab=document.createElement("div");
+ab.innerHTML=`<div class="k" style="margin-top:13px">特殊能力（タップで効果）</div><div class="chips" id="abilityChips"></div><div class="k" style="margin-top:13px">スカウトへのアピールポイント</div><div class="appeal">${appealPoints(S).map(t=>`<div>・${t}</div>`).join("")}</div>`;
+box.appendChild(ab);
+const chips=$("abilityChips");chips.innerHTML="";
+if(!S.abilities.length)chips.innerHTML='<span class="chip none">まだない</span>';
+[...S.abilities].sort((a,b)=>({rainbow:0,gold:1,blue:2,red:3}[a.kind]-{rainbow:0,gold:1,blue:2,red:3}[b.kind])).forEach((a,ci)=>{
+const c=document.createElement("span");c.className="chip "+a.kind;c.textContent=a.name;c.style.animationDelay=(ci*45)+"ms";c.style.cursor="pointer";c.title="タップで効果";c.onclick=()=>showAbilityInfo(a);chips.appendChild(c)});
+const log=$("logList");log.innerHTML="";
+S.log.slice(-6).reverse().forEach(l=>{const li=document.createElement("li");li.innerHTML=l;log.appendChild(li)});
+$("gachaSub").textContent=S.month>=144?"結果を見る":("タップで "+MONTHS[mi]+" が進む（残りガチャ "+((144-S.month)+(12-gradeIdx))+"回）"+(mi===11?" 🎓学年ガチャの月！":mi===3?" 🏆夏の大会":""));
+const trl=teamRole(S);$("hudRole").textContent="立ち位置: "+trl.role+(trl.tag?" ／ "+trl.tag:"");
+$("hudTeam").textContent="チーム力: "+(S.teamPower||40)+"（"+teamPowerLabel(S.teamPower||40)+"）";
+const jn=jerseyNumber(S);
+$("hudJersey").innerHTML=jn?`<span class="jersey">背番号 <b>${jn}</b></span>`:'<span class="jersey none">背番号なし</span>';
+}
+let busy=false, bulkN=1;
+document.querySelectorAll("[data-bulk]").forEach(b=>b.addEventListener("click",()=>{
+bulkN=parseInt(b.dataset.bulk);
+document.querySelectorAll("[data-bulk]").forEach(x=>x.className=x===b?"on":"");
+beep(660,0.05);
+}));
+function monthSounds(ev){
+beep(ev.rarity==="BAD"?220:440,0.08,"triangle",0.05);
+if(ev.rarity==="SR"||ev.rarity==="SSR")fanfare(ev.rarity==="SSR");
+if((ev.rarity==="SR"||ev.rarity==="SSR")&&navigator.vibrate)navigator.vibrate(60);
+}
+function showLastEv(ev,bulkGains,bulkCount){
+const el=$("lastEv");el.classList.remove("hidden");el.classList.remove("go");void el.offsetWidth;el.classList.add("go");
+const P=POSITIONS[S.pos];
+const col={N:"var(--n)",R:"var(--r)",SR:"var(--sr)",SSR:"var(--ssr)",BAD:"var(--bad)"}[ev.rarity];
+const gains=(bulkGains||ev.gains).map((v,i)=>Math.abs(v)>=0.1?`${P.stats[i]} ${v>0?"+":""}${v.toFixed(1)}`:null).filter(Boolean).join(" / ");
+let extra="";
+if(ev.ability)extra=` <span class="chip ${ev.ability.kind}">${ev.ability.name}</span>`;
+if(ev.tourney)extra+=ev.tourney.qualified?' <b style="color:#ffe9a8">🏆大会で結果！</b>':" 🏆大会: "+ev.tourney.text;
+el.innerHTML=`<span class="rvtag" style="color:${col}">${ev.rarity==="BAD"?"ハズレ":ev.rarity}</span><b>${ev.grade} ${ev.monthName}</b>${bulkCount>1?` など${bulkCount}ヶ月分`:""} ${ev.title}${extra}${gains?`<div class="gains">${gains}</div>`:""}`;
+el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
+}
+function logMonth(ev){
+S.log.push(`<b>${ev.grade} ${ev.monthName}</b> ${ev.title}`+(ev.tourney&&ev.tourney.qualified?"（大会で結果！）":""));
+}
+function boundary(){
+if(S.month===72||S.month===108){showPathChoice(S.month===72?"elem":"mid");return true}
+if(S.month>=144){showFinalChoice();return true}
+if(S.month>0&&S.month%12===0){showYearSummary();return true}
+return false;
+}
+function isFinalSummer(m){const gi=Math.floor(m/12),mi=m%12;return mi===3&&(gi===5||gi===8||gi===11)}
+const SUMMER_TEXT={
+5:{k:"少年野球、最後の夏",t:"小学6年 夏の大会",s:"6年間の少年野球の集大成。泣いても笑っても、この夏で終わり。"},
+8:{k:"中学野球、最後の夏",t:"中学3年 夏の大会",s:"3年間の中学野球、最後の大会。仲間と過ごす夏も、ここまで。"},
+11:{k:"高校野球、最後の夏",t:"高校3年 夏の大会",s:"甲子園をかけた最後の夏。144ヶ月の野球人生が、この大会に集約される。"}};
+function showSpecial(info,done){
+$("spKicker").textContent=info.k;$("spTitle").textContent=info.t;$("spText").textContent=info.s;
+$("specialOverlay").classList.remove("hidden");
+$("spBtn").onclick=()=>{$("specialOverlay").classList.add("hidden");beep(660,0.08);done()};
+}
+const YEAR_FLAVOR={N:"大きな変化はない1年。でも、確実に積み上がっている。",R:"実りのある1年だった。来年が楽しみだ。",SR:"大きく飛躍した1年！",SSR:"伝説の1年。周囲の評価が一変した。"};
+let yearCards=null;
+function snapOf(st){return JSON.parse(JSON.stringify({stats:st.stats,abilities:st.abilities,bonus:st.bonus,yPity:st.yPity,sinceGold:st.sinceGold}))}
+function rollYearCard(){const c=JSON.parse(JSON.stringify(S));const ev=doYearGacha(c);return {ev,snap:snapOf(c)}}
+function fillCardFront(i){
+const c=yearCards[i], card=document.querySelectorAll(".ycard")[i], P=POSITIONS[S.pos];
+card.querySelector(".ycGains").innerHTML=c.ev.gains.map((v,j)=>Math.abs(v)>=0.1?`${P.stats[j]} +${v.toFixed(1)}`:null).filter(Boolean).slice(0,2).join("<br>");
+card.querySelector(".ycAb").innerHTML=c.ev.ability?`<span class="chip ${c.ev.ability.kind}" style="font-size:10px;padding:2px 7px">${c.ev.ability.name}</span>`:(c.ev.bonusGrowth?'<span style="font-size:10px;color:#ffe9a8">成長ボーナス</span>':"");
+}
+function marchGachaIntro(finish){
+const grade=GRADES[S.month/12-1];
+yearCards=[rollYearCard(),rollYearCard(),rollYearCard()];
+const pityNote=(S.yPity||0)>=4?'<br><b style="color:#ffe9a8">天井到達！ どのカードもSR以上！</b>':"";
+openModal(`<h2>🎓 学年ガチャ</h2>
+<p class="sub">${grade}が終わった。3枚のカードから1枚選ぼう。<br>SR以上で<b style="color:#ffe9a8">特殊能力ゲット</b>。${pityNote}</p>
+<div class="ycards">${yearCards.map((c,i)=>`<button class="ycard" data-i="${i}" type="button"><div class="ycInner"><div class="ycFace ycBack">🎓</div><div class="ycFace ycFront ${c.ev.rarity}"><div class="ycR" style="color:${{N:"#aebadd",R:"#39d5ff",SR:"#c77dff",SSR:"#ffd76a"}[c.ev.rarity]}">${c.ev.rarity}</div><div class="ycGains"></div><div class="ycAb"></div></div></div></button>`).join("")}</div>
+<div id="ycResult"></div>
+<button class="btn-main hidden" id="ycBtn" type="button">ほかのカードを見る</button>`);
+document.querySelectorAll(".ycard").forEach(card=>{card.onclick=()=>pickYearCard(parseInt(card.dataset.i),finish)});
+}
+function pickYearCard(i,finish){
+if(!yearCards||yearCards.picked!==undefined)return;
+yearCards.picked=i;
+const c=yearCards[i];
+S.stats=c.snap.stats;S.abilities=c.snap.abilities;S.bonus=c.snap.bonus;S.yPity=c.snap.yPity;S.sinceGold=c.snap.sinceGold;
+fillCardFront(i);
+const card=document.querySelectorAll(".ycard")[i];
+card.classList.add("flipped","picked");
+if(c.ev.rarity==="SR"||c.ev.rarity==="SSR"){fanfare(c.ev.rarity==="SSR");if(navigator.vibrate)navigator.vibrate(60)}
+beep(660,0.1,"triangle",0.05);
+S.log.push(`<b>学年ガチャ</b> ${c.ev.grade} ― ${c.ev.rarity}${c.ev.ability?"／特殊能力「"+c.ev.ability.name+"」ゲット！":""}`);
+render();save();
+const P=POSITIONS[S.pos];
+const gains=c.ev.gains.map((v,j)=>Math.abs(v)>=0.1?`${P.stats[j]} ${v>0?"+":""}${v.toFixed(1)}`:null).filter(Boolean).join(" / ");
+$("ycResult").innerHTML=`<div style="text-align:center;font-size:14px;margin:8px 0 10px"><b style="color:${{N:"#aebadd",R:"#39d5ff",SR:"#c77dff",SSR:"#ffd76a"}[c.ev.rarity]};font-size:17px">${c.ev.rarity}</b> ― ${YEAR_FLAVOR[c.ev.rarity]||""}<br><span style="color:#9fe8ff;font-size:13px">${gains}</span>${c.ev.ability?`<br><span class="chip ${c.ev.ability.kind}" style="margin-top:5px">特殊能力！ ${c.ev.ability.name}</span>`:""}</div>`;
+const btn=$("ycBtn");btn.classList.remove("hidden");
+btn.onclick=()=>{
+document.querySelectorAll(".ycard").forEach((cd,j)=>{if(j!==i){fillCardFront(j);setTimeout(()=>cd.classList.add("flipped"),(j+1)*200)}});
+btn.textContent="次へ進む";
+btn.onclick=()=>{closeModal();yearCards=null;boundary();finish()};
+};
+}
+function showPullReveal(ev,done){
+const card=$("revealCard");
+card.className="revealCard pulling";
+$("rvRarity").textContent="GACHA";$("rvRarity").style.color="var(--ssr)";
+$("rvTitle").innerHTML='<div class="pullOrb"></div>';
+$("rvFlavor").textContent="何が出るかな…？";
+$("rvGains").innerHTML="";$("rvAbility").innerHTML="";
+$("rvTourney").classList.add("hidden");
+$("revealOverlay").classList.remove("hidden");
+$("revealOverlay").onclick=null;
+[440,554,659].forEach((f,i)=>setTimeout(()=>beep(f,0.1,"triangle",0.05),i*160));
+setTimeout(()=>{
+card.className="revealCard "+ev.rarity;
+$("rvRarity").textContent=ev.rarity;
+$("rvRarity").style.color={N:"var(--n)",R:"var(--r)",SR:"var(--sr)",SSR:"var(--ssr)"}[ev.rarity];
+$("rvTitle").textContent=ev.grade+" 学年ガチャ";
+$("rvFlavor").textContent=YEAR_FLAVOR[ev.rarity];
+monthSounds(ev);
+if(ev.rarity==="SSR"&&navigator.vibrate)navigator.vibrate(80);
+const P=POSITIONS[S.pos],g=$("rvGains");g.innerHTML="";
+ev.gains.forEach((v,i)=>{if(Math.abs(v)>=0.1){const s=document.createElement("span");s.className="gain"+(v<0?" down":"");
+s.textContent=P.stats[i]+" "+(v>0?"+":"")+v.toFixed(1);g.appendChild(s)}});
+const ab=$("rvAbility");ab.innerHTML="";
+if(ev.ability){ab.innerHTML=`<span class="chip ${ev.ability.kind}">特殊能力！ ${ev.ability.name}</span>`}
+else if(ev.bonusGrowth){ab.innerHTML='<span style="font-size:12px;color:#ffe9a8">能力はコンプリート済み！ 代わりに成長ボーナス</span>'}
+let closed=false;
+const close=()=>{if(closed)return;closed=true;$("revealOverlay").classList.add("hidden");$("revealOverlay").onclick=null;done()};
+$("revealOverlay").onclick=close;
+}, skipAnim?150:1000);
+}
+const ABILITY_INFO={"チャンス◎":"得点圏にランナーがいる場面で強い。勝負どころで打率が上がる。","アベレージヒッター":"安打を量産する安定感。コンスタントに打ち続ける。","パワーヒッター":"長打力が自慢の一発屋。打球の飛距離が違う。","広角打法":"左右どちらにも打ち分けられる技術。守備を広げる。","流し打ち":"逆方向へ巧く流す職人技。進塁打にもなる。","盗塁◎":"塁に出れば走れる。盗塁の成功率が高い。","走塁◎":"次の塁を果敢に狙う積極走塁。一つ先の塁を奪う。","バント◎":"小技が確実。送りバントをきっちり決める。","守備職人":"堅実で華麗なグラブさばき。難しい打球をアウトにする。","レーザービーム":"強肩からの正確な矢のような送球。走者を刺す。","送球◎":"安定した送球。エラーの少ない守備につながる。","回復◎":"疲れにくく、連戦でも力を落とさない。","広角砲":"全方向へ長打を打ち分けられる大砲。球場中が射程圏内。","恐怖の満塁男":"満塁の場面で異様に強い。走者を一掃する。","伝説の引っ張り屋":"引っ張りの打球は誰にも止められない。打球速度が規格外。","勝負師":"大一番でこそ力を発揮する。プレッシャーに強い。","鉄人":"怪我に強く、休まず出続ける鉄の体。","天才打者":"天性の打撃センス。投手の球が止まって見える。","伝説の大砲":"球場の空気を一振りで変える、歴史に残る大砲。","神のバットコントロール":"バットにボールが吸い付く。狙った所へしか飛ばない。","不死身の主砲":"何度打ち取られても蘇る不死身の主砲。","球史に残る男":"その名は球史に刻まれる。伝説級の存在。","ノビ◎":"直球の伸びが武器。打者の手元で浮き上がる。","キレ◎":"変化球の切れ味が抜群。空振りを量産する。","制球◎":"コーナーを正確に突く制球力。四球が少ない。","奪三振◎":"三振を奪える決め球を持つ。ピンチで頼れる。","スタミナ◎":"終盤まで球威が落ちない。完投能力が高い。","牽制◎":"鋭い牽制でランナーを釘付けにする。","守備◎":"フィールディングが上手い。投手前の打球を捌く。","怪物球威":"球威そのものが暴力。バットをへし折る。","精密機械":"ミリ単位でボールを操る、機械のような制球力。","奪三振王":"三振の山を築く。奪三振率が異常に高い。","マウンドの支配者":"マウンドに立てば王様。打線を完全に支配する。","神の右腕":"神に選ばれた腕。球そのものが別次元。","伝説の豪腕":"球史に残る剛速球。伝説として語り継がれる。","無敗神話":"マウンドに上がれば負けない。不敗の伝説。","魔神":"打者を絶望させる存在。対戦そのものが苦行。","チャンス×":"得点圏では弱い。あと一本が出ない。","三振":"三振が多い。ボールに当たらない場面が目立つ。","エラー":"守備にミスが出る。大事な場面ほど危ない。","夏バテ":"夏に調子を落とす。スタミナに課題。","ノミの心臓":"緊張に弱い。大舞台で本来の力が出ない。","一発病":"長打を打たれやすい。一発に泣く。"};
+function showAbilityInfo(a){
+const eff={rainbow:"+4.0",gold:"+2.5",blue:"+1.0",red:"-1.0"}[a.kind];
+const kindName={rainbow:"虹色特",gold:"金特",blue:"青特",red:"赤特"}[a.kind];
+openModal(`<h2><span class="chip ${a.kind}" style="font-size:16px;padding:6px 14px">${a.name}</span></h2>
+<p class="sub">${kindName}（特殊能力）</p>
+<div class="sumList">${ABILITY_INFO[a.name]||"この選手だけが持つ特別な力。"}<br>効果: 総合評価 ${eff}</div>
+<button class="btn-main" onclick="closeModal()">閉じる</button>`);
+}
+function showAwakenModal(done){
+fanfare(true);if(navigator.vibrate)navigator.vibrate([80,60,80]);
+openModal(`<h2 style="text-align:center;font-size:27px">⚡ 覚 醒 ⚡</h2>
+<p class="sub" style="text-align:center">ある日、突然すべてが見えた。</p>
+<div class="sumList" style="text-align:center">眠っていた才能が目を覚ました！<br>いちばんの武器が <b style="color:#ffe9a8">+8</b>、これからの成長が <b style="color:#ffe9a8">1.3倍</b> になる。<br><span style="font-size:11px;color:var(--mut)">人生で一度あるかないかの奇跡（0.1%）</span></div>
+<button class="btn-main" id="awakenOk" type="button">OK</button>`);
+$("awakenOk").onclick=()=>{closeModal();done()};
+}
+function showTourneyModal(ev,done){
+const t=ev.tourney, P=POSITIONS[S.pos];
+const gains=ev.gains.map((v,i)=>Math.abs(v)>=0.1?`${P.stats[i]} ${v>0?"+":""}${v.toFixed(1)}`:null).filter(Boolean).join(" / ");
+const RL=["初戦","2回戦","準々決勝","準決勝","決勝"];
+const roundsHtml=(t.rounds||[]).map((r,i)=>`<div class="tRound" style="animation-delay:${skipAnim?0:0.3+i*0.8}s"><span class="tRoundHead">${RL[i]||("第"+(i+1)+"戦")} vs ${r.opp}</span><span class="tScore">${r.win?"○":"●"} ${r.score}</span>${r.line?`<div class="tLine">${r.line}</div>`:""}</div>`).join("");
+const endDelay=skipAnim?0:0.3+(t.rounds||[]).length*0.8+0.3;
+let html=`<h2>🏆 ${ev.monthName==="7月"?"夏の大会":"秋の大会"}</h2>
+<p class="sub">${ev.grade} ${ev.monthName} ― トーナメントを勝ち進め！（タップで早送り）</p>
+<div id="tRounds">${roundsHtml}</div>
+<div class="tourneyBig" style="animation-delay:${endDelay}s">${t.headline||""}</div>
+<div class="tourneyLine" style="animation-delay:${endDelay+0.15}s">${t.line||""}</div>
+<div class="sumList" style="animation:fadeUp .5s ${endDelay+0.3}s both">🏟 ${t.text}<br>`;
+if(t.special){const sp=t.special;
+if(sp.type==="growth")html+=`✨ <b>特殊能力ガチャ</b> → 能力はコンプリート済み！ 成長ボーナス（${sp.ab.name}）<br>`;
+else html+=`✨ <b>特殊能力ガチャ</b> → <span class="chip ${sp.ab.kind}">${sp.ab.name}</span>${sp.type==="erase"?"（赤特を消した！）":""}<br>`}
+if(gains)html+=`成長: ${gains}`;
+html+=`</div><button class="btn-main hidden" id="tourneyOk" type="button">OK</button>`;
+openModal(html);
+const showOk=()=>{const b=$("tourneyOk");if(b)b.classList.remove("hidden")};
+const timer=setTimeout(showOk,skipAnim?80:endDelay*1000+700);
+$("modalCard").onclick=()=>{
+const w=$("tRounds");if(w)w.classList.add("fast");
+document.querySelectorAll(".tourneyBig,.tourneyLine").forEach(e=>e.style.animationDelay="0s");
+clearTimeout(timer);showOk();
+};
+$("tourneyOk").onclick=(e)=>{e.stopPropagation();$("modalCard").onclick=null;closeModal();done()};
+}
+function afterPlay(ev,finish){
+logMonth(ev);render();save();
+if(S.month%12===0){marchGachaIntro(finish)}
+else finish();
+}
+$("gachaBtn").addEventListener("click",()=>{
+if(busy||!S)return;
+if(S.month>=144){showFinalChoice();return}
+busy=true;$("gachaBtn").disabled=true;
+const finish=()=>{busy=false;$("gachaBtn").disabled=false};
+const playOne=()=>{
+const ev=doMonth(S);monthSounds(ev);
+if(ev.awaken){showAwakenModal(()=>afterPlay(ev,finish));return}
+if(ev.tourney){showTourneyModal(ev,()=>afterPlay(ev,finish));return}
+const needsReveal=ev.rarity==="SR"||ev.rarity==="SSR"||ev.rarity==="BAD";
+if(needsReveal){showReveal(ev,()=>afterPlay(ev,finish))}
+else{showLastEv(ev);afterPlay(ev,finish)}
+};
+const bulkStep=()=>{
+let count=0;const totGains=[0,0,0,0,0];let lastEv=null;
+const step=()=>{
+if(count>=bulkN||S.month>=144){if(lastEv)showLastEv(lastEv,totGains,count);finish();return}
+const mi=S.month%12;
+if(count>0&&(mi===11||mi===3||(mi===6&&stageOf(S.month)===2))){showLastEv(lastEv,totGains,count);finish();return}
+if(count===0&&(mi===11||mi===3||(mi===6&&stageOf(S.month)===2))){playOne();return}
+const ev=doMonth(S);count++;lastEv=ev;
+ev.gains.forEach((v,i)=>totGains[i]+=v);
+beep(420+count*50,0.05,"triangle",0.04);
+if(ev.rarity==="SSR"){showReveal(ev,()=>afterPlay(ev,finish));return}
+if(ev.awaken){showAwakenModal(()=>afterPlay(ev,finish));return}
+logMonth(ev);render();save();
+setTimeout(step,110);
+};
+step();
+};
+if(isFinalSummer(S.month)){showSpecial(SUMMER_TEXT[Math.floor(S.month/12)],()=>{bulkN>1?bulkStep():playOne()});return}
+if(bulkN>1){bulkStep();return}
+playOne();
+});
+function showReveal(ev,done){
+const card=$("revealCard");
+card.className="revealCard "+ev.rarity;
+$("rvRarity").textContent=ev.rarity==="BAD"?"ハズレ":ev.rarity;
+$("rvRarity").style.color={N:"var(--n)",R:"var(--r)",SR:"var(--sr)",SSR:"var(--ssr)",BAD:"var(--bad)"}[ev.rarity];
+$("rvTitle").textContent=ev.title;
+$("rvFlavor").textContent=ev.flavor;
+const P=POSITIONS[S.pos],g=$("rvGains");g.innerHTML="";
+ev.gains.forEach((v,i)=>{if(Math.abs(v)>=0.1){const s=document.createElement("span");s.className="gain"+(v<0?" down":"");
+s.textContent=P.stats[i]+" "+(v>0?"+":"")+v.toFixed(1);g.appendChild(s)}});
+const ab=$("rvAbility");ab.innerHTML="";
+if(ev.ability){ab.innerHTML=`<span class="chip ${ev.ability.kind}">${ev.ability.up?"格上げ！ ":"特殊能力！ "}${ev.ability.name}</span>`}
+const t=$("rvTourney");
+if(ev.tourney){t.classList.remove("hidden");
+let html=`🏟 <b>${ev.monthName==="7月"?"夏の大会":"秋の大会"}</b><br>${ev.tourney.text}`;
+if(ev.tourney.special){const sp=ev.tourney.special;
+html+=`<br>✨ <b>特殊能力ガチャ</b> → <span class="chip ${sp.ab.kind}">${sp.ab.name}</span>`+
+(sp.type==="erase"?"（赤特を消した！）":sp.type==="up"?"（格上げ！）":"")}
+t.innerHTML=html;
+}else t.classList.add("hidden");
+$("revealOverlay").classList.remove("hidden");
+let closed=false;
+const close=()=>{if(closed)return;closed=true;$("revealOverlay").classList.add("hidden");
+$("revealOverlay").onclick=null;done()};
+$("revealOverlay").onclick=close;
+if(skipAnim) setTimeout(close,60); else setTimeout(close,1500);
+}
+const COMMENTS=[
+{common:["{you}、きょうも がんばってた！","いっしょに れんしゅう しよう！","あしたも れんしゅう、がんばろう","{you}の プレーが すき！","ボール、もっと とおくに とばそう！","おにぎり たべて 午後も がんばろう"],
+high:["{you}、すごい！ チームで いちばん うまい！","{stat}が はやくて びっくりした！","キャプテンに なりそう！","しあいでも その調子！"],
+mid:["{you}、まえより うまくなった！","{stat}が つよくなってる！","もう少しで レギュラーだ！","れんしゅうの 成果が 出てる！"],
+low:["まけない！ いっしょに とっくん しよう","{you}は がんばりやさんだと思う","ベンチでも おうえん がんばろう！","まだまだ これからだよ"],
+captain:["みんなで つよく なろう！","{you}、ナイスプレーが あった！","しあい、たのしみに してる！"],
+muscle:["きんにく つけよう！ うでたて だ！","ごはん いっぱい たべると つよくなる！","ボールは ちからで とばす！"],
+brain:["{you}の フォーム、かっこよくなった","ボールの まわり方が かわった気がする","れんしゅうの しかたが うまい！"],
+tourney:["大会の {you}、かっこよかった！","あの プレーは わすれない！"],
+ability:["とくべつな わざ、うらやましい！"]},
+{common:["{you}、最近伸びてるよな","放課後、もう一セット付き合え","{stat}を武器にするなら練習法変えた方がいい","次の大会、マジで勝ちたい","監督、{you}のこと見てるぞ","自主練の量、チームで上位だと思う"],
+high:["完全にチームの柱だな","{stat}は学年で一番だと思う","強豪校のスカウト、来るかもな","お前が4番（エース）で助かってる"],
+mid:["レギュラー争い、いい勝負になってきた","{stat}が安定してきたな","あと一歩でスタメンだ","去年の今頃とは別人だな"],
+low:["焦るな。伸びてるのは見てわかる","練習量は負けてない。あとは結果だけ","来年は一緒にスタメン張ろう","悔しいのは本気の証拠だ"],
+captain:["チームは確実に良くなってる","{you}がいる打線は締まる","全員で上の代に食らいつこう"],
+muscle:["筋肉は裏切らない。最近それ実感してる","プロテイン、俺のやつ分けてやるよ","体重増えた方が絶対いいって"],
+brain:["{you}の打球、初速が上がってる","配球読むの上手くなったな","練習の反復回数、ちゃんと効いてる"],
+tourney:["夏の大会の活躍、正直痺れた","あの場面で結果出せるのは{you}だけだ"],
+ability:["特殊能力の数、チームで{you}だけだぞ"]},
+{common:["{you}、スイングの軌道だいぶ変わったな","次の試合、相手のエース攻略が鍵だ","{stat}を伸ばすなら遠投の質だと思う","体重管理、マジで大事な時期だ","スカウトの目、確実に増えてる","練習後のケア、ちゃんとやってるか"],
+high:["お前のバレル率、チームで一番高いぞ","{stat}は県内でも上位だと思う","プロのスカウト、メモ取る手が止まってなかった","このチームの看板だな、お前は"],
+mid:["レギュラー争い、数字ではほぼ互角だ","{stat}の指標、去年より明確に良い","あとは試合での再現性だけだな","スタメンに一番近い控えだと思う"],
+low:["数字は嘘つかない。ちゃんと伸びてる","ベンチでも準備の質は高いと思う","チャンスは必ず来る。そこで掴めるかだ","腐らず続けてるの、全員見てる"],
+captain:["このチームは{you}中心に回ってる","最後の夏、全員で勝ちにいこう","背中で引っ張るタイプだよな、お前は"],
+muscle:["筋肉は裏切らない。お前を見てると確信する","あと3キロ増量すれば長打率変わるぞ","スクワットの重量、もう俺と一緒だな"],
+brain:["お前のバレル率と打球角度、完全にプロのゾーンだ","相手バッテリーの配球傾向、データで見たか？","スイングプレーンが安定してる。数字に出てる"],
+tourney:["夏のあの打席、球場の空気変わったぞ","あの活躍がなきゃ勝ち上がれなかった"],
+ability:["その特殊能力、スカウトの資料にも載るレベルだ"]}];
+const COMMENTS_LATE={common:["{you}、今日も頑張ってた！","一緒に練習しよう！","明日の試合、楽しみだな","{you}のプレーが好き！","ボール、もっと遠くに飛ばそう！","おにぎり食べて午後も頑張ろう"],
+high:["{you}、すごい！ チームで一番うまい！","{stat}が速くてびっくりした！","キャプテンになりそう！","試合でもその調子！"],
+mid:["{you}、前よりうまくなった！","{stat}が強くなってる！","もう少しでレギュラーだ！","練習の成果が出てる！"],
+low:["負けない！ 一緒に特訓しよう","{you}は頑張り屋だと思う","ベンチでも応援頑張ろう！","まだまだこれからだよ"],
+captain:["みんなで強くなろう！","{you}、ナイスプレーがあった！","試合、楽しみにしてる！"],
+muscle:["筋肉つけよう！ 腕立てだ！","ご飯いっぱい食べると強くなる！","ボールは力で飛ばす！"],
+brain:["{you}のフォーム、かっこよくなった","ボールの回り方が変わった気がする","練習の仕方がうまい！"],
+tourney:["大会の{you}、かっこよかった！","あのプレーは忘れない！"],
+ability:["特別な技、うらやましい！"]};
+const SENIOR_LINES=[["俺は卒業する。あとは頼むな！","来年はお前がチームを引っ張る番だ"],["俺は卒業する。来年はお前がチームを引っ張れ","6年間ありがとう。お前なら大丈夫"],["俺は卒業する。来年はお前が主将だ","たまに顔出すよ。お前なら大丈夫"],["俺は卒業する。最後の夏、お前と戦えてよかった","来年はお前がこのチームの顔だ。頼んだぞ"]];
+const WORRY_LINES=[["げんき出して！ いっしょに練習しよう"],["元気出して。腐ったら終わりだよ"],["最近元気ないな。大丈夫か？ 出場機会、少ないもんな…"],["顔が死んでるぞ。強いチームは厳しい。でも、まだ終わってない"]];
+function bestStatIndex(S){let bi=0;for(let i=1;i<5;i++)if(S.stats[i]>S.stats[bi])bi=i;return bi}
+function mateComments(S){
+normalizeMates(S);
+const gi=Math.min(11,Math.floor(Math.min(S.month,143)/12));
+const poolIdx=gi<=1?0:gi<=5?1:gi<=8?2:3;
+const stage=gi<=5?0:gi<=8?1:2, stageLen=stage===0?6:3;
+const band=teamRole(S).band;
+const stat=POSITIONS[S.pos].stats[bestStatIndex(S)];
+const qualified=S.tourneyLog.length?!!S.tourneyLog[S.tourneyLog.length-1].qualified:false;
+const you=S.name.split(" ").pop()||S.name;
+const C=poolIdx===0?COMMENTS[0]:poolIdx===1?COMMENTS_LATE:poolIdx===2?COMMENTS[1]:COMMENTS[2];
+const used=new Set();
+const pickLine=pool=>{const avail=pool.filter(t=>!used.has(t));const t=pick(avail.length?avail:pool);used.add(t);return t.replaceAll("{you}",you).replaceAll("{stat}",stat)};
+const bandPool=band>=4?C.high:band<=1?C.low:C.mid;
+const speakers=[];
+{
+const pool=[...C.common,...bandPool,...C.captain,...SENIOR_LINES[poolIdx]];
+if((S.teamPower||40)>=72&&band<=1)pool.push(...WORRY_LINES[poolIdx]);
+if(qualified)pool.push(...C.tourney);
+speakers.push({name:captainNameFor(S),sub:"主将・"+(stage===0?"小"+stageLen:stageLen+"年"),text:pickLine(pool),color:"#c9930a"});
+}
+S.mates.slice(0,2).forEach((m,idx)=>{
+const pool=[...C.common,...bandPool];
+if(m.pers==="muscle")pool.push(...C.muscle);
+if(m.pers==="brain")pool.push(...C.brain);
+if(m.mg===stageLen)pool.push(...SENIOR_LINES[poolIdx]);
+if((S.teamPower||40)>=72&&band<=1)pool.push(...WORRY_LINES[poolIdx]);
+if(qualified)pool.push(...C.tourney);
+if(S.abilities.length>=4)pool.push(...C.ability);
+const pl=m.pers==="muscle"?["げんきもの","筋肉担当","筋肉バカ"][stage]:m.pers==="brain"?["ものしり","頭脳派","データ班"][stage]:"";
+speakers.push({name:m.name,sub:(stage===0?"小"+m.mg:m.mg+"年")+(pl?"・"+pl:""),text:pickLine(pool),color:["#3f8cff","#ff8a1c"][idx%2]});
+});
+return speakers;
+}
+function showYearSummary(){
+S.yearBest.splice(0,S.yearBest.length);
+const tq=S.tourneyLog.filter(t=>t.grade===GRADES[S.month/12-1]);
+const ev=weightedEval(S);
+const matesHtml=mateComments(S).map(sp=>`<div class="mate"><div class="avatar" style="background:${sp.color}">${sp.name[0]}</div><div class="bubble"><span class="mname">${sp.name}（${sp.sub}）</span>${sp.text}</div></div>`).join("");
+openModal(`<h2>${GRADES[S.month/12-1]} 終了</h2>
+<p class="sub">1年が終わった。いまの総合は <b style="color:#ffe9a8">${Math.floor(ev)}</b>。</p>
+<div class="sumList">・チームでの立ち位置: <b>${teamRole(S).role}</b><br>
+・大会: ${tq.length?tq.map(t=>t.qualified?"結果を出した！":t.played?"出場・結果なし":"出場なし").join(" ／ "):"なし"}<br>
+・特殊能力: ${S.abilities.length?S.abilities.map(a=>a.name).join("、"):"まだない"}</div>
+<div style="margin-top:12px">${matesHtml}</div>
+<button class="btn-main" onclick="closeModal()">次の学年へ</button>`);
+rotateMates(S);rotateCaptain(S);
+save();
+}
+function choiceHTML(stageKey){
+const ev=weightedEval(S);
+const [pR,pSR,pSSR]=choiceOdds(ev);
+const roll=(p)=>Math.random()*100<p;
+const stages={
+elem:{title:"小学6年・進路選択",sub:"中学から、どこで野球を続ける？ レアな誘いは今の実力で出現率が変わる。",
+opts:[
+{r:"N",always:true,name:"地元の公立中・野球部",desc:"成長は標準。出場機会は安定している。",mult:1.0,team:0.15,path:"地元の公立中"},
+{r:"R",p:pR,name:"強豪クラブチームの誘い",desc:"成長率 ×1.1。出場争いは少し激しくなる。",mult:1.1,team:0.25,path:"強豪クラブチーム"},
+{r:"SR",p:pSR,name:"強豪私立中のセレクション合格",desc:"成長率 ×1.2。寮生活イベントも。",mult:1.2,team:0.35,path:"強豪私立中"},
+{r:"SSR",p:pSSR,name:"名門私立から特待生の誘い",desc:"成長率 ×1.3＋青特1つ。ただしベンチリスクも最大。",mult:1.3,team:0.45,path:"名門私立中（特待）",ability:"blue"}]},
+mid:{title:"中学3年・進路選択",sub:"高校野球の舞台を選ぶ。甲子園に近い道ほど、レギュラー争いは厳しい。",
+opts:[
+{r:"N",always:true,name:"地元の公立高",desc:"成長は標準。公立の星ルート。",mult:1.0,team:0.15,path:"地元の公立高"},
+{r:"R",p:pR,name:"県内強豪私立へ一般入学",desc:"成長率 ×1.1。",mult:1.1,team:0.25,path:"県内強豪私立高"},
+{r:"SR",p:pSR,name:"甲子園常連校からスカウト",desc:"成長率 ×1.2。レギュラー争いは最激戦。",mult:1.2,team:0.35,path:"甲子園常連校"},
+{r:"SSR",p:pSSR,name:"全国制覇級の名門から特待スカウト",desc:"成長率 ×1.3＋金特候補。ベンチの現実も待っている。",mult:1.3,team:0.45,path:"名門校（特待）",ability:"blue"}]},
+};
+return stages[stageKey];
+}
+function showPathChoice(stageKey){
+S.yearBest=[];
+const st=choiceHTML(stageKey);
+const avail=st.opts.filter(o=>o.always||Math.random()*100<o.p);
+const PWR={N:[15,50],R:[45,70],SR:[65,88],SSR:[80,98]};
+avail.forEach(o=>{o.power=ri(PWR[o.r][0],PWR[o.r][1])});
+let html=`<h2>${st.title}</h2><p class="sub">${st.sub}<br>チーム力が強いほど、レギュラーなら伸びる環境。でもベンチが続くと、挫折してやめてしまうことも…。</p>`;
+avail.forEach((o,i)=>{html+=`<button class="choiceBtn ${o.r}" data-i="${st.opts.indexOf(o)}"><span class="rt">${o.r}</span><b>${o.name}</b><small>${o.desc}<br>チーム力: <b style="color:#ffe9a8">${o.power}</b>（${teamPowerLabel(o.power)}）</small></button>`});
+openModal(html);
+$("modalCard").querySelectorAll(".choiceBtn").forEach(b=>b.onclick=()=>{
+const o=st.opts[parseInt(b.dataset.i)];
+const oldPower=S.teamPower||40, oldBand=teamRole(S).band;
+S.mult=o.mult;S.team=o.team;S.path=o.path;S.teamPower=o.power;
+S.mates=genMates(stageKey==="elem"?1:2);S.lastCaptain="";S.captainName="";
+if(o.ability){const isP=!!POSITIONS[S.pos].pitcher;grantAbility(S,"blue",isP?ABILITIES.blueP:ABILITIES.blueF)}
+S.log.push(`<b>進路</b> ${o.name}を選んだ（チーム力${o.power}）`);
+const quitRisk=oldPower>=72&&oldBand<=1?0.3:oldPower>=85&&oldBand===2?0.15:0;
+if(Math.random()<quitRisk){closeModal();render();save();showResult("quit");return}
+closeModal();render();save();
+});
+}
+function showFinalChoice(){
+const ev=weightedEval(S)+POSITIONS[S.pos].draft;
+const [pR,pSR,pSSR]=choiceOdds(weightedEval(S));
+const canSR=weightedEval(S)>=78, canSSR=ev>=85;
+const opts=[
+{r:"N",always:true,name:"大学野球へ進む",desc:"4年間で力を付ける道。プロへの再挑戦もある。",ending:"college"},
+{r:"N",always:true,name:"社会人野球へ進む",desc:"働きながら野球を続ける堅実な道。",ending:"company"},
+{r:"R",ok:Math.random()*100<pR,name:"独立リーグからの誘い",desc:"給料は安いが、プロへの近道になることも。",ending:"indy",lock:"今回は声がかからなかった"},
+{r:"SR",ok:canSR&&Math.random()*100<pSR+15,name:"ドラフト下位・育成指名",desc:"プロの世界の入口に立った。ここからが本当の勝負。",ending:"pro_low",lock:"総合78以上で指名のチャンス"},
+{r:"SSR",ok:canSSR&&Math.random()*100<pSSR+10,name:"ドラフト上位指名",desc:"文句なしのプロ入り。1年目から期待される存在。",ending:"pro_top",lock:"総合85以上で上位指名のチャンス"},
+{r:"N",always:true,name:"野球を引退して一般就職",desc:"144ヶ月の野球人生に区切りをつける。",ending:"retire"},
+];
+let html=`<h2>高校3年・最後の進路</h2><p class="sub">144ヶ月が終わった。最後の選択だけは、自分の手で。</p>`;
+opts.forEach((o,i)=>{const locked=!o.always&&!o.ok;html+=`<button class="choiceBtn ${o.r}${locked?" locked":""}" data-e="${o.ending}" ${locked?"disabled":""}><span class="rt">${o.r}</span><b>${o.name}</b><small>${o.desc}</small>${locked?`<small class="lockNote">🔒 ${o.lock||"条件を満たしていない"}</small>`:""}</button>`});
+openModal(html);
+$("modalCard").querySelectorAll(".choiceBtn").forEach(b=>b.onclick=()=>{showResult(b.dataset.e)});
+}
+function endingInfo(ending){
+const ev=weightedEval(S);
+switch(ending){
+case "pro_top": return {title:"ドラフト上位指名 ― プロの世界へ",text:"144ヶ月の先に、プロの扉が開いた。選ばれた者だけが立てる場所に、たどり着いた。"};
+case "pro_low": return {title:"育成・下位指名 ― 入口に立った",text:"支配下登録はこれから勝ち取るもの。でも、プロの世界の入口には立った。"};
+case "quit": return {title:"挫折 ― 野球をやめた",text:"強豪チームで出場機会に恵まれず、心が折れてしまった。進学と同時にグラブを置いた。でも、人生は野球だけじゃない。"};
+case "indy": return {title:"独立リーグから、もう一度",text:"回り道でも、夢は終わっていない。ここから這い上がる選手もいる。"};
+case "college": {
+if(ev>=80&&Math.random()<0.35) return {title:"大学経由で、プロの世界へ",text:"大学4年間で力を付け、ついにドラフト指名。遠回りが、正解だった。"};
+return {title:"大学野球で燃え尽きた",text:"プロには届かなかった。でも、野球は大学まで続いた。それだけでも、やり切ったと言える人生。"}}
+case "company": {
+if(ev>=78&&Math.random()<0.22) return {title:"社会人経由で、プロの世界へ",text:"働きながら続けた野球が、最後に実を結んだ。諦めなかった者の勝ち。"};
+return {title:"社会人野球の主力として",text:"都市対抗を目指す日々が始まる。野球のある人生は、まだ続く。"}}
+default: return {title:"144ヶ月の野球人生、完走",text:"プロには届かなかった。それでも、小1から高3まで野球をやり切った人生だった。"};
+}
+}
+const DEX_KEY="yakyuDexV1";
+const ENDING_NAMES={pro_top:"ドラフト上位指名",pro_low:"ドラフト下位・育成指名",indy:"独立リーグ",college:"大学野球",company:"社会人野球",retire:"引退・一般就職",quit:"挫折 ― 野球をやめた"};
+function loadDex(){try{return JSON.parse(localStorage.getItem(DEX_KEY))||{}}catch(e){return{}}}
+function runTitle(){
+if(S.awakened)return "覚醒者";
+const ev=weightedEval(S);
+if(ev>=92)return "世代最強";
+const P=POSITIONS[S.pos];let bi=0;S.stats.forEach((v,i)=>{if(v>S.stats[bi])bi=i});
+if(S.stats[bi]>=95)return P.stats[bi]+"の鬼";
+if(S.abilities.length>=6)return "特殊能力コレクター";
+if(S.tourneyLog.filter(t=>t.qualified).length>=4)return "大会の申し子";
+return null;
+}
+function recordDex(ending,titleText){
+const d=loadDex();d.endings=d.endings||{};d.abilities=d.abilities||{};d.titles=d.titles||{};
+const prevRun=d.lastRun||null;
+const newEntries=[];
+if(!d.endings[ending])newEntries.push("エンディング『"+(ENDING_NAMES[ending]||ending)+"』");
+S.abilities.forEach(a=>{if(!d.abilities[a.name])newEntries.push("特殊能力『"+a.name+"』")});
+const title=runTitle();
+if(title&&!d.titles[title])newEntries.push("称号『"+title+"』");
+d.endings[ending]=(d.endings[ending]||0)+1;
+S.abilities.forEach(a=>{d.abilities[a.name]=(d.abilities[a.name]||0)+1});
+if(title)d.titles[title]=(d.titles[title]||0)+1;
+const ev=Math.floor(weightedEval(S));
+d.best=Math.max(d.best||0,ev);d.lives=(d.lives||0)+1;
+if(ending==="pro_low"||ending==="pro_top")d.pro=(d.pro||0)+1;
+if(S.awakened)d.awakens=(d.awakens||0)+1;
+d.lastRun={ev,title:titleText};
+try{localStorage.setItem(DEX_KEY,JSON.stringify(d))}catch(e){}
+return {newEntries,prevRun,title};
+}
+function showDex(){
+const d=loadDex();
+const allAb=[...new Set(Object.values(ABILITIES).flat())];
+const endHtml=Object.entries(ENDING_NAMES).map(([k,n])=>{const c=d.endings&&d.endings[k];return `<div>${c?"✅":"🔒"} ${c?n:"？？？"}${c?"（"+c+"回）":""}</div>`}).join("");
+const abHtml=allAb.map(n=>{const c=d.abilities&&d.abilities[n];return `<span class="chip blue" style="${c?"":"opacity:.4"}">${c?n:"？？？"}</span>`}).join("");
+const titleHtml=d.titles&&Object.keys(d.titles).length?Object.entries(d.titles).map(([t,c])=>`<div>「${t}」（${c}回）</div>`).join(""):"<div>まだない ― 覚醒や世代最強クラスで手に入る</div>";
+openModal(`<h2>📖 人生図鑑</h2>
+<p class="sub">人生 ${d.lives||0}回 ／ 最高総合 ${d.best||0} ／ プロ到達 ${d.pro||0}回 ／ 覚醒 ${d.awakens||0}回</p>
+<div class="k" style="margin-top:10px">エンディング（${Object.keys(d.endings||{}).length}/${Object.keys(ENDING_NAMES).length}）</div>
+<div class="sumList">${endHtml}</div>
+<div class="k" style="margin-top:12px">特殊能力（${Object.keys(d.abilities||{}).length}/${allAb.length}）</div>
+<div class="chips">${abHtml}</div>
+<div class="k" style="margin-top:12px">称号</div>
+<div class="sumList">${titleHtml}</div>
+<button class="btn-main" onclick="closeModal()">閉じる</button>`);
+}
+function showResult(ending){
+const ev=weightedEval(S), info=endingInfo(ending);
+const rec=recordDex(ending,info.title);
+const gtypeName={early:"早熟",normal:"普通",late:"晩成"}[S.gtype];
+const P=POSITIONS[S.pos];
+const statsLine=S.stats.map((v,i)=>`${P.stats[i]} ${P.pitcher&&i===0?speedKmh(S,v)+"km/h":Math.floor(v)}(${rankLetter(v)})`).join(" ／ ");
+const shareText=`${S.name}（${S.pos}）\n総合${Math.floor(ev)}\n${info.title}\n特能: ${S.abilities.length?S.abilities.map(a=>a.name).join("、"):"なし"}\n#野球人生ガチャ\nhttps://dlsiter7-pixel.github.io/tools/yakyu-12months/`;
+if(rec.title)shareText+="\n称号: 「"+rec.title+"」";
+let html=`<div class="resultCard">
+<div class="resultHero"><img id="resultImg" alt="球場"><div class="resultHeroTitle">${info.title}</div></div>
+<div class="who">${S.name}（${S.pos}）<br>${info.text}</div>
+<div style="margin-top:14px"><span class="bigRank">${Math.floor(ev)}<small> 総合（${S.pos}評価）</small></span></div>
+<div class="sumList" style="margin-top:10px">
+総合 <b>${Math.floor(ev)}</b>（${statsLine}）<br>
+素質: 設定${S.common>=1.5?"1":S.common>=1.2?"2":S.common>=0.9?"3":S.common>=0.65?"4":"5"} ／ 成長タイプ: ${gtypeName}<br>
+チームでの立ち位置: <b>${teamRole(S).role}</b><br>大会で特能ガチャ: ${S.specialPulls}回 ／ 怪我: ${S.injuries}回<br>
+特殊能力: ${S.abilities.length?S.abilities.map(a=>a.name).join("、"):"なし"}${rec.title?`<br>称号: <b style="color:#ffe9a8">「${rec.title}」</b>`:""}${S.awakened?`<br>⚡ 人生で一度の<b>覚醒</b>があった`:""}
+</div></div>
+${rec.prevRun?`<p class="sub" style="text-align:center">前回の人生: 総合${rec.prevRun.ev}（${rec.prevRun.title}）</p>`:""}${rec.newEntries.length?`<p class="sub" style="text-align:center;color:#ffe9a8">🆕 図鑑に登録: ${rec.newEntries.slice(0,3).join(" ／ ")}</p>`:""}
+<div class="btn-row">
+<a class="primary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}">Xでシェア</a>
+<button type="button" id="dlCard">結果カードを保存</button>
+</div>
+<button class="btn-main" type="button" id="againBtn">もう1つの人生を生きる</button>`;
+openModal(html);
+$("resultImg").src=$("spImg").src;
+localStorage.setItem("yakyuGachaLife",String((S.life||1)+1));
+localStorage.removeItem("yakyuGachaSaveV1");
+$("againBtn").onclick=()=>location.reload();
+$("dlCard").onclick=()=>downloadCard(info,ev,statsLine);
+}
+function downloadCard(info,ev,statsLine){
+const c=document.createElement("canvas");c.width=1200;c.height=630;const x=c.getContext("2d");
+const g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,"#1a2456");g.addColorStop(0.55,"#0a1030");g.addColorStop(1,"#131a42");
+x.fillStyle=g;x.fillRect(0,0,1200,630);
+x.strokeStyle="rgba(255,201,60,.8)";x.lineWidth=6;x.strokeRect(18,18,1164,594);
+x.fillStyle="#ffc93c";x.font="900 44px 'Noto Sans JP',sans-serif";x.fillText("野球人生ガチャ",56,92);
+x.fillStyle="#fff";x.font="800 40px 'Noto Sans JP',sans-serif";
+x.fillText(info.title.slice(0,24),56,170);
+x.font="700 30px 'Noto Sans JP',sans-serif";x.fillStyle="#c9d6f8";
+x.fillText(`${S.name}（${S.pos}）`,56,228);
+x.fillStyle="#ffe9a8";x.font="700 92px Rajdhani,sans-serif";
+x.fillText("総合 "+Math.floor(ev),56,350);
+x.font="700 28px 'Noto Sans JP',sans-serif";x.fillStyle="#c9d6f8";
+x.fillText(S.pos+"評価 ／ 144ヶ月の野球人生",56,404);
+x.font="700 24px 'Noto Sans JP',sans-serif";
+wrapText(x,statsLine,56,462,1080,34);
+x.fillText("特殊能力: "+(S.abilities.length?S.abilities.map(a=>a.name).join("、"):"なし"),56,560);
+const a=document.createElement("a");a.download="yakyu-gacha-result.png";a.href=c.toDataURL("image/png");a.click();
+}
+function wrapText(x,text,px,py,maxW,lh){
+const chars=[...text];let line="",yy=py;
+for(const ch of chars){if(x.measureText(line+ch).width>maxW){x.fillText(line,px,yy);line=ch;yy+=lh}else line+=ch}
+x.fillText(line,px,yy);
+}
+function openModal(html){$("modalCard").onclick=null;$("modalCard").innerHTML=html;$("modalOverlay").classList.remove("hidden")}
+function closeModal(){$("modalOverlay").classList.add("hidden")}
+</script>
+</body>
+</html>
