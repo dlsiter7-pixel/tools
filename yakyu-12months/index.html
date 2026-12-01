@@ -1258,7 +1258,7 @@ const rec=recordDex(ending,info.title);
 const gtypeName={early:"早熟",normal:"普通",late:"晩成"}[S.gtype];
 const P=POSITIONS[S.pos];
 const statsLine=S.stats.map((v,i)=>`${P.stats[i]} ${P.pitcher&&i===0?speedKmh(S,v)+"km/h":Math.floor(v)}(${rankLetter(v)})`).join(" ／ ");
-const shareText=`${S.name}（${S.pos}）\n総合${Math.floor(ev)}\n${info.title}\n特能: ${S.abilities.length?S.abilities.map(a=>a.name).join("、"):"なし"}\n#野球人生ガチャ\nhttps://dlsiter7-pixel.github.io/tools/yakyu-12months/`;
+let shareText=`${S.name}（${S.pos}）\n総合${Math.floor(ev)}\n${info.title}\n特能: ${S.abilities.length?S.abilities.map(a=>a.name).join("、"):"なし"}\n#野球人生ガチャ\nhttps://dlsiter7-pixel.github.io/tools/yakyu-12months/`;
 if(rec.title)shareText+="\n称号: 「"+rec.title+"」";
 let html=`<div class="resultCard">
 <div class="resultHero"><img id="resultImg" alt="球場"><div class="resultHeroTitle">${info.title}</div></div>
