@@ -127,7 +127,7 @@
   <div class="searchbox"><input id="q" type="text" placeholder="例：倉吉市 / 鳥取市 / 米子市" autocomplete="off"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid">
-<article class="card" data-search="倉吉税務署 倉吉市 東伯郡 倉吉市上井（あげい）587番1号">
+<article class="card" data-search="倉吉税務署 倉吉市 東伯郡 倉吉市上井（あげい）587番1号 三朝町 北栄町 湯梨浜町 琴浦町">
   <h3>倉吉税務署</h3>
   <div class="row"><span>管轄</span><p>倉吉市 東伯郡</p></div>
   <div class="row"><span>住所</span><p>〒682-8522 倉吉市上井（あげい）587番1号</p></div>
@@ -135,7 +135,7 @@
   <div class="row"><span>郵送先</span><p>〒700－8689 岡山市北区天神町３番23号 広島国税局岡山東業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E5%80%89%E5%90%89%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E5%80%89%E5%90%89%E5%B8%82%E4%B8%8A%E4%BA%95%EF%BC%88%E3%81%82%E3%81%92%E3%81%84%EF%BC%89587%E7%95%AA1%E5%8F%B7" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/hiroshima/location/tottori/kurayoshi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="鳥取税務署 鳥取市 岩美郡 八頭（やず）郡 鳥取市富安2丁目89番地4 鳥取第１地方合同庁舎">
+<article class="card" data-search="鳥取税務署 鳥取市 岩美郡 八頭（やず）郡 鳥取市富安2丁目89番地4 鳥取第１地方合同庁舎 八頭町 岩美町 智頭町 若桜町">
   <h3>鳥取税務署</h3>
   <div class="row"><span>管轄</span><p>鳥取市 岩美郡 八頭（やず）郡</p></div>
   <div class="row"><span>住所</span><p>〒680-8541 鳥取市富安2丁目89番地4 鳥取第１地方合同庁舎</p></div>
@@ -143,7 +143,7 @@
   <div class="row"><span>郵送先</span><p>〒700－8689 岡山市北区天神町３番23号 広島国税局岡山東業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E5%8F%96%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E9%B3%A5%E5%8F%96%E5%B8%82%E5%AF%8C%E5%AE%892%E4%B8%81%E7%9B%AE89%E7%95%AA%E5%9C%B04%20%E9%B3%A5%E5%8F%96%E7%AC%AC%EF%BC%91%E5%9C%B0%E6%96%B9%E5%90%88%E5%90%8C%E5%BA%81%E8%88%8E" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/hiroshima/location/tottori/tottori/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="米子税務署 米子市 境港市 西伯郡 日野郡 米子市東町124番16号 米子地方合同庁舎">
+<article class="card" data-search="米子税務署 米子市 境港市 西伯郡 日野郡 米子市東町124番16号 米子地方合同庁舎 伯耆町 南部町 大山町 日南町 日吉津村 日野町 江府町">
   <h3>米子税務署</h3>
   <div class="row"><span>管轄</span><p>米子市 境港市 西伯郡 日野郡</p></div>
   <div class="row"><span>住所</span><p>〒683-8691 米子市東町124番16号 米子地方合同庁舎</p></div>
@@ -238,7 +238,7 @@
   function update(){
     var v = q.value.trim().toLowerCase(), n = 0;
     cards.forEach(function(c){ var hit = !v || c.getAttribute('data-search').indexOf(v) >= 0; c.style.display = hit ? '' : 'none'; if (hit) n++; });
-    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件') : '鳥取県の税務署 全3件';
+    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件' + (n === 0 ? '。見つかりませんでした。町や村は「郡」の名前で載っていることがあります。郡の名前でも探してみてください' : '')) : '鳥取県の税務署 全3件';
   }
   q.addEventListener('input', update); update();
 </script>

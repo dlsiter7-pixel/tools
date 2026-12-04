@@ -151,7 +151,7 @@
   <div class="row"><span>郵送先</span><p>〒816-8616 春日市春日公園６丁目１番地６ 福岡国税局春日庁舎 福岡国税局業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E5%8E%B3%E5%8E%9F%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E5%AF%BE%E9%A6%AC%E5%B8%82%E5%8E%B3%E5%8E%9F%E7%94%BA%E6%A1%9F%E5%8E%9F%EF%BC%88%E3%81%95%E3%81%98%E3%81%8D%E3%81%B0%E3%82%89%EF%BC%8938" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/fukuoka/location/nagasaki/izuhara/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="佐世保税務署 佐世保市 東彼杵郡 北松浦郡のうち小値賀町 ※ 管轄区域の変更のお知らせ 佐世保市木場田町2番19号 佐世保合同庁舎">
+<article class="card" data-search="佐世保税務署 佐世保市 東彼杵郡 北松浦郡のうち小値賀町 ※ 管轄区域の変更のお知らせ 佐世保市木場田町2番19号 佐世保合同庁舎 川棚町 東彼杵町 波佐見町">
   <h3>佐世保税務署</h3>
   <div class="row"><span>管轄</span><p>佐世保市 東彼杵郡 北松浦郡のうち小値賀町 ※ 管轄区域の変更のお知らせ</p></div>
   <div class="row"><span>住所</span><p>〒857-8611 佐世保市木場田町2番19号 佐世保合同庁舎</p></div>
@@ -167,7 +167,7 @@
   <div class="row"><span>郵送先</span><p>〒816-8616 春日市春日公園６丁目１番地６ 福岡国税局春日庁舎 福岡国税局業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E5%8E%9F%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E5%B3%B6%E5%8E%9F%E5%B8%82%E5%BC%81%E5%A4%A9%E7%94%BA1%E4%B8%81%E7%9B%AE7403" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/fukuoka/location/nagasaki/shimabara/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="長崎税務署 長崎市 西海市 西彼杵（そのぎ）郡 長崎市松が枝町6番26号">
+<article class="card" data-search="長崎税務署 長崎市 西海市 西彼杵（そのぎ）郡 長崎市松が枝町6番26号 時津町 長与町">
   <h3>長崎税務署</h3>
   <div class="row"><span>管轄</span><p>長崎市 西海市 西彼杵（そのぎ）郡</p></div>
   <div class="row"><span>住所</span><p>〒850-8678 長崎市松が枝町6番26号</p></div>
@@ -183,7 +183,7 @@
   <div class="row"><span>郵送先</span><p>〒816-8616 春日市春日公園６丁目１番地６ 福岡国税局春日庁舎 福岡国税局業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E5%B9%B3%E6%88%B8%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E5%B9%B3%E6%88%B8%E5%B8%82%E5%B2%A9%E3%81%AE%E4%B8%8A%E7%94%BA1509" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/fukuoka/location/nagasaki/hirado/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="福江税務署 五島市 南松浦郡 五島市三尾野2丁目4番12号">
+<article class="card" data-search="福江税務署 五島市 南松浦郡 五島市三尾野2丁目4番12号 新上五島町">
   <h3>福江税務署</h3>
   <div class="row"><span>管轄</span><p>五島市 南松浦郡</p></div>
   <div class="row"><span>住所</span><p>〒853-0064 五島市三尾野2丁目4番12号</p></div>
@@ -278,7 +278,7 @@
   function update(){
     var v = q.value.trim().toLowerCase(), n = 0;
     cards.forEach(function(c){ var hit = !v || c.getAttribute('data-search').indexOf(v) >= 0; c.style.display = hit ? '' : 'none'; if (hit) n++; });
-    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件') : '長崎県の税務署 全8件';
+    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件' + (n === 0 ? '。見つかりませんでした。町や村は「郡」の名前で載っていることがあります。郡の名前でも探してみてください' : '')) : '長崎県の税務署 全8件';
   }
   q.addEventListener('input', update); update();
 </script>

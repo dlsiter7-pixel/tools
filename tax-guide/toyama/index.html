@@ -143,7 +143,7 @@
   <div class="row"><span>郵送先</span><p>〒920-8526 金沢市戸水２丁目30番地（金沢国税局戸水分庁舎） 金沢国税局業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%B2%A1%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E9%AB%98%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%8A%B4%E6%9C%AC%E7%94%BA%EF%BC%88%E3%81%B0%E3%81%8F%E3%82%8D%E3%81%86%E3%81%BB%E3%82%93%E3%81%BE%E3%81%A1%EF%BC%895%E7%95%AA30%E5%8F%B7" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/kanazawa/location/toyama/takaoka/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="魚津税務署 魚津市 滑川（なめりかわ）市 黒部市 中新川（なかにいかわ）郡 下新川（しもにいかわ）郡 魚津市新金屋1丁目12番31号 魚津合同庁舎">
+<article class="card" data-search="魚津税務署 魚津市 滑川（なめりかわ）市 黒部市 中新川（なかにいかわ）郡 下新川（しもにいかわ）郡 魚津市新金屋1丁目12番31号 魚津合同庁舎 上市町 入善町 朝日町 立山町 舟橋村">
   <h3>魚津税務署</h3>
   <div class="row"><span>管轄</span><p>魚津市 滑川（なめりかわ）市 黒部市 中新川（なかにいかわ）郡 下新川（しもにいかわ）郡</p></div>
   <div class="row"><span>住所</span><p>〒937-8601 魚津市新金屋1丁目12番31号 魚津合同庁舎</p></div>
@@ -246,7 +246,7 @@
   function update(){
     var v = q.value.trim().toLowerCase(), n = 0;
     cards.forEach(function(c){ var hit = !v || c.getAttribute('data-search').indexOf(v) >= 0; c.style.display = hit ? '' : 'none'; if (hit) n++; });
-    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件') : '富山県の税務署 全4件';
+    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件' + (n === 0 ? '。見つかりませんでした。町や村は「郡」の名前で載っていることがあります。郡の名前でも探してみてください' : '')) : '富山県の税務署 全4件';
   }
   q.addEventListener('input', update); update();
 </script>

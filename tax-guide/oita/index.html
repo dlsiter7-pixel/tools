@@ -175,7 +175,7 @@
   <div class="row"><span>郵送先</span><p>〒862-8721 熊本市東区東本町16番28号 熊本国税局業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%B4%A5%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E4%B8%AD%E6%B4%A5%E5%B8%82%E5%A4%A7%E5%AD%97%E4%B8%AD%E6%AE%BF550%E7%95%AA%E5%9C%B020%20%E4%B8%AD%E6%B4%A5%E5%90%88%E5%90%8C%E5%BA%81%E8%88%8E" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/kumamoto/location/oita/nakatsu/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="日田税務署 日田市 玖珠郡 日田市田島2丁目7番1号">
+<article class="card" data-search="日田税務署 日田市 玖珠郡 日田市田島2丁目7番1号 九重町 玖珠町">
   <h3>日田税務署</h3>
   <div class="row"><span>管轄</span><p>日田市 玖珠郡</p></div>
   <div class="row"><span>住所</span><p>〒877-8691 日田市田島2丁目7番1号</p></div>
@@ -183,7 +183,7 @@
   <div class="row"><span>郵送先</span><p>〒862-8721 熊本市東区東本町16番28号 熊本国税局業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E7%94%B0%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E6%97%A5%E7%94%B0%E5%B8%82%E7%94%B0%E5%B3%B62%E4%B8%81%E7%9B%AE7%E7%95%AA1%E5%8F%B7" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/kumamoto/location/oita/hita/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="別府税務署 別府市 杵築（きつき）市 国東市 東国東郡 速見郡 別府市光町22番25号">
+<article class="card" data-search="別府税務署 別府市 杵築（きつき）市 国東市 東国東郡 速見郡 別府市光町22番25号 姫島村 日出町">
   <h3>別府税務署</h3>
   <div class="row"><span>管轄</span><p>別府市 杵築（きつき）市 国東市 東国東郡 速見郡</p></div>
   <div class="row"><span>住所</span><p>〒874-8686 別府市光町22番25号</p></div>
@@ -286,7 +286,7 @@
   function update(){
     var v = q.value.trim().toLowerCase(), n = 0;
     cards.forEach(function(c){ var hit = !v || c.getAttribute('data-search').indexOf(v) >= 0; c.style.display = hit ? '' : 'none'; if (hit) n++; });
-    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件') : '大分県の税務署 全9件';
+    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件' + (n === 0 ? '。見つかりませんでした。町や村は「郡」の名前で載っていることがあります。郡の名前でも探してみてください' : '')) : '大分県の税務署 全9件';
   }
   q.addEventListener('input', update); update();
 </script>

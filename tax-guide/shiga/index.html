@@ -135,7 +135,7 @@
   <div class="row"><span>郵送先</span><p>〒520-8509 大津市京町３丁目１番１号 大津びわ湖合同庁舎 大阪国税局大津業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E4%BB%8A%E6%B4%A5%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E9%AB%98%E5%B3%B6%E5%B8%82%E4%BB%8A%E6%B4%A5%E7%94%BA%E4%BD%8F%E5%90%891%E4%B8%81%E7%9B%AE5-10" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/osaka/location/shiga/imazu/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="近江八幡税務署 近江八幡市 東近江市 蒲生郡 近江八幡市桜宮町243-2">
+<article class="card" data-search="近江八幡税務署 近江八幡市 東近江市 蒲生郡 近江八幡市桜宮町243-2 日野町 竜王町">
   <h3>近江八幡税務署</h3>
   <div class="row"><span>管轄</span><p>近江八幡市 東近江市 蒲生郡</p></div>
   <div class="row"><span>住所</span><p>〒523-8502 近江八幡市桜宮町243-2</p></div>
@@ -167,7 +167,7 @@
   <div class="row"><span>郵送先</span><p>〒520-8509 大津市京町３丁目１番１号 大津びわ湖合同庁舎 大阪国税局大津業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E6%B5%9C%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E9%95%B7%E6%B5%9C%E5%B8%82%E9%AB%98%E7%94%B0%E7%94%BA9%E7%95%AA3%E5%8F%B7" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/osaka/location/shiga/nagahama/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="彦根税務署 彦根市 愛知郡 犬上郡 彦根市立花町5番20号">
+<article class="card" data-search="彦根税務署 彦根市 愛知郡 犬上郡 彦根市立花町5番20号 多賀町 愛荘町 甲良町 豊郷町">
   <h3>彦根税務署</h3>
   <div class="row"><span>管轄</span><p>彦根市 愛知郡 犬上郡</p></div>
   <div class="row"><span>住所</span><p>〒522-0062 彦根市立花町5番20号</p></div>
@@ -270,7 +270,7 @@
   function update(){
     var v = q.value.trim().toLowerCase(), n = 0;
     cards.forEach(function(c){ var hit = !v || c.getAttribute('data-search').indexOf(v) >= 0; c.style.display = hit ? '' : 'none'; if (hit) n++; });
-    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件') : '滋賀県の税務署 全7件';
+    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件' + (n === 0 ? '。見つかりませんでした。町や村は「郡」の名前で載っていることがあります。郡の名前でも探してみてください' : '')) : '滋賀県の税務署 全7件';
   }
   q.addEventListener('input', update); update();
 </script>

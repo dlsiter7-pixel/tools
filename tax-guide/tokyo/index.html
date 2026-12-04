@@ -199,7 +199,7 @@
   <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
   <a class="official" href="https://www.google.com/maps/search/?api=1&query=%E7%8E%8B%E5%AD%90%E7%A8%8E%E5%8B%99%E7%BD%B2%20%E5%8C%97%E5%8C%BA%E7%8E%8B%E5%AD%903%E4%B8%81%E7%9B%AE22%E7%95%AA15%E5%8F%B7" target="_blank" rel="noopener">地図で見る（Googleマップ）→</a> <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/oji/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
 </article>
-<article class="card" data-search="青梅税務署 青梅市 福生市 羽村市 あきる野市 西多摩郡 青梅市東青梅4丁目13番4号">
+<article class="card" data-search="青梅税務署 青梅市 福生市 羽村市 あきる野市 西多摩郡 青梅市東青梅4丁目13番4号 奥多摩町 日の出町 檜原村 瑞穂町">
   <h3>青梅税務署</h3>
   <div class="row"><span>管轄</span><p>青梅市 福生市 羽村市 あきる野市 西多摩郡</p></div>
   <div class="row"><span>住所</span><p>〒198-8530 青梅市東青梅4丁目13番4号</p></div>
@@ -598,7 +598,7 @@
   function update(){
     var v = q.value.trim().toLowerCase(), n = 0;
     cards.forEach(function(c){ var hit = !v || c.getAttribute('data-search').indexOf(v) >= 0; c.style.display = hit ? '' : 'none'; if (hit) n++; });
-    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件') : '東京都の税務署 全48件';
+    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件' + (n === 0 ? '。見つかりませんでした。町や村は「郡」の名前で載っていることがあります。郡の名前でも探してみてください' : '')) : '東京都の税務署 全48件';
   }
   q.addEventListener('input', update); update();
 </script>
