@@ -47,14 +47,11 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{--color-primary:#0F172A;--color-on-primary:#FFFFFF;--color-secondary:#1E3A8A;--color-on-secondary:#FFFFFF;--color-accent:#A16207;--color-on-accent:#FFFFFF;--color-background:#F8FAFC;--color-foreground:#020617;--color-card:#FFFFFF;--color-card-foreground:#020617;--color-muted:#E8ECF1;--color-muted-foreground:#475569;--color-border:#E2E8F0;--color-destructive:#DC2626;--color-ring:#0F172A;--ink:#020617;--sub:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#fff;--accent:#1E3A8A;--accent2:#E8ECF1;--warn:#FFFBEB;--warnline:#E7C46A}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Source Sans 3","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
-  h1,h2,h3{font-family:"Lexend","Noto Sans JP",sans-serif}
+  body{font-family:"Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+  h1,h2,h3{font-family:"Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif}
   a{transition:background-color .2s ease,color .2s ease}
   :focus-visible{outline:3px solid var(--color-secondary);outline-offset:2px}
   .wrap{max-width:880px;margin:0 auto;padding:24px 16px 72px}
@@ -89,7 +86,7 @@
   .steps{list-style:none;counter-reset:st}
   .steps li{position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed var(--line)}
   .steps li:last-child{border-bottom:none}
-  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--color-primary);color:#fff;text-align:center;line-height:30px;font-weight:bold;font-family:"Lexend","Noto Sans JP",sans-serif}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--color-primary);color:#fff;text-align:center;line-height:30px;font-weight:bold;font-family:"Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif}
   .steps b{display:block}
   .check{list-style:none}
   .check li{border-bottom:1px dashed var(--line)}
@@ -109,6 +106,11 @@
   .pref-grid{display:flex;flex-wrap:wrap;gap:8px}
   .pref-grid a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--color-secondary);font-weight:bold;text-decoration:none}
   .pref-grid a:hover{background:var(--accent2)}
+  @media(min-width:1024px){
+    .wrap{max-width:1080px}
+    .pref-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .pref-grid a{display:block;text-align:center}
+  }
   @media print{
     body{background:#fff}
     .searchbox,.cta,.hubnav,.affbox{display:none!important}
