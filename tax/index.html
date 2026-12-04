@@ -8,9 +8,6 @@
 <link rel="icon" href="data:," />
 <title>副業・初めての確定申告ナビ｜申告いる？いらない？をゲームみたいに楽しく診断</title>
 <meta name="description" content="確定申告が分からない・怖い人の最初の一歩を、ゲームみたいに楽しくする準備ツール。診断・経費クイズ・チェックリストクエスト・青色と白色の比較シミュレーションまで全部入り（無料・登録不要）。" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
 :root {
   --bg: #f8fafc;
@@ -74,7 +71,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Source Sans 3", "Noto Sans JP", sans-serif;
+  font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif;
   line-height: 1.8;
   min-height: 100vh;
 }
@@ -96,7 +93,7 @@ body::before {
   margin: 0 auto;
   padding: 28px 18px 56px;
 }
-h1, h2, h3, .rounded { font-family: "Lexend", "Noto Sans JP", sans-serif; }
+h1, h2, h3, .rounded { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; }
 
 /* ---------- ヒーロー ---------- */
 h1.title {
@@ -220,7 +217,7 @@ h1.title .accent2 { color: var(--coral); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 420px) { .field-row { grid-template-columns: 1fr; } }
 .big-num {
-  font-family: "Lexend", "Noto Sans JP", sans-serif;
+  font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif;
   font-size: clamp(2rem, 9.5vw, 2.9rem);
   font-weight: 800; line-height: 1.15; color: var(--blue-deep);
 }
@@ -234,7 +231,7 @@ h1.title .accent2 { color: var(--coral); }
 /* ---------- カウントダウン ---------- */
 .count-big { text-align: center; padding: 8px 0 2px; }
 .count-big .days {
-  font-family: "Lexend", "Noto Sans JP", sans-serif;
+  font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif;
   font-size: clamp(3.2rem, 15vw, 4.6rem);
   font-weight: 800; line-height: 1; color: var(--blue-deep);
 }
@@ -296,7 +293,7 @@ h1.title .accent2 { color: var(--coral); }
 .verdict { border-radius: 18px; padding: 22px 16px; text-align: center; margin-bottom: 16px; border: 2.5px solid; }
 .verdict .v-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; margin: 0 0 4px; opacity: .75; }
 .verdict .v-title {
-  font-family: "Lexend", "Noto Sans JP", sans-serif;
+  font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif;
   font-size: clamp(1.75rem, 8.4vw, 2.35rem);
   font-weight: 800; line-height: 1.35; margin: 0;
 }
@@ -338,7 +335,7 @@ h1.title .accent2 { color: var(--coral); }
   background: var(--card); border: 2px solid var(--gold); border-radius: 14px;
   padding: 6px 12px; line-height: 1.3;
 }
-.lv-badge .lv { font-family: "Lexend", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--gold); display: block; }
+.lv-badge .lv { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--gold); display: block; }
 .lv-badge .lv-name { font-size: .72rem; font-weight: 800; }
 .level-box .xp-wrap { flex: 1; }
 .level-box .xp-label { font-size: .8rem; font-weight: 800; margin-bottom: 4px; }
@@ -378,7 +375,7 @@ h1.title .accent2 { color: var(--coral); }
   background: var(--gold-soft); padding: 20px 16px;
 }
 .cert.show { display: block; animation: fadeIn .45s ease both; }
-.cert .cert-title { font-family: "Lexend", "Noto Sans JP", sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--gold); margin: 0 0 4px; }
+.cert .cert-title { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--gold); margin: 0 0 4px; }
 .cert p { margin: 4px 0; font-size: .92rem; }
 
 /* ---------- 経費表 ---------- */
@@ -410,7 +407,7 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
   padding: 22px 18px; text-align: center; overflow: hidden;
 }
 .quiz-card .qz-count { font-size: .8rem; font-weight: 800; color: var(--ink-soft); letter-spacing: .08em; }
-.quiz-card .qz-item { font-family: "Lexend", "Noto Sans JP", sans-serif; font-size: clamp(1.3rem, 6vw, 1.65rem); font-weight: 800; line-height: 1.45; margin: 8px 0 4px; }
+.quiz-card .qz-item { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-size: clamp(1.3rem, 6vw, 1.65rem); font-weight: 800; line-height: 1.45; margin: 8px 0 4px; }
 .quiz-card .qz-sub { font-size: .88rem; color: var(--ink-soft); margin: 0 0 6px; }
 .quiz-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 .quiz-btn {
@@ -438,7 +435,7 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
 .sim-col { border: 2px solid var(--line); border-radius: 16px; padding: 14px; text-align: center; background: var(--card); }
 .sim-col.blue { border-color: var(--blue); background: var(--bg-soft); }
 .sim-col .sc-name { font-weight: 900; font-size: .95rem; }
-.sim-col .sc-tax { font-family: "Lexend", "Noto Sans JP", sans-serif; font-weight: 800; font-size: clamp(1.35rem, 6.4vw, 1.8rem); line-height: 1.25; color: var(--ink); }
+.sim-col .sc-tax { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-weight: 800; font-size: clamp(1.35rem, 6.4vw, 1.8rem); line-height: 1.25; color: var(--ink); }
 .sim-col.blue .sc-tax { color: var(--blue-deep); }
 .sim-col .sc-sub { font-size: .76rem; color: var(--ink-soft); line-height: 1.55; }
 .sim-diff {
@@ -446,7 +443,7 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
   background: var(--green-soft);
   border: 2px solid var(--green); padding: 14px;
 }
-.sim-diff .sd-num { font-family: "Lexend", "Noto Sans JP", sans-serif; font-weight: 800; font-size: clamp(1.7rem, 8vw, 2.3rem); color: var(--green); line-height: 1.2; }
+.sim-diff .sd-num { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-weight: 800; font-size: clamp(1.7rem, 8vw, 2.3rem); color: var(--green); line-height: 1.2; }
 
 /* ---------- カレンダー ---------- */
 .timeline { list-style: none; margin: 6px 0 0; padding: 0 0 0 6px; }
@@ -462,7 +459,7 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
 }
 .timeline li.now { border-left-color: var(--coral); }
 .timeline li.now::before { border-color: var(--coral); background: var(--coral-soft); }
-.timeline .tl-month { font-family: "Lexend", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 1.05rem; }
+.timeline .tl-month { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-weight: 800; font-size: 1.05rem; }
 .timeline ul { margin: 2px 0 0; padding-left: 1.2em; font-size: .9rem; }
 .timeline ul li { border: 0; padding: 0; }
 .timeline ul li::before { display: none; }
@@ -517,7 +514,7 @@ details.word .w-body p { margin: 0; }
 }
 .soft-card:hover { border-color: var(--blue); }
 .soft-card:active { transform: scale(.99); }
-.soft-card .sf-name { font-family: "Lexend", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 1.12rem; color: var(--blue-deep); }
+.soft-card .sf-name { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-weight: 800; font-size: 1.12rem; color: var(--blue-deep); }
 .soft-card .sf-desc { font-size: .88rem; color: var(--ink-soft); margin-top: 2px; }
 .soft-card .sf-go { font-size: .82rem; font-weight: 800; color: var(--green); margin-top: 6px; display: block; }
 
@@ -526,7 +523,7 @@ details.word .w-body p { margin: 0; }
   margin-top: 16px; border: 2px solid var(--amber); border-radius: 16px;
   background: var(--amber-soft); padding: 18px;
 }
-.cta-box .cta-head { font-family: "Lexend", "Noto Sans JP", sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--ink); }
+.cta-box .cta-head { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--ink); }
 .cta-box .cta-lead { font-size: .9rem; color: var(--ink); margin: 6px 0 0; }
 .cta-box .cta-btns { display: grid; gap: 10px; margin-top: 14px; }
 .cta-btn {
@@ -1669,17 +1666,17 @@ document.getElementById("saveCheckImg").addEventListener("click", function () {
   ctx.fillStyle = "#0b5fa5"; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = "#ffffff"; ctx.fillRect(36, 36, W - 72, H - 72);
   ctx.fillStyle = "#17324a";
-  ctx.font = "800 52px 'Lexend','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.font = "800 52px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillText("確定申告 必要書類", 80, 140);
   ctx.fillText("チェックリスト", 80, 210);
   var done = items.filter(function (it) { return state.checks[it.id]; }).length;
   var lv = levelFor(done, items.length);
-  ctx.font = "700 34px 'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.font = "700 34px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillStyle = "#0b5fa5";
   ctx.fillText("進み具合 " + done + " / " + items.length + "（Lv." + lv.lv + " " + lv.name + "）", 80, 285);
   ctx.strokeStyle = "#cfe2ef"; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(80, 320); ctx.lineTo(W - 80, 320); ctx.stroke();
-  ctx.font = "500 33px 'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.font = "500 33px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
   var y = 395;
   items.forEach(function (it) {
     if (y > H - 170) return;
@@ -1688,9 +1685,9 @@ document.getElementById("saveCheckImg").addEventListener("click", function () {
     ctx.strokeRect(84, y - 32, 40, 40);
     if (checked) {
       ctx.fillStyle = "#1d9e6c";
-      ctx.font = "900 40px sans-serif";
+      ctx.font = "900 40px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
       ctx.fillText("✓", 90, y + 6);
-      ctx.font = "500 33px 'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif";
+      ctx.font = "500 33px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
     }
     ctx.fillStyle = checked ? "#5b7186" : "#17324a";
     var title = it.title;
@@ -1701,7 +1698,7 @@ document.getElementById("saveCheckImg").addEventListener("click", function () {
     y += 74;
   });
   ctx.fillStyle = "#5b7186";
-  ctx.font = "500 26px 'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.font = "500 26px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillText("副業・初めての確定申告ナビ（無料ツール）", 80, H - 105);
   ctx.fillText("※一般的な目安です。最終判断は税務署・税理士へ", 80, H - 65);
   shareCanvasImage(canvas, "kakutei-checklist.png");
@@ -1719,16 +1716,16 @@ document.getElementById("saveCertImg").addEventListener("click", function () {
   ctx.lineWidth = 2; ctx.strokeRect(44, 44, W - 88, H - 88);
   ctx.textAlign = "center";
   ctx.fillStyle = "#c99612";
-  ctx.font = "800 74px 'Lexend','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.font = "800 74px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillText("達 成 証", W / 2, 170);
   ctx.fillStyle = "#17324a";
-  ctx.font = "700 38px 'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.font = "700 38px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillText("確定申告 必要書類クエスト", W / 2, 290);
   ctx.fillText("全 " + items.length + " 項目クリア！", W / 2, 350);
-  ctx.font = "800 44px 'Lexend','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.font = "800 44px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillStyle = "#0b5fa5";
   ctx.fillText("称号：Lv." + lv.lv + " " + lv.name, W / 2, 450);
-  ctx.font = "500 30px 'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif";
+  ctx.font = "500 30px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillStyle = "#5b7186";
   var today = new Date();
   var ds = today.getFullYear() + "年" + (today.getMonth() + 1) + "月" + today.getDate() + "日";
@@ -1738,7 +1735,7 @@ document.getElementById("saveCertImg").addEventListener("click", function () {
   ctx.strokeStyle = "#d64545"; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.arc(W - 190, H - 170, 62, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = "#d64545";
-  ctx.font = "800 40px 'Lexend',sans-serif";
+  ctx.font = "800 40px 'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif";
   ctx.fillText("達成", W - 190, H - 155);
   ctx.textAlign = "left";
   shareCanvasImage(canvas, "kakutei-certificate.png");
