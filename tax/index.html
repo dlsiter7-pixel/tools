@@ -4,58 +4,58 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#0F172A" />
+<meta name="theme-color" content="#0B1E5B" />
 <link rel="icon" href="data:," />
-<title>副業・初めての確定申告ナビ｜申告いる？いらない？をゲームみたいに楽しく診断</title>
-<meta name="description" content="確定申告が分からない・怖い人の最初の一歩を、ゲームみたいに楽しくする準備ツール。診断・経費クイズ・チェックリストクエスト・青色と白色の比較シミュレーションまで全部入り（無料・登録不要）。" />
+<title>副業・初めての確定申告ナビ｜申告の要否を診断できる無料の準備ツール</title>
+<meta name="description" content="初めて確定申告をする方のための、無料の準備支援ツール。申告の要否の診断、必要書類のチェックリスト、経費の早見表、青色申告と白色申告の比較シミュレーションなどを、わかりやすくご案内します（無料・登録不要）。" />
 <style>
 :root {
-  --bg: #f8fafc;
-  --bg-soft: #e8ecf1;
+  --bg: #fbfaf7;
+  --bg-soft: #f3eee3;
   --card: #ffffff;
-  --ink: #020617;
-  --ink-soft: #475569;
-  --blue: #1e3a8a;
-  --blue-deep: #0f172a;
-  --blue-dark: #0f172a;
+  --ink: #1d1d1b;
+  --ink-soft: #5c574d;
+  --blue: #0b1e5b;
+  --blue-deep: #0b1e5b;
+  --blue-dark: #071338;
   --green: #15803d;
   --green-soft: #e7f6ee;
   --amber: #b45309;
   --amber-soft: #fdf1de;
-  --coral: #a16207;
+  --coral: #8c6d3f;
   --coral-soft: #faf3e3;
   --red: #dc2626;
   --red-soft: #fdecec;
-  --gold: #a16207;
+  --gold: #b08d57;
   --gold-soft: #faf3e3;
-  --line: #e2e8f0;
-  --chip: #e8ecf1;
-  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 24px 48px -24px rgba(15, 23, 42, .25);
-  --shadow-btn: 0 12px 26px -12px rgba(15, 23, 42, .45);
-  --radius: 14px;
+  --line: #dcd6c9;
+  --chip: #f3eee3;
+  --shadow: 0 1px 2px rgba(11, 30, 91, .05);
+  --shadow-btn: 0 2px 6px rgba(11, 30, 91, .22);
+  --radius: 2px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #020617;
-    --bg-soft: #0f172a;
-    --card: #0f172a;
+    --bg: #070d24;
+    --bg-soft: #0d1c42;
+    --card: #0d1c42;
     --ink: #f1f5f9;
     --ink-soft: #94a3b8;
-    --blue: #2563eb;
-    --blue-deep: #7da7ec;
-    --blue-dark: #1e3a8a;
+    --blue: #7d9ce6;
+    --blue-deep: #a9bdf0;
+    --blue-dark: #0b1e5b;
     --green: #4ade80;
     --green-soft: #14532d;
     --amber: #fbbf24;
     --amber-soft: #40300f;
-    --coral: #e8c33c;
+    --coral: #d9bc7a;
     --coral-soft: #3d3410;
     --red: #f87171;
     --red-soft: #452020;
-    --gold: #e8c33c;
+    --gold: #d9bc7a;
     --gold-soft: #3d3410;
-    --line: #26395e;
-    --chip: #16283f;
+    --line: #2a3a63;
+    --chip: #14264d;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 48px -24px rgba(0, 0, 0, .7);
     --shadow-btn: 0 12px 26px -12px rgba(0, 0, 0, .55);
   }
@@ -66,7 +66,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-::selection { background: #c7d2e8; }
+::selection { background: #e5d9bd; }
 body {
   margin: 0;
   background: var(--bg);
@@ -82,9 +82,9 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(90% 40% at 50% -8%, rgba(30, 58, 138, .08), transparent 70%),
-    radial-gradient(60% 30% at 90% 30%, rgba(15, 23, 42, .05), transparent 70%),
-    radial-gradient(40% 24% at 8% 55%, rgba(161, 98, 7, .05), transparent 70%);
+    radial-gradient(90% 40% at 50% -8%, rgba(11, 30, 91, .05), transparent 70%),
+    radial-gradient(60% 30% at 90% 30%, rgba(11, 30, 91, .03), transparent 70%),
+    radial-gradient(40% 24% at 8% 55%, rgba(201, 162, 107, .06), transparent 70%);
 }
 .wrap {
   position: relative;
@@ -120,11 +120,11 @@ h1.title .accent2 { color: var(--coral); }
 .hero-points li {
   background: var(--card);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 4px 14px;
   font-size: .82rem; font-weight: 700;
 }
-.hero-points li::before { content: "✓ "; color: var(--green); font-weight: 900; }
+.hero-points li::before { content: "✓ "; color: var(--gold); font-weight: 900; }
 .about-box {
   margin-top: 20px;
   background: var(--card);
@@ -144,7 +144,7 @@ h1.title .accent2 { color: var(--coral); }
   position: relative; flex: 1;
   background: var(--green-soft);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: 2px;
   padding: 10px 14px;
   font-size: .9rem; line-height: 1.7;
 }
@@ -176,7 +176,7 @@ h1.title .accent2 { color: var(--coral); }
 }
 .card > h2 .num {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 1.7em; height: 1.7em; border-radius: 50%;
+  width: 1.7em; height: 1.7em; border-radius: 0;
   background: var(--blue-deep);
   color: #fff;
   font-size: .82em; margin-right: .45em; vertical-align: .08em;
@@ -186,7 +186,7 @@ h1.title .accent2 { color: var(--coral); }
 .btn {
   appearance: none; border: 0; cursor: pointer;
   font-family: inherit; font-weight: 800; font-size: 1rem;
-  border-radius: 999px; padding: 13px 26px;
+  border-radius: 0; padding: 13px 26px;
   background: var(--blue-deep);
   color: #fff; box-shadow: var(--shadow-btn);
   transition: transform .15s ease, filter .15s ease;
@@ -211,7 +211,7 @@ h1.title .accent2 { color: var(--coral); }
 .field label small { font-weight: 500; color: var(--ink-soft); font-size: .8rem; }
 .field input, .field select {
   width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink);
-  background: var(--chip); border: 2px solid var(--line); border-radius: 12px;
+  background: var(--chip); border: 2px solid var(--line); border-radius: 2px;
   padding: 11px 14px;
 }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -223,7 +223,7 @@ h1.title .accent2 { color: var(--coral); }
 }
 .big-num small { font-size: .42em; font-weight: 700; }
 .result-panel {
-  border: 2px solid var(--line); border-radius: 16px;
+  border: 2px solid var(--line); border-radius: 2px;
   background: var(--chip); padding: 16px; margin-top: 16px;
 }
 .result-panel.good { border-color: var(--green); background: var(--green-soft); }
@@ -248,7 +248,7 @@ h1.title .accent2 { color: var(--coral); }
 .schedule .what b { font-weight: 900; }
 .pill {
   display: inline-block; font-size: .72rem; font-weight: 800;
-  border-radius: 999px; padding: 1px 9px; margin-left: 6px; vertical-align: .15em;
+  border-radius: 0; padding: 1px 9px; margin-left: 6px; vertical-align: .15em;
 }
 .pill.plan { background: var(--amber-soft); color: var(--amber); }
 .pill.now { background: var(--coral-soft); color: var(--coral); }
@@ -256,13 +256,13 @@ h1.title .accent2 { color: var(--coral); }
 /* ---------- 診断 ---------- */
 .q-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .q-progress .bar {
-  flex: 1; height: 12px; border-radius: 999px; background: var(--chip);
+  flex: 1; height: 12px; border-radius: 0; background: var(--chip);
   overflow: hidden; border: 1px solid var(--line);
 }
 .q-progress .bar i {
   display: block; height: 100%; width: 0;
   background: var(--blue);
-  border-radius: 999px; transition: width .35s ease;
+  border-radius: 0; transition: width .35s ease;
 }
 .q-progress .count { font-size: .8rem; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
 .q-title { font-size: 1.12rem; font-weight: 900; margin: 0 0 4px; line-height: 1.55; }
@@ -272,7 +272,7 @@ h1.title .accent2 { color: var(--coral); }
   appearance: none; text-align: left; cursor: pointer;
   font-family: inherit; font-size: .97rem; font-weight: 700; color: var(--ink);
   background: var(--chip); border: 2px solid var(--line);
-  border-radius: 14px; padding: 13px 16px; line-height: 1.6;
+  border-radius: 2px; padding: 13px 16px; line-height: 1.6;
   transition: border-color .15s ease, background .15s ease, transform .1s ease;
 }
 .opt small { display: block; font-weight: 500; color: var(--ink-soft); font-size: .82rem; margin-top: 2px; }
@@ -290,7 +290,7 @@ h1.title .accent2 { color: var(--coral); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* 結果（結論ドン） */
-.verdict { border-radius: 18px; padding: 22px 16px; text-align: center; margin-bottom: 16px; border: 2.5px solid; }
+.verdict { border-radius: 2px; padding: 22px 16px; text-align: center; margin-bottom: 16px; border: 2.5px solid; }
 .verdict .v-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; margin: 0 0 4px; opacity: .75; }
 .verdict .v-title {
   font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif;
@@ -309,12 +309,12 @@ h1.title .accent2 { color: var(--coral); }
 .result-block ul { margin: 0; padding-left: 1.3em; }
 .result-block li { margin: 4px 0; font-size: .94rem; }
 .income-box {
-  background: var(--chip); border: 1.5px solid var(--line); border-radius: 14px;
+  background: var(--chip); border: 1.5px solid var(--line); border-radius: 2px;
   padding: 12px 16px; font-size: .92rem; margin-top: 12px;
 }
 .income-box b { color: var(--blue-deep); }
 .warn-box {
-  background: var(--amber-soft); border: 2px solid var(--amber); border-radius: 14px;
+  background: var(--amber-soft); border: 2px solid var(--amber); border-radius: 2px;
   padding: 13px 16px; font-size: .92rem; margin-top: 14px;
 }
 .warn-box b { color: var(--amber); }
@@ -327,12 +327,12 @@ h1.title .accent2 { color: var(--coral); }
 .level-box {
   display: flex; align-items: center; gap: 14px;
   background: var(--gold-soft);
-  border: 2px solid var(--gold); border-radius: 16px;
+  border: 2px solid var(--gold); border-radius: 2px;
   padding: 12px 16px; margin-bottom: 14px;
 }
 .lv-badge {
   flex: 0 0 auto; text-align: center;
-  background: var(--card); border: 2px solid var(--gold); border-radius: 14px;
+  background: var(--card); border: 2px solid var(--gold); border-radius: 2px;
   padding: 6px 12px; line-height: 1.3;
 }
 .lv-badge .lv { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--gold); display: block; }
@@ -341,7 +341,7 @@ h1.title .accent2 { color: var(--coral); }
 .level-box .xp-label { font-size: .8rem; font-weight: 800; margin-bottom: 4px; }
 .progress-line { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .progress-line .bar, .level-box .bar {
-  flex: 1; height: 12px; border-radius: 999px; background: var(--card);
+  flex: 1; height: 12px; border-radius: 0; background: var(--card);
   overflow: hidden; border: 1px solid var(--line);
 }
 .progress-line .bar i, .level-box .bar i {
@@ -353,25 +353,25 @@ h1.title .accent2 { color: var(--coral); }
 .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .check-item {
   display: flex; gap: 12px; align-items: flex-start;
-  background: var(--chip); border: 1.5px solid var(--line); border-radius: 14px;
+  background: var(--chip); border: 1.5px solid var(--line); border-radius: 2px;
   padding: 11px 14px; cursor: pointer;
 }
 .check-item input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--green); flex: 0 0 auto; cursor: pointer; }
 .check-item .ci-body { font-size: .93rem; line-height: 1.6; flex: 1; }
 .check-item .ci-body b { font-weight: 800; }
 .check-item .ci-body small { display: block; color: var(--ink-soft); font-size: .8rem; }
-.check-item .xp { flex: 0 0 auto; font-size: .72rem; font-weight: 900; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 1px 8px; margin-top: 3px; }
+.check-item .xp { flex: 0 0 auto; font-size: .72rem; font-weight: 900; color: var(--gold); background: var(--gold-soft); border-radius: 0; padding: 1px 8px; margin-top: 3px; }
 .check-item.checked { opacity: .62; }
 .check-item.checked .ci-body b { text-decoration: line-through; }
 .check-warn {
-  background: var(--amber-soft); border: 2px solid var(--amber); border-radius: 14px;
+  background: var(--amber-soft); border: 2px solid var(--amber); border-radius: 2px;
   padding: 12px 16px; font-size: .9rem; margin-bottom: 14px; display: none;
 }
 .check-warn.show { display: block; }
 .check-warn b { color: var(--amber); }
 .cert {
   display: none; margin-top: 18px; text-align: center;
-  border: 3px double var(--gold); border-radius: 14px;
+  border: 3px double var(--gold); border-radius: 2px;
   background: var(--gold-soft); padding: 20px 16px;
 }
 .cert.show { display: block; animation: fadeIn .45s ease both; }
@@ -384,7 +384,7 @@ h1.title .accent2 { color: var(--coral); }
   appearance: none; cursor: pointer; font-family: inherit;
   font-size: .88rem; font-weight: 800; color: var(--ink-soft);
   background: var(--chip); border: 2px solid var(--line);
-  border-radius: 999px; padding: 8px 16px;
+  border-radius: 0; padding: 8px 16px;
   transition: border-color .15s ease, color .15s ease, background .15s ease;
 }
 .tab[aria-selected="true"] { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
@@ -402,7 +402,7 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
 
 /* ---------- 経費クイズ ---------- */
 .quiz-card {
-  border: 2.5px solid var(--blue); border-radius: 18px;
+  border: 2.5px solid var(--blue); border-radius: 2px;
   background: var(--bg-soft);
   padding: 22px 18px; text-align: center; overflow: hidden;
 }
@@ -412,7 +412,7 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
 .quiz-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 .quiz-btn {
   appearance: none; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 1.05rem;
-  border-radius: 16px; padding: 16px 8px; border: 2.5px solid;
+  border-radius: 2px; padding: 16px 8px; border: 2.5px solid;
   transition: transform .12s ease, filter .12s ease;
 }
 .quiz-btn:active { transform: scale(.96); }
@@ -420,7 +420,7 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
 .quiz-btn.yes { background: var(--green-soft); border-color: var(--green); color: var(--green); }
 .quiz-btn.no { background: var(--red-soft); border-color: var(--red); color: var(--red); }
 .quiz-btn .qb-sub { display: block; font-size: .75rem; font-weight: 700; margin-top: 2px; opacity: .8; }
-.quiz-fb { margin-top: 16px; text-align: left; border-radius: 14px; padding: 13px 16px; font-size: .92rem; display: none; }
+.quiz-fb { margin-top: 16px; text-align: left; border-radius: 2px; padding: 13px 16px; font-size: .92rem; display: none; }
 .quiz-fb.show { display: block; animation: fadeIn .3s ease both; }
 .quiz-fb.right { background: var(--green-soft); border: 2px solid var(--green); }
 .quiz-fb.wrong { background: var(--red-soft); border: 2px solid var(--red); }
@@ -432,14 +432,14 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
 
 /* ---------- シミュレーション比較 ---------- */
 .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-.sim-col { border: 2px solid var(--line); border-radius: 16px; padding: 14px; text-align: center; background: var(--card); }
+.sim-col { border: 2px solid var(--line); border-radius: 2px; padding: 14px; text-align: center; background: var(--card); }
 .sim-col.blue { border-color: var(--blue); background: var(--bg-soft); }
 .sim-col .sc-name { font-weight: 900; font-size: .95rem; }
 .sim-col .sc-tax { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-weight: 800; font-size: clamp(1.35rem, 6.4vw, 1.8rem); line-height: 1.25; color: var(--ink); }
 .sim-col.blue .sc-tax { color: var(--blue-deep); }
 .sim-col .sc-sub { font-size: .76rem; color: var(--ink-soft); line-height: 1.55; }
 .sim-diff {
-  margin-top: 14px; text-align: center; border-radius: 16px;
+  margin-top: 14px; text-align: center; border-radius: 2px;
   background: var(--green-soft);
   border: 2px solid var(--green); padding: 14px;
 }
@@ -466,12 +466,12 @@ table.exp td small { display: block; color: var(--ink-soft); font-size: .8rem; }
 
 /* ---------- データ取り込み ---------- */
 .drop-zone {
-  border: 2.5px dashed var(--blue); border-radius: 16px;
+  border: 2.5px dashed var(--blue); border-radius: 2px;
   padding: 20px 16px; text-align: center; background: var(--chip);
   font-size: .92rem;
 }
 .privacy-box {
-  background: var(--green-soft); border: 2px solid var(--green); border-radius: 14px;
+  background: var(--green-soft); border: 2px solid var(--green); border-radius: 2px;
   padding: 12px 16px; font-size: .9rem; margin-bottom: 16px;
 }
 .privacy-box b { color: var(--green); }
@@ -482,7 +482,7 @@ table.txn td.amt { text-align: right; font-weight: 700; white-space: nowrap; }
 table.txn select { font-family: inherit; font-size: .8rem; max-width: 9.5em; }
 .cand {
   display: inline-block; font-size: .68rem; font-weight: 900; color: var(--gold);
-  background: var(--gold-soft); border-radius: 999px; padding: 0 7px; margin-left: 5px; vertical-align: .12em;
+  background: var(--gold-soft); border-radius: 0; padding: 0 7px; margin-left: 5px; vertical-align: .12em;
 }
 .txn-scroll { overflow-x: auto; margin-top: 12px; }
 .del-btn {
@@ -492,7 +492,7 @@ table.txn select { font-family: inherit; font-size: .8rem; max-width: 9.5em; }
 
 /* ---------- 辞典 ---------- */
 details.word {
-  border: 1.5px solid var(--line); border-radius: 14px;
+  border: 1.5px solid var(--line); border-radius: 2px;
   background: var(--chip); margin-bottom: 8px; overflow: hidden;
 }
 details.word summary {
@@ -509,7 +509,7 @@ details.word .w-body p { margin: 0; }
 .soft-grid { display: grid; gap: 12px; margin-top: 6px; }
 .soft-card {
   display: block; text-decoration: none; color: var(--ink);
-  border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px;
+  border: 2px solid var(--line); border-radius: 2px; padding: 16px 18px;
   background: var(--chip); transition: border-color .15s ease, transform .12s ease;
 }
 .soft-card:hover { border-color: var(--blue); }
@@ -520,7 +520,7 @@ details.word .w-body p { margin: 0; }
 
 /* ---------- 結果連動CTA（セクション7の計算結果直後） ---------- */
 .cta-box {
-  margin-top: 16px; border: 2px solid var(--amber); border-radius: 16px;
+  margin-top: 16px; border: 2px solid var(--amber); border-radius: 2px;
   background: var(--amber-soft); padding: 18px;
 }
 .cta-box .cta-head { font-family: "Meiryo","メイリオ","Hiragino Kaku Gothic ProN",sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--ink); }
@@ -528,7 +528,7 @@ details.word .w-body p { margin: 0; }
 .cta-box .cta-btns { display: grid; gap: 10px; margin-top: 14px; }
 .cta-btn {
   display: block; text-align: center; text-decoration: none; font-weight: 800;
-  border-radius: 999px; padding: 13px 18px; font-size: .95rem;
+  border-radius: 0; padding: 13px 18px; font-size: .95rem;
   transition: filter .15s ease, transform .12s ease;
 }
 .cta-btn:hover { filter: brightness(1.06); }
@@ -577,15 +577,15 @@ canvas.share-canvas { display: none; }
 .site-copy { font-size: 12.5px; color: #94a3b8; margin: 10px 0 0; text-align: left; }
 .hero-eyebrow { font-size: 13px; font-weight: 900; letter-spacing: .12em; color: var(--blue); margin: 0 0 10px; }
 .hero-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.hero-btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 900; font-size: 15px; text-decoration: none; background: var(--card); color: var(--blue-deep); border: 2px solid var(--blue-deep); }
+.hero-btn { display: inline-block; padding: 12px 20px; border-radius: 2px; font-weight: 900; font-size: 15px; text-decoration: none; background: var(--card); color: var(--blue-deep); border: 2px solid var(--blue-deep); }
 .hero-btn.primary { background: var(--gold); border-color: var(--gold); color: #fff; }
 .hero-btn:hover { opacity: .88; }
 @media (prefers-color-scheme: dark) {
-  .site-header { background: #0f172a; border-bottom-color: #26395e; }
+  .site-header { background: #0b1e5b; border-bottom-color: #2a3a63; }
   .site-logo { color: #fff; }
-  .site-logo span { color: #7da7ec; }
+  .site-logo span { color: #d9bc7a; }
   .site-nav a { color: #c7d6f5; }
-  .site-nav a:hover { background: #1e3a8a; }
+  .site-nav a:hover { background: #16307a; }
 }
 @media (max-width: 560px) {
   .site-header-in { padding: 8px 12px; gap: 6px 10px; }
@@ -594,6 +594,25 @@ canvas.share-canvas { display: none; }
   .site-nav a { font-size: 13px; padding: 6px 8px; }
 }
 @media print { .site-header, .site-footer { display: none !important; } }
+
+/* ================= 高級感テーマ（PROUD風） ================= */
+h1, h2, h3, .verdict .v-title, .quiz-card .qz-item, .cert .cert-title { font-family: "Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","MS PMincho",serif; }
+.cat-row { display: none !important; }
+.guide-note { background: var(--bg-soft); border: 1px solid var(--line); border-left: 3px solid #C9A26B; padding: 12px 16px; font-size: .9rem; margin: 0 0 16px; }
+.card > h2 { border-bottom: 2px solid #C9A26B; padding-bottom: 10px; margin-bottom: 12px; }
+.about-box { border: 1px solid var(--line); border-top: 3px solid #C9A26B; box-shadow: none; }
+.wrap > header { border-top: 3px solid #C9A26B; padding-top: 30px; }
+.hero-eyebrow { text-align: center; color: var(--blue-deep); letter-spacing: .3em; }
+h1.title { font-weight: 700; letter-spacing: .05em; }
+h1.title .accent2 { color: #8C6D3F; border-bottom: 3px solid #C9A26B; padding-bottom: 2px; }
+.hero-btn.primary { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+.cta-btn.primary { background: var(--blue-deep); }
+.site-header { box-shadow: none; }
+.site-logo { font-family: "Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","MS PMincho",serif; background: #0B1E5B; color: #fff; padding: 9px 16px; letter-spacing: .06em; }
+.site-logo span { color: #D9BC7A; }
+.site-nav a { border-radius: 0; }
+.site-footer { border-top: 4px solid #C9A26B; }
+.site-footer-brand { font-family: "Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","MS PMincho",serif; letter-spacing: .06em; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8078119933519315" crossorigin="anonymous"></script>
 </head>
@@ -614,23 +633,19 @@ canvas.share-canvas { display: none; }
   <!-- ヒーロー -->
   <header>
     <p class="hero-eyebrow">Dlsiter 確定申告ガイド</p>
-    <h1 class="title">確定申告、<span class="accent2">ゲームみたいに楽しく</span><br />準備しよう。</h1>
-    <p class="lead">「副業・初めての確定申告ナビ」は、確定申告が分からない・怖い人の<b>最初の一歩</b>を応援する準備ツールです。診断に答えて、クイズで遊んで、チェックリストのクエストを進めるうちに、準備が終わっちゃいます。</p>
-    <div class="cat-row big">
-      <span class="cat-mount" aria-hidden="true"></span>
-      <p class="bubble">やあ、案内役の<b>キジトラ</b>だよ。確定申告って言葉がむずかしいだけで、やることは意外とシンプル。このページを上から順に進めればOKだよ！</p>
-    </div>
+    <h1 class="title">初めての確定申告を、<br /><span class="accent2">わかりやすく</span>。</h1>
+    <p class="lead">「副業・初めての確定申告ナビ」は、初めて確定申告に取り組む方のための、無料の準備支援ツールです。申告の要否の診断、必要書類のチェックリスト、各種シミュレーションを通して、専門用語をできるだけ使わずに、申告までの流れをご案内します。</p>
     <ul class="hero-points">
-      <li>登録いらず・無料</li>
-      <li>むずかしい言葉なし</li>
-      <li>結果は画像で保存できる</li>
-      <li>データは端末の中だけ</li>
+      <li>登録不要・無料</li>
+      <li>専門用語をわかりやすく解説</li>
+      <li>結果は画像で保存可能</li>
+      <li>入力データは端末内のみで処理</li>
     </ul>
     <div class="about-box">
-      <b>会計ソフトとの違いは？</b>　本格的な帳簿づけや、申告書を作って提出するのは会計ソフトの仕事。このツールは、その<b>手前</b>の「自分は申告が必要？」「何をそろえればいい？」「経費って何？」を、楽しくスッキリさせる場所です。準備ができたら、最後に会計ソフトへの案内もあります。
+      <b>会計ソフトとの違いについて</b>　帳簿の作成や、申告書を作成して提出する作業は、会計ソフトの役割です。本ツールは、その前段階である「自分は申告が必要か」「何を準備すればよいか」「経費とは何か」といった疑問を整理するためのものです。準備が整った方には、最後に会計ソフトのご案内も用意しています。
     </div>
     <div class="hero-nav">
-      <a class="hero-btn primary" href="#dg-h">申告いる？いらない？診断をはじめる</a>
+      <a class="hero-btn primary" href="#dg-h">申告の要否を診断する</a>
       <a class="hero-btn" href="https://dlsiter7-pixel.github.io/tools/tax-guide/">都道府県別ガイドを見る</a>
       <a class="hero-btn" href="https://dlsiter7-pixel.github.io/tools/tax/column/">コラムを読む</a>
     </div>
@@ -668,18 +683,15 @@ canvas.share-canvas { display: none; }
   <!-- 2. 診断 -->
   <section class="card" aria-labelledby="dg-h">
     <h2 id="dg-h"><span class="num">2</span>申告いる？いらない？診断</h2>
-    <p class="sub">キジトラと会話しながら、6つの質問に答えるだけ。あなたの場合は申告がいるのか、目安が分かります。</p>
+    <p class="sub">6つの質問にお答えいただくだけで、申告が必要かどうかの目安が分かります。</p>
     <div id="diagRoot"></div>
   </section>
 
   <!-- 3. チェックリスト -->
   <section class="card" aria-labelledby="cl-h">
-    <h2 id="cl-h"><span class="num">3</span>必要書類クエスト</h2>
+    <h2 id="cl-h"><span class="num">3</span>必要書類チェックリスト</h2>
     <p class="sub" id="checkSub">診断を受けると、あなたの状況に合った必要書類リストになります。いまは一般的なリストを表示中です。</p>
-    <div class="cat-row">
-      <span class="cat-mount" aria-hidden="true"></span>
-      <p class="bubble" id="checkCatText">書類を1つ集めるごとに<b>経験値（XP）</b>が入ってレベルアップ！全部集めると達成の賞状が出るよ。</p>
-    </div>
+    <p class="guide-note" id="checkCatText">必要な書類を1つずつ確認して、チェックを入れていきましょう。すべてそろうと、達成証を発行できます。</p>
     <div class="check-warn" id="furusatoWarn" role="alert">
       <b>ふるさと納税の注意！</b> ワンストップ特例を使っていても、<b>確定申告をすると特例は全部ムダになります</b>。寄附した金額の<b>全額</b>を申告書に入れ直してください（入れ忘れが一番多いミスです）。
     </div>
@@ -695,8 +707,8 @@ canvas.share-canvas { display: none; }
     </div>
     <ul class="check-list" id="checkList"></ul>
     <div class="cert" id="certBox" role="status">
-      <p class="cert-title">🎉 クエスト達成！</p>
-      <p id="certText">必要書類を全部そろえました。この調子で申告まで進もう！</p>
+      <p class="cert-title">必要書類の準備が完了しました</p>
+      <p id="certText">必要書類がすべてそろいました。この調子で申告の準備を進めましょう。</p>
       <div class="btn-row" style="justify-content:center">
         <button type="button" class="btn small green" id="saveCertImg">賞状を画像で保存</button>
         <button type="button" class="btn small ghost" id="shareCertX">Xでシェア</button>
@@ -778,10 +790,6 @@ canvas.share-canvas { display: none; }
   <section class="card" aria-labelledby="qz-h">
     <h2 id="qz-h"><span class="num">5</span>経費 ○× スワイプクイズ</h2>
     <p class="sub">カードを見て「経費になる？ならない？」を当てるクイズ。全10問、正解数でランクが決まります。</p>
-    <div class="cat-row">
-      <span class="cat-mount" aria-hidden="true"></span>
-      <p class="bubble">早見表で見た内容がそのまま出るよ。<b>手数料</b>と<b>税金</b>が狙われやすいポイント！</p>
-    </div>
     <div id="quizRoot"></div>
   </section>
 
@@ -1667,11 +1675,11 @@ function renderChecklist() {
     : "経験値 " + lv.xp + " / " + lv.maxXp + " XP" + (lv.pct >= 100 ? " ・ レベルMAX！" : "");
   var catText = document.getElementById("checkCatText");
   if (total > 0 && done === total) {
-    catText.innerHTML = "全部そろった！すごい！下の<b>賞状</b>を受け取ってね。この調子で申告まで進もう！";
+    catText.innerHTML = "必要な書類がすべてそろいました。下の達成証をご確認ください。この調子で申告の準備を進めましょう。";
   } else if (done > 0) {
-    catText.innerHTML = "いい調子！あと <b>" + (total - done) + "個</b> でクエストクリアだよ。";
+    catText.innerHTML = "順調に進んでいます。残りはあと <b>" + (total - done) + "個</b> です。";
   } else {
-    catText.innerHTML = "書類を1つ集めるごとに<b>経験値（XP）</b>が入ってレベルアップ！全部集めると達成の賞状が出るよ。";
+    catText.innerHTML = "必要な書類を1つずつ確認して、チェックを入れていきましょう。すべてそろうと、達成証を発行できます。";
   }
   document.getElementById("certBox").classList.toggle("show", total > 0 && done === total);
 }
