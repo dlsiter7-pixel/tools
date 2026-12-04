@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東京都で初めて確定申告する人のガイド｜自分の税務署の探し方と当日の流れ | Dlsiter 無料ツール</title>
+<meta name="description" content="東京都に住んでいる人が初めて確定申告をするときのガイド。住んでいる区・市・町から管轄の税務署（全48署）を探せて、住所・電話・郵送先が分かります。当日の流れと持ち物チェックリスト付き。">
+<style>
+  :root{--ink:#24313d;--sub:#5b6b78;--line:#dfe7ec;--bg:#f6f9fb;--card:#fff;--accent:#0f7b6c;--accent2:#eafaf5;--warn:#fff7e6;--warnline:#f0d48a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+  header.hero{background:linear-gradient(135deg,#0f7b6c,#12a594);color:#fff;border-radius:16px;padding:28px 22px;margin-top:12px}
+  header.hero h1{font-size:24px;line-height:1.45;margin-bottom:10px}
+  header.hero p{font-size:15px;opacity:.95}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px}
+  h2{font-size:20px;margin-bottom:12px;border-left:5px solid var(--accent);padding-left:10px}
+  h2 .small{font-size:13px;color:var(--sub);font-weight:normal}
+  p.note{color:var(--sub);font-size:14px}
+  .searchbox{display:flex;gap:8px;margin:14px 0 6px}
+  .searchbox input{flex:1;padding:12px 14px;font-size:16px;border:2px solid var(--line);border-radius:10px;outline:none}
+  .searchbox input:focus{border-color:var(--accent)}
+  .count{font-size:13px;color:var(--sub);margin-bottom:10px}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+  .card h3{font-size:17px;margin-bottom:8px;color:var(--accent)}
+  .card .row{display:flex;gap:8px;font-size:14px;margin-bottom:5px}
+  .card .row span{flex:0 0 3.2em;color:var(--sub);font-weight:bold}
+  .card .row p{flex:1}
+  .card a{color:var(--accent)}
+  .card a.official{display:inline-block;margin-top:8px;font-size:13px;font-weight:bold;text-decoration:none;background:var(--accent2);padding:6px 10px;border-radius:8px}
+  .steps{list-style:none;counter-reset:st}
+  .steps li{position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:30px;font-weight:bold}
+  .steps b{display:block}
+  .check{list-style:none}
+  .check li{padding:6px 0 6px 26px;position:relative;border-bottom:1px dashed var(--line)}
+  .check li:last-child{border-bottom:none}
+  .check li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:bold}
+  .warnbox{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:16px;margin-top:18px;font-size:15px}
+  .cta{background:var(--accent2);border:1px solid #bfe8dc;border-radius:12px;padding:18px;margin-top:18px;text-align:center}
+  .cta a.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:10px;margin-top:10px}
+  .cta a.sub{display:inline-block;margin-top:10px;color:var(--accent);font-weight:bold}
+  footer{margin-top:26px;font-size:13px;color:var(--sub)}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>東京都で初めて確定申告する人のガイド</h1>
+  <p>「どこの税務署に行けばいいの？」から解決します。住んでいる場所ごとに担当の税務署が決まっていて、東京都には48の税務署があります。まず自分の税務署を見つけて、当日の流れを確認しましょう。</p>
+</header>
+
+<section>
+  <h2>ステップ1：自分の税務署を探す</h2>
+  <p>確定申告をする場所は、<b>住んでいる場所（住所地）を担当する税務署</b>です。近くの税務署が担当とは限らないので、必ず確認してください。</p>
+  <p>下の検索窓に、住んでいる<b>区・市・町の名前</b>（例：世田谷区、新宿区、八王子市）を入れると、担当の税務署だけが表示されます。</p>
+  <div class="searchbox"><input id="q" type="text" placeholder="例：世田谷区 / 新宿区 / 立川市" autocomplete="off"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid">
+<article class="card" data-search="浅草税務署 台東区のうち浅草地区 台東区蔵前2丁目8番12号">
+  <h3>浅草税務署</h3>
+  <div class="row"><span>管轄</span><p>台東区のうち浅草地区</p></div>
+  <div class="row"><span>住所</span><p>〒111-8602 台東区蔵前2丁目8番12号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0338627111">03-3862-7111</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒110-8655 台東区池之端１丁目２番22号 上野合同庁舎 東京国税局東京上野業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/asakusa/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="麻布税務署 港区のうち麻布、赤坂地区 港区西麻布3丁目3番5号">
+  <h3>麻布税務署</h3>
+  <div class="row"><span>管轄</span><p>港区のうち麻布、赤坂地区</p></div>
+  <div class="row"><span>住所</span><p>〒106-8630 港区西麻布3丁目3番5号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0334030591">03-3403-0591</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/azabu/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="足立税務署 足立区のうち千住、綾瀬地区 足立区千住旭町4番21号 足立地方合同庁舎">
+  <h3>足立税務署</h3>
+  <div class="row"><span>管轄</span><p>足立区のうち千住、綾瀬地区</p></div>
+  <div class="row"><span>住所</span><p>〒120-8520 足立区千住旭町4番21号 足立地方合同庁舎</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0338708911">03-3870-8911</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒124-8705 葛飾区立石８丁目31番６号 東京国税局葛飾業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/adachi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="荒川税務署 荒川区 荒川区西日暮里6丁目7番2号">
+  <h3>荒川税務署</h3>
+  <div class="row"><span>管轄</span><p>荒川区</p></div>
+  <div class="row"><span>住所</span><p>〒116-8588 荒川区西日暮里6丁目7番2号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0338930151">03-3893-0151</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒124-8705 葛飾区立石８丁目31番６号 東京国税局葛飾業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/arakawa/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="板橋税務署 板橋区 板橋区大山東町35番1号">
+  <h3>板橋税務署</h3>
+  <div class="row"><span>管轄</span><p>板橋区</p></div>
+  <div class="row"><span>住所</span><p>〒173-8530 板橋区大山東町35番1号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0339624151">03-3962-4151</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/itabashi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="江戸川北税務署 江戸川区の一部 江戸川区平井1丁目16番11号">
+  <h3>江戸川北税務署</h3>
+  <div class="row"><span>管轄</span><p>江戸川区の一部</p></div>
+  <div class="row"><span>住所</span><p>〒132-8668 江戸川区平井1丁目16番11号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0336834281">03-3683-4281</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒110-8655 台東区池之端１丁目２番22号 上野合同庁舎 東京国税局東京上野業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/edogawakita/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="江戸川南税務署 江戸川区の一部 江戸川区清新町2丁目3番13号">
+  <h3>江戸川南税務署</h3>
+  <div class="row"><span>管轄</span><p>江戸川区の一部</p></div>
+  <div class="row"><span>住所</span><p>〒134-8567 江戸川区清新町2丁目3番13号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0356589311">03-5658-9311</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒110-8655 台東区池之端１丁目２番22号 上野合同庁舎 東京国税局東京上野業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/edogawam/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="荏原（えばら）税務署 品川区のうち荏原地区 品川区中延1丁目1番5号">
+  <h3>荏原（えばら）税務署</h3>
+  <div class="row"><span>管轄</span><p>品川区のうち荏原地区</p></div>
+  <div class="row"><span>住所</span><p>〒142-8540 品川区中延1丁目1番5号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0337835371">03-3783-5371</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/ebara/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="王子税務署 北区 北区王子3丁目22番15号">
+  <h3>王子税務署</h3>
+  <div class="row"><span>管轄</span><p>北区</p></div>
+  <div class="row"><span>住所</span><p>〒114-8560 北区王子3丁目22番15号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0339136211">03-3913-6211</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/oji/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="青梅税務署 青梅市 福生市 羽村市 あきる野市 西多摩郡 青梅市東青梅4丁目13番4号">
+  <h3>青梅税務署</h3>
+  <div class="row"><span>管轄</span><p>青梅市 福生市 羽村市 あきる野市 西多摩郡</p></div>
+  <div class="row"><span>住所</span><p>〒198-8530 青梅市東青梅4丁目13番4号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0428223185">0428-22-3185</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒183-8510 府中市本町４丁目２番地 東京国税局武蔵府中業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/ome/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="大森税務署 大田区のうち大森地区 大田区中央7丁目4番18号">
+  <h3>大森税務署</h3>
+  <div class="row"><span>管轄</span><p>大田区のうち大森地区</p></div>
+  <div class="row"><span>住所</span><p>〒143-8565 大田区中央7丁目4番18号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0337552111">03-3755-2111</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/omori/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="荻窪税務署 杉並区のうち荻窪地区 杉並区荻窪5丁目15番13号">
+  <h3>荻窪税務署</h3>
+  <div class="row"><span>管轄</span><p>杉並区のうち荻窪地区</p></div>
+  <div class="row"><span>住所</span><p>〒167-8506 杉並区荻窪5丁目15番13号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0333921111">03-3392-1111</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/ogikubo/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="葛飾税務署 葛飾区 葛飾区立石8丁目31番6号">
+  <h3>葛飾税務署</h3>
+  <div class="row"><span>管轄</span><p>葛飾区</p></div>
+  <div class="row"><span>住所</span><p>〒124-8560 葛飾区立石8丁目31番6号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0336910941">03-3691-0941</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒124-8705 葛飾区立石８丁目31番６号 東京国税局葛飾業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/katsushika/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="蒲田（かまた）税務署 大田区のうち蒲田地区 大田区蒲田本町2丁目1番22号">
+  <h3>蒲田（かまた）税務署</h3>
+  <div class="row"><span>管轄</span><p>大田区のうち蒲田地区</p></div>
+  <div class="row"><span>住所</span><p>〒144-8556 大田区蒲田本町2丁目1番22号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0337325151">03-3732-5151</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/kamata/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="神田税務署 千代田区のうち神田地区 千代田区神田錦町3丁目3番地">
+  <h3>神田税務署</h3>
+  <div class="row"><span>管轄</span><p>千代田区のうち神田地区</p></div>
+  <div class="row"><span>住所</span><p>〒101-8464 千代田区神田錦町3丁目3番地</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0345745596">03-4574-5596</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/kanda/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="北沢税務署 世田谷区のうち北部地区 世田谷区松原6丁目13番10号">
+  <h3>北沢税務署</h3>
+  <div class="row"><span>管轄</span><p>世田谷区のうち北部地区</p></div>
+  <div class="row"><span>住所</span><p>〒156-8555 世田谷区松原6丁目13番10号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0333223271">03-3322-3271</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/kitazawa/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="京橋税務署 中央区のうち京橋地区 中央区新富2丁目6番1号">
+  <h3>京橋税務署</h3>
+  <div class="row"><span>管轄</span><p>中央区のうち京橋地区</p></div>
+  <div class="row"><span>住所</span><p>〒104-8557 中央区新富2丁目6番1号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0344340011">03-4434-0011</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/kyobashi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="小石川税務署 文京区のうち小石川地区 東京都文京区後楽１丁目７番22号 小石川地方合同庁舎３階・４階">
+  <h3>小石川税務署</h3>
+  <div class="row"><span>管轄</span><p>文京区のうち小石川地区</p></div>
+  <div class="row"><span>住所</span><p>〒112-8558 東京都文京区後楽１丁目７番22号 小石川地方合同庁舎３階・４階</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0338111141">03-3811-1141</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒110-8655 台東区池之端１丁目２番22号 上野合同庁舎 東京国税局東京上野業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/koishikawa/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="麹町税務署 千代田区のうち麹町地区 千代田区九段南1丁目1番15号 九段第2合同庁舎 1階・2階">
+  <h3>麹町税務署</h3>
+  <div class="row"><span>管轄</span><p>千代田区のうち麹町地区</p></div>
+  <div class="row"><span>住所</span><p>〒102-8311 千代田区九段南1丁目1番15号 九段第2合同庁舎 1階・2階</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0332216011">03-3221-6011</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/kojimachi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="江東西税務署 江東区のうち城東地区を除く地区 江東区猿江2丁目16番12号">
+  <h3>江東西税務署</h3>
+  <div class="row"><span>管轄</span><p>江東区のうち城東地区を除く地区</p></div>
+  <div class="row"><span>住所</span><p>〒135-8311 江東区猿江2丁目16番12号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0336336211">03-3633-6211</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒135-8311 江東区猿江2丁目16番12号 令和８年７月10日以降、東京国税局業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/kotonishi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="江東東税務署 江東区のうち城東地区 江東区亀戸2丁目17番8号">
+  <h3>江東東税務署</h3>
+  <div class="row"><span>管轄</span><p>江東区のうち城東地区</p></div>
+  <div class="row"><span>住所</span><p>〒136-8505 江東区亀戸2丁目17番8号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0336856311">03-3685-6311</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒136-8505 江東区亀戸2丁目17番8号 令和８年７月10日以降、東京国税局業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/kotohigashi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="品川税務署 品川区のうち品川地区・大崎地区・大井地区・八潮地区 港区高輪3丁目13番22号">
+  <h3>品川税務署</h3>
+  <div class="row"><span>管轄</span><p>品川区のうち品川地区・大崎地区・大井地区・八潮地区</p></div>
+  <div class="row"><span>住所</span><p>〒108-8622 港区高輪3丁目13番22号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0334434171">03-3443-4171</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/shinagawa/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="芝税務署 港区のうち芝地区&amp;emsp;東京都のうち大島町、利島村、新島村、神津島村、三宅村、御蔵島村、八丈町、青ケ島村、小笠原村 港区芝5丁目8番1号">
+  <h3>芝税務署</h3>
+  <div class="row"><span>管轄</span><p>港区のうち芝地区&amp;emsp;東京都のうち大島町、利島村、新島村、神津島村、三宅村、御蔵島村、八丈町、青ケ島村、小笠原村</p></div>
+  <div class="row"><span>住所</span><p>〒108-8401 港区芝5丁目8番1号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0334550551">03-3455-0551</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/shiba/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="渋谷税務署 渋谷区 渋谷区宇田川町1番10号 渋谷地方合同庁舎">
+  <h3>渋谷税務署</h3>
+  <div class="row"><span>管轄</span><p>渋谷区</p></div>
+  <div class="row"><span>住所</span><p>〒150-8333 渋谷区宇田川町1番10号 渋谷地方合同庁舎</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0334639181">03-3463-9181</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒150-8333 渋谷区宇田川町1番10号 渋谷地方合同庁舎 令和８年７月10日以降、東京国税局業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/shibuya/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="新宿税務署 新宿区のうち新宿地区 東京都新宿区北新宿１丁目19番3号">
+  <h3>新宿税務署</h3>
+  <div class="row"><span>管轄</span><p>新宿区のうち新宿地区</p></div>
+  <div class="row"><span>住所</span><p>〒169-8561 東京都新宿区北新宿１丁目19番3号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0367577776">03-6757-7776</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/shinjuku/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="杉並税務署 杉並区のうち阿佐谷、高円寺地区 杉並区成田東4丁目15番8号">
+  <h3>杉並税務署</h3>
+  <div class="row"><span>管轄</span><p>杉並区のうち阿佐谷、高円寺地区</p></div>
+  <div class="row"><span>住所</span><p>〒166-8501 杉並区成田東4丁目15番8号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0333131131">03-3313-1131</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/suginami/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="世田谷税務署 世田谷区のうち中央部地区 世田谷区若林4丁目22番13号 世田谷合同庁舎3階・4階">
+  <h3>世田谷税務署</h3>
+  <div class="row"><span>管轄</span><p>世田谷区のうち中央部地区</p></div>
+  <div class="row"><span>住所</span><p>〒154-8523 世田谷区若林4丁目22番13号 世田谷合同庁舎3階・4階</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0367586900">03-6758-6900</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/setagaya/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="立川税務署 立川市 昭島市 国分寺市 国立市 東大和市 武蔵村山市 立川市緑町4番地の2 立川地方合同庁舎">
+  <h3>立川税務署</h3>
+  <div class="row"><span>管轄</span><p>立川市 昭島市 国分寺市 国立市 東大和市 武蔵村山市</p></div>
+  <div class="row"><span>住所</span><p>〒190-8565 立川市緑町4番地の2 立川地方合同庁舎</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0425231181">042-523-1181</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/tachikawa/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="玉川税務署 世田谷区のうち玉川地区 世田谷区玉川2丁目1番7号">
+  <h3>玉川税務署</h3>
+  <div class="row"><span>管轄</span><p>世田谷区のうち玉川地区</p></div>
+  <div class="row"><span>住所</span><p>〒158-8601 世田谷区玉川2丁目1番7号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0337004131">03-3700-4131</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/tamagawa/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="東京上野税務署 台東区のうち下谷地区 台東区池之端1丁目2番22号 上野合同庁舎">
+  <h3>東京上野税務署</h3>
+  <div class="row"><span>管轄</span><p>台東区のうち下谷地区</p></div>
+  <div class="row"><span>住所</span><p>〒110-8607 台東区池之端1丁目2番22号 上野合同庁舎</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0338219001">03-3821-9001</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒110-8655 台東区池之端１丁目２番22号 上野合同庁舎 東京国税局東京上野業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/tokyoueno/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="豊島税務署 豊島区 豊島区西池袋3丁目33番22号">
+  <h3>豊島税務署</h3>
+  <div class="row"><span>管轄</span><p>豊島区</p></div>
+  <div class="row"><span>住所</span><p>〒171-8521 豊島区西池袋3丁目33番22号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0339842171">03-3984-2171</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/toshima/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="中野税務署 中野区 中野区中野２丁目24番11号 住友不動産中野駅前ビル６階">
+  <h3>中野税務署</h3>
+  <div class="row"><span>管轄</span><p>中野区</p></div>
+  <div class="row"><span>住所</span><p>〒164-8566 中野区中野２丁目24番11号 住友不動産中野駅前ビル６階</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0333878111">03-3387-8111</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/nakano/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="西新井税務署 足立区のうち西新井地区 足立区栗原3丁目10番16号">
+  <h3>西新井税務署</h3>
+  <div class="row"><span>管轄</span><p>足立区のうち西新井地区</p></div>
+  <div class="row"><span>住所</span><p>〒123-8501 足立区栗原3丁目10番16号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0338401111">03-3840-1111</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒124-8705 葛飾区立石８丁目31番６号 東京国税局葛飾業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/nishiarai/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="日本橋税務署 中央区のうち日本橋地区 中央区日本橋堀留町2丁目6番9号">
+  <h3>日本橋税務署</h3>
+  <div class="row"><span>管轄</span><p>中央区のうち日本橋地区</p></div>
+  <div class="row"><span>住所</span><p>〒103-8551 中央区日本橋堀留町2丁目6番9号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0336638451">03-3663-8451</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/nihombashi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="練馬西税務署 練馬区の一部 練馬区東大泉7丁目31番35号">
+  <h3>練馬西税務署</h3>
+  <div class="row"><span>管轄</span><p>練馬区の一部</p></div>
+  <div class="row"><span>住所</span><p>〒178-8624 練馬区東大泉7丁目31番35号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0338679711">03-3867-9711</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/nerimanishi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="練馬東税務署 練馬区の一部 練馬区栄町23番7号">
+  <h3>練馬東税務署</h3>
+  <div class="row"><span>管轄</span><p>練馬区の一部</p></div>
+  <div class="row"><span>住所</span><p>〒176-8503 練馬区栄町23番7号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0363712332">03-6371-2332</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/nerimahigashi/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="八王子税務署 八王子市 八王子市明神町4丁目21番3号">
+  <h3>八王子税務署</h3>
+  <div class="row"><span>管轄</span><p>八王子市</p></div>
+  <div class="row"><span>住所</span><p>〒192-8565 八王子市明神町4丁目21番3号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0426976221">042-697-6221</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒183-8510 府中市本町４丁目２番地 東京国税局武蔵府中業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/hachioji/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="東村山税務署 小平市 東村山市 清瀬市 東久留米市 西東京市 東村山市本町1丁目20番22号">
+  <h3>東村山税務署</h3>
+  <div class="row"><span>管轄</span><p>小平市 東村山市 清瀬市 東久留米市 西東京市</p></div>
+  <div class="row"><span>住所</span><p>〒189-8555 東村山市本町1丁目20番22号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0423946811">042-394-6811</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/higashimurayama/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="日野税務署 日野市 多摩市 稲城市 日野市万願寺6丁目36番地の2">
+  <h3>日野税務署</h3>
+  <div class="row"><span>管轄</span><p>日野市 多摩市 稲城市</p></div>
+  <div class="row"><span>住所</span><p>〒191-8520 日野市万願寺6丁目36番地の2</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0425855661">042-585-5661</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒183-8510 府中市本町４丁目２番地 東京国税局武蔵府中業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/hino/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="本郷税務署 文京区のうち本郷地区 文京区西片2丁目16番27号">
+  <h3>本郷税務署</h3>
+  <div class="row"><span>管轄</span><p>文京区のうち本郷地区</p></div>
+  <div class="row"><span>住所</span><p>〒113-8459 文京区西片2丁目16番27号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0338113171">03-3811-3171</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒110-8655 台東区池之端１丁目２番22号 上野合同庁舎 東京国税局東京上野業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/hongo/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="本所税務署 墨田区のうち本所地区 墨田区業平1丁目7番2号">
+  <h3>本所税務署</h3>
+  <div class="row"><span>管轄</span><p>墨田区のうち本所地区</p></div>
+  <div class="row"><span>住所</span><p>〒130-8686 墨田区業平1丁目7番2号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0336235171">03-3623-5171</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒110-8655 台東区池之端１丁目２番22号 上野合同庁舎 東京国税局東京上野業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/honjo/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="町田税務署 町田市 町田市中町3丁目3番6号">
+  <h3>町田税務署</h3>
+  <div class="row"><span>管轄</span><p>町田市</p></div>
+  <div class="row"><span>住所</span><p>〒194-8567 町田市中町3丁目3番6号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0427287211">042-728-7211</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒183-8510 府中市本町４丁目２番地 東京国税局武蔵府中業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/machida/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="向島税務署 墨田区のうち向島地区 墨田区東向島2丁目7番14号">
+  <h3>向島税務署</h3>
+  <div class="row"><span>管轄</span><p>墨田区のうち向島地区</p></div>
+  <div class="row"><span>住所</span><p>〒131-8509 墨田区東向島2丁目7番14号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0336145231">03-3614-5231</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒110-8655 台東区池之端１丁目２番22号 上野合同庁舎 東京国税局東京上野業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/mukojima/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="武蔵野税務署 武蔵野市 三鷹市 小金井市 武蔵野市吉祥寺本町3丁目27番1号">
+  <h3>武蔵野税務署</h3>
+  <div class="row"><span>管轄</span><p>武蔵野市 三鷹市 小金井市</p></div>
+  <div class="row"><span>住所</span><p>〒180-8522 武蔵野市吉祥寺本町3丁目27番1号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0422531311">0422-53-1311</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒183-8510 府中市本町４丁目２番地 東京国税局武蔵府中業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/musashino/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="武蔵府中税務署 府中市 調布市 狛江市 府中市本町4丁目2番地">
+  <h3>武蔵府中税務署</h3>
+  <div class="row"><span>管轄</span><p>府中市 調布市 狛江市</p></div>
+  <div class="row"><span>住所</span><p>〒183-8548 府中市本町4丁目2番地</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0423624711">042-362-4711</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒183-8510 府中市本町４丁目２番地 東京国税局武蔵府中業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/musashifuchu/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="目黒税務署 目黒区 目黒区中目黒5丁目27番16号">
+  <h3>目黒税務署</h3>
+  <div class="row"><span>管轄</span><p>目黒区</p></div>
+  <div class="row"><span>住所</span><p>〒153-8633 目黒区中目黒5丁目27番16号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0337116251">03-3711-6251</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/meguro/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="雪谷税務署 大田区のうち調布地区 大田区雪谷大塚町4番12号">
+  <h3>雪谷税務署</h3>
+  <div class="row"><span>管轄</span><p>大田区のうち調布地区</p></div>
+  <div class="row"><span>住所</span><p>〒145-8506 大田区雪谷大塚町4番12号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0337264521">03-3726-4521</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/yukigaya/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+<article class="card" data-search="四谷税務署 新宿区のうち四谷、牛込地区 新宿区四谷三栄町7番7号">
+  <h3>四谷税務署</h3>
+  <div class="row"><span>管轄</span><p>新宿区のうち四谷、牛込地区</p></div>
+  <div class="row"><span>住所</span><p>〒160-8530 新宿区四谷三栄町7番7号</p></div>
+  <div class="row"><span>電話</span><p><a href="tel:0333594451">03-3359-4451</a></p></div>
+  <div class="row"><span>郵送先</span><p>〒100-8156 千代田区大手町１丁目３番３号 大手町合同庁舎３号館 東京国税局大手町業務センター</p></div>
+  <a class="official" href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo/yotsuya/index.htm" target="_blank" rel="noopener">国税庁の公式ページ（案内図・何階に何があるか）→</a>
+</article>
+  </div>
+  <p class="note" style="margin-top:12px">※ 同じ区の中でも地区によって担当が分かれる場合があります（例：足立区、港区、江戸川区など）。最終確認は各税務署の公式ページでお願いします。</p>
+</section>
+
+<section>
+  <h2>ステップ2：当日の流れ（初めての人向け）</h2>
+  <ol class="steps">
+    <li><b>着いたら、まず受付へ</b>入口近くの受付で「確定申告です」と伝えます。時期によっては入場整理券が配られていて、順番が来るまで待つことがあります。</li>
+    <li><b>申告書を作る</b>「申告書作成コーナー」のパソコンで入力するのが基本です。分からないところは近くの職員さんに聞けます。自分で書いてきた人は、そのまま提出の列へ。</li>
+    <li><b>内容の確認を受ける</b>書類の不足がないか見てもらいます。源泉徴収票や控除の証明書を忘れると、もう一度来ることになるので注意。</li>
+    <li><b>提出して、控えをもらう</b>提出すると、受付印の押された控えが返ってきます。これは「ちゃんと申告した証明」なので、大事に保管してください。</li>
+    <li><b>税金を払う（払う場合）</b>その場の窓口か、近くの銀行・コンビニ、スマホ決済などで払えます。還付（払いすぎた税金が戻る）の場合は、指定した口座に後日振り込まれます。</li>
+  </ol>
+  <div class="warnbox"><b>大事な注意：</b> 確定申告の時期（2〜3月）は、税務署ではなく<b>別の大きな会場</b>で受け付けることがあります。会場の場所と期間は毎年変わり、令和8年分の会場は<b>2027年1月ごろに公式発表</b>されます。発表されたらこのページも更新します。出かける前に、担当税務署の公式ページで会場を確認してください。</div>
+</section>
+
+<section>
+  <h2>持ち物チェックリスト</h2>
+  <ul class="check">
+    <li>マイナンバーカード（ない場合は、通知カード＋運転免許証など）</li>
+    <li>源泉徴収票（会社員の副業の人）／ 売上と経費の記録（フリーランス・個人事業主の人）</li>
+    <li>控除の証明書（生命保険料、地震保険料、ふるさと納税の受領証明書、医療費の明細など）</li>
+    <li>還付を受ける銀行口座の情報（通帳やキャッシュカード）</li>
+    <li>印鑑（認印でOK）</li>
+    <li>筆記用具と電卓（スマホでも可）</li>
+  </ul>
+</section>
+
+<div class="cta">
+  <p><b>行く前に、スマホで税金の目安を計算しておくと安心です。</b><br>売上と経費を入れるだけで、税金と手取りの目安が出ます。登録なし・無料です。</p>
+  <a class="btn" href="https://dlsiter7-pixel.github.io/tools/tax/">確定申告ナビで計算してみる</a>
+  <br><a class="sub" href="https://note.com/fit_lion955/n/nfa4a0c3c0d5b">青色申告の65万円控除って何？（note・やさしく解説）</a>
+  <p class="note" style="margin-top:10px">家から出さずに済ませたい人は、e-Tax（ネット申告）という方法もあります。会計ソフトを使うと e-Tax まで一気に進められます。</p>
+</div>
+
+<footer>
+  <p>出典： 国税庁「税務署所在地・案内（東京都）」（2026年12月4日取得）のデータをもとに作成しました。住所・電話番号・管轄は変わることがあります。最新の情報は<a href="https://www.nta.go.jp/about/organization/tokyo/location/tokyo.htm" target="_blank" rel="noopener">国税庁の公式ページ</a>でご確認ください。</p>
+  <p style="margin-top:8px"><a href="https://dlsiter7-pixel.github.io/tools/">Dlsiter 無料ツール トップへ</a></p>
+</footer>
+</div>
+<script>
+  var q = document.getElementById('q'), cards = Array.prototype.slice.call(document.querySelectorAll('.card')), count = document.getElementById('count');
+  function update(){
+    var v = q.value.trim().toLowerCase(), n = 0;
+    cards.forEach(function(c){ var hit = !v || c.getAttribute('data-search').indexOf(v) >= 0; c.style.display = hit ? '' : 'none'; if (hit) n++; });
+    count.textContent = v ? ('「' + q.value.trim() + '」の担当は ' + n + ' 件') : '東京都の税務署 全48件';
+  }
+  q.addEventListener('input', update); update();
+</script>
+</body>
+</html>
