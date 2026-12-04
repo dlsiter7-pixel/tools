@@ -7,64 +7,72 @@
 <link rel="canonical" href="https://dlsiter7-pixel.github.io/tools/tax-guide/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8078119933519315" crossorigin="anonymous"></script>
 <meta name="description" content="初めて確定申告をする人向けの都道府県別ガイド。住んでいる都道府県を選ぶと、管轄の税務署の探し方、住所・電話、当日の流れと持ち物が分かります。全47都道府県・全国524税務署対応。">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
-  :root{--ink:#24313d;--sub:#5b6b78;--line:#dfe7ec;--bg:#f6f9fb;--card:#fff;--accent:#0f7b6c;--accent2:#eafaf5;--warn:#fff7e6;--warnline:#f0d48a}
+  :root{--color-primary:#0F172A;--color-on-primary:#FFFFFF;--color-secondary:#1E3A8A;--color-on-secondary:#FFFFFF;--color-accent:#A16207;--color-on-accent:#FFFFFF;--color-background:#F8FAFC;--color-foreground:#020617;--color-card:#FFFFFF;--color-card-foreground:#020617;--color-muted:#E8ECF1;--color-muted-foreground:#475569;--color-border:#E2E8F0;--color-destructive:#DC2626;--color-ring:#0F172A;--ink:#020617;--sub:#475569;--line:#E2E8F0;--bg:#F8FAFC;--card:#fff;--accent:#1E3A8A;--accent2:#E8ECF1;--warn:#FFFBEB;--warnline:#E7C46A}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
-  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
-  header.hero{background:linear-gradient(135deg,#0f7b6c,#12a594);color:#fff;border-radius:16px;padding:28px 22px;margin-top:12px}
+  body{font-family:"Source Sans 3","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+  h1,h2,h3{font-family:"Lexend","Noto Sans JP",sans-serif}
+  a{transition:background-color .2s ease,color .2s ease}
+  :focus-visible{outline:3px solid var(--color-secondary);outline-offset:2px}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 72px}
+  header.hero{background:var(--color-primary);color:#fff;border-radius:10px;padding:32px 24px;margin-top:12px}
   header.hero h1{font-size:24px;line-height:1.45;margin-bottom:10px}
   header.hero p{font-size:15px;opacity:.95}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 24px;margin-top:22px}
+  h2{font-size:20px;margin-bottom:12px;border-left:5px solid var(--color-primary);padding-left:10px}
+  p.note{color:var(--sub);font-size:14px}
+  .cta{background:var(--accent2);border:1px solid var(--line);border-radius:8px;padding:22px;margin-top:22px;text-align:center}
+  .cta a.btn{display:inline-block;background:var(--color-accent);color:#fff;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:8px;margin-top:10px}
+  .cta a.sub{display:inline-block;margin-top:10px;color:var(--color-secondary);font-weight:bold}
+  footer{margin-top:26px;font-size:13px;color:var(--sub)}
+  footer a{color:var(--accent)}
+  body{line-height:1.75}
   .hubnav{margin-top:12px;font-size:14px}
   .hubnav a{color:var(--accent);font-weight:bold}
-  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px}
-  h2{font-size:20px;margin-bottom:12px;border-left:5px solid var(--accent);padding-left:10px}
   h2 .small{font-size:13px;color:var(--sub);font-weight:normal}
-  p.note{color:var(--sub);font-size:14px}
   .searchbox{display:flex;gap:8px;margin:14px 0 6px}
-  .searchbox input{flex:1;padding:12px 14px;font-size:16px;border:2px solid var(--line);border-radius:10px;outline:none}
-  .searchbox input:focus{border-color:var(--accent)}
+  .searchbox input{flex:1;padding:12px 14px;font-size:16px;border:2px solid var(--line);border-radius:8px;outline:none;font-family:inherit;background:#fff;color:var(--ink)}
+  .searchbox input:focus{border-color:var(--color-primary)}
   .count{font-size:13px;color:var(--sub);margin-bottom:10px}
   .grid{display:grid;grid-template-columns:1fr;gap:12px}
   @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
-  .card h3{font-size:17px;margin-bottom:8px;color:var(--accent)}
+  .card{border:1px solid var(--line);border-radius:8px;padding:16px;background:#fff}
+  .card h3{font-size:17px;margin-bottom:8px;color:var(--color-secondary)}
   .card .row{display:flex;gap:8px;font-size:14px;margin-bottom:5px}
   .card .row span{flex:0 0 3.2em;color:var(--sub);font-weight:bold}
   .card .row p{flex:1}
   .card a{color:var(--accent)}
-  .card a.official{display:inline-block;margin-top:8px;font-size:13px;font-weight:bold;text-decoration:none;background:var(--accent2);padding:6px 10px;border-radius:8px}
+  .card a.official{display:inline-block;margin-top:8px;font-size:13px;font-weight:bold;text-decoration:none;background:var(--accent2);padding:6px 10px;border-radius:6px}
   .steps{list-style:none;counter-reset:st}
   .steps li{position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed var(--line)}
   .steps li:last-child{border-bottom:none}
-  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:30px;font-weight:bold}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--color-primary);color:#fff;text-align:center;line-height:30px;font-weight:bold;font-family:"Lexend","Noto Sans JP",sans-serif}
   .steps b{display:block}
   .check{list-style:none}
   .check li{border-bottom:1px dashed var(--line)}
   .check li:last-child{border-bottom:none}
   .check li label{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;cursor:pointer}
-  .check input[type=checkbox]{width:20px;height:20px;margin-top:4px;flex:0 0 auto;accent-color:var(--accent)}
+  .check input[type=checkbox]{width:20px;height:20px;margin-top:4px;flex:0 0 auto;accent-color:var(--color-primary)}
   .check li label:has(input:checked){color:var(--sub);text-decoration:line-through}
-  .warnbox{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:16px;margin-top:18px;font-size:15px}
-  .venue-slot{border:2px dashed var(--warnline);background:var(--warn);border-radius:12px;padding:16px;font-size:15px}
-  .affbox{border:1px solid #bfe8dc;background:var(--accent2);border-radius:12px;padding:16px;margin-top:18px}
+  .warnbox{background:var(--warn);border:1px solid var(--warnline);border-radius:8px;padding:16px;margin-top:18px;font-size:15px}
+  .venue-slot{border:2px dashed var(--warnline);background:var(--warn);border-radius:8px;padding:16px;font-size:15px}
+  .affbox{border:1px solid var(--line);background:#fff;border-radius:8px;padding:16px;margin-top:18px}
   .affbox .pr{font-size:12px;color:var(--sub);margin-bottom:8px}
-  .affbox a.affbtn{display:inline-block;background:#fff;color:var(--accent);border:2px solid var(--accent);font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:10px;margin:8px 8px 0 0}
-  .faq dt{font-weight:bold;color:var(--accent);margin-top:16px}
+  .affbox a.affbtn{display:inline-block;background:#fff;color:var(--color-secondary);border:2px solid var(--color-secondary);font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:8px;margin:8px 8px 0 0}
+  .affbox a.affbtn:hover{background:var(--accent2)}
+  .faq dt{font-weight:bold;color:var(--color-secondary);margin-top:16px}
   .faq dt:first-child{margin-top:0}
   .faq dd{margin-top:4px}
-  .cta{background:var(--accent2);border:1px solid #bfe8dc;border-radius:12px;padding:18px;margin-top:18px;text-align:center}
-  .cta a.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:10px;margin-top:10px}
-  .cta a.sub{display:inline-block;margin-top:10px;color:var(--accent);font-weight:bold}
   .pref-grid{display:flex;flex-wrap:wrap;gap:8px}
-  .pref-grid a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--accent);font-weight:bold;text-decoration:none}
+  .pref-grid a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--color-secondary);font-weight:bold;text-decoration:none}
   .pref-grid a:hover{background:var(--accent2)}
-  footer{margin-top:26px;font-size:13px;color:var(--sub)}
-  footer a{color:var(--accent)}
   @media print{
     body{background:#fff}
     .searchbox,.cta,.hubnav,.affbox{display:none!important}
-    header.hero{background:#0f7b6c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    header.hero{background:#0F172A!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     section{break-inside:avoid}
     .card{break-inside:avoid}
     .check input[type=checkbox]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
